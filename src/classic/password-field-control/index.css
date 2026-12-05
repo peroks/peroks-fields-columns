@@ -1,0 +1,63 @@
+/**
+ * The button showing and hiding the password, inside the end of the input, like core's mail server password field
+ * (Settings › Writing). The icon's size and offset come from core's `.wp-hide-pw > .dashicons` (forms.css).
+ */
+.password-field-control-wrapper {
+	display: inline-block;
+	position: relative;
+
+	/* Core makes form inputs full width on small screens (forms.css): the wrapper must span the row for that. */
+	@media screen and (max-width: 782px) {
+		display: block;
+	}
+
+	/* Element and class beat core's `input[type="password"]` padding without relying on load order. */
+	input.password-field-control {
+		padding-inline-end: 2.5rem;
+	}
+
+	.button.wp-hide-pw {
+		align-items: center;
+		background: transparent;
+		border: 1px solid transparent;
+		box-shadow: none;
+		display: flex;
+		inset-block: 0;
+		inset-inline-end: 0;
+		justify-content: center;
+		margin: 0;
+		min-inline-size: 2.5rem;
+		padding: 0;
+		position: absolute;
+
+		&:hover {
+			background: transparent;
+			border-color: transparent;
+		}
+
+		&:focus {
+			background: transparent;
+			border-color: #3582c4;
+			border-radius: 4px;
+			box-shadow: 0 0 0 1px #3582c4;
+			/* Only visible in Windows High Contrast mode. */
+			outline: 2px solid transparent;
+		}
+
+		&:active {
+			background: transparent;
+			box-shadow: none;
+			transform: none;
+		}
+
+		/* The flex display above beats core's `.no-js .hide-if-no-js`: hide it here as well. */
+		.no-js & {
+			display: none;
+		}
+
+		/* Centered by the flex button, without core's offset for icons next to text (forms.css). */
+		> .dashicons {
+			inset-block-start: 0;
+		}
+	}
+}

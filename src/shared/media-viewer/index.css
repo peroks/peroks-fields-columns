@@ -1,0 +1,16 @@
+/**
+ * The media viewer of the classic admin controls, see index.ts. The container's width is set by the control.
+ */
+.peroks-fields-columns-media-viewer {
+	:is(img, video) {
+		block-size: auto;
+		display: block;
+		inline-size: 100%;
+	}
+
+	.peroks-fields-columns-media-viewer__file .dashicons {
+		block-size: 3rem;
+		font-size: 3rem;
+		inline-size: 3rem;
+	}
+}

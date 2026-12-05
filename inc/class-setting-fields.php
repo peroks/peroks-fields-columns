@@ -1,0 +1,186 @@
+<?php
+/**
+ * Handle and render setting (option) fields.
+ *
+ * @package peroks-fields-columns
+ */
+
+declare( strict_types = 1 );
+namespace Peroks\Fields_Columns;
+
+use WP_Screen;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Handle and render setting (option) fields.
+ */
+class Setting_Fields extends Base_Fields {
+	use Singleton;
+
+	/**
+	 * The setting object type.
+	 */
+	const OBJECT_TYPE = 'setting';
+
+	/**
+	 * The current screen object.
+	 *
+	 * @var WP_Screen The current screen.
+	 */
+	public WP_Screen $screen;
+
+	/**
+	 * Constructor.
+	 */
+	protected function __construct() {
+		// Initialize setting fields.
+		add_action( 'current_screen', [ $this, 'init' ], 5 );
+	}
+
+	/**
+	 * Registers a setting section.
+	 *
+	 * This is a convenience wrapper for the WordPress add_settings_section() function.
+	 * It allows registering sections before admin_init.
+	 *
+	 * @param string $page The setting page slug.
+	 * @param string $section_key The section key.
+	 * @param array  $section_args The section arguments keyed by: label, description, priority.
+	 *
+	 * @return string The section key.
+	 */
+	public static function register_section( string $page, string $section_key, array $section_args ): string {
+		$args = wp_parse_args( $section_args, [
+			'label'       => __( 'Settings', 'peroks-fields-columns' ),
+			'description' => '',
+			'priority'    => 10,
+		] );
+
+		// Add the setting section on admin_init with the given priority.
+		add_action( 'admin_init', function () use ( $page, $section_key, $args ) {
+			// Like Render::section() for the other sections: only the label and description can be changed, the order is
+			// already set by the hook priority.
+			$args = (array) apply_filters( 'peroks_fields_columns/section_args', $args, $section_key );
+
+			add_settings_section( $section_key, $args['label'] ?? '', function () use ( $args ) {
+				if ( ! empty( $args['description'] ) ) {
+					printf( '<p class="peroks-fields-columns-field__description description">%s</p>',
+						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered with wp_kses().
+						Utils::kses_description( Utils::get_description( $args ) )
+					);
+				}
+			}, $page );
+		}, $args['priority'] );
+
+		return $section_key;
+	}
+
+	/**
+	 * Renders a single setting field.
+	 *
+	 * @param string $key The setting key.
+	 * @param array  $args The setting args.
+	 */
+	public static function render_field( string $key, array $args ): string {
+		// Get the current setting (option) value or the registered default value.
+		$value = get_option( $key );
+
+		// Lets each field type's control adjust its own rendering for this context.
+		$args['field']['context'] = 'edit_setting';
+
+		// Render field and description.
+		$output   = [];
+		$output[] = Render::field_control( $key, $value, $args );
+		$output[] = Render::field_description( $key, $args );
+
+		$markup     = join( "\n", array_filter( $output ) );
+		$field_type = Utils::get_field_type( $args );
+
+		return apply_filters( 'peroks_fields_columns/setting/render_field', $markup, $field_type, $key, $args );
+	}
+
+	/**
+	 * Initialize setting fields.
+	 *
+	 * @param \WP_Screen $screen The current screen.
+	 */
+	public function init( WP_Screen $screen ): void {
+		$settings = get_registered_settings();
+
+		if ( empty( $settings ) ) {
+			return;
+		}
+
+		$this->screen = $screen;
+		$this->fields = array_filter( $settings, [ static::class, 'has_field_type' ] );
+
+		// Sort fields by priority.
+		uasort( $this->fields, function ( array $a, array $b ): int {
+			return ( $a['field']['priority'] ?? 10 ) <=> ( $b['field']['priority'] ?? 10 );
+		} );
+
+		// Initialize setting fields.
+		if ( $this->fields ) {
+			$this->fields = static::resolve_bindings( $this->fields );
+			add_action( 'current_screen', [ $this, 'init_fields' ] );
+		}
+	}
+
+	/**
+	 * Initialize an array of setting fields.
+	 */
+	public function init_fields(): void {
+		// Initialize fields.
+		array_walk( $this->fields, function ( array $field, int|string $key ) {
+			$key = (string) $key; // A numeric option name is an integer array key.
+			$this->init_field( $key, $field );
+		} );
+	}
+
+	/**
+	 * Initialize a single setting field.
+	 *
+	 * @param string $key The setting key (option name).
+	 * @param array  $args The setting arguments.
+	 */
+	public function init_field( string $key, array $args ): void {
+		$section = Utils::get_field_section( $args );
+		$label   = Utils::get_label( $args );
+		$control = function () use ( $key, $args ) {
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo static::render_field( $key, $args );
+		};
+
+		add_settings_field( $key, $label, $control, $args['group'], $section, [
+			'label_for' => Utils::get_field_control_id( $key ),
+			'class'     => Utils::get_field_class( Utils::get_field_type( $args ) ),
+		] );
+
+		// Before the developer's sanitize_callback, which is added with the default priority.
+		add_filter( "sanitize_option_{$key}", function ( mixed $value ) use ( $args ): mixed {
+			return static::prepare_value( $value, $args );
+		}, 5 );
+	}
+
+	/**
+	 * Converts a setting value before it's stored, like a REST save of post meta.
+	 *
+	 * An empty value (null) becomes the registered default.
+	 *
+	 * @param mixed $value The submitted value.
+	 * @param array $args The setting arguments.
+	 *
+	 * @return mixed The value to store.
+	 */
+	protected static function prepare_value( mixed $value, array $args ): mixed {
+		// An unticked checkbox, toggle or multibox isn't submitted, like in the term and user store_values().
+		$value = match ( Utils::get_field_type( $args ) ) {
+			'checkbox',
+			'toggle'    => $value ?? false,
+			'multibox'  => $value ?? [],
+			default     => $value,
+		};
+		return Utils::get_storable_value( $value, $args ) ?? $args['default'] ?? null;
+	}
+}

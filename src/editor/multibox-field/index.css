@@ -1,0 +1,5 @@
+/* The space between the checkboxes, which the checkbox control no longer adds itself. */
+.peroks-fields-columns-field.multibox-field-type [role="group"] {
+	display: grid;
+	gap: 0.5rem;
+}

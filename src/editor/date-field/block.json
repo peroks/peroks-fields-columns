@@ -1,0 +1,9 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "peroks-fields-columns/editor-date",
+	"title": "Post panel date field",
+	"description": "A date picker.",
+	"textdomain": "peroks-fields-columns",
+	"editorScript": "file:index.js"
+}

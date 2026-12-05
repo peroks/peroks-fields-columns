@@ -1,0 +1,9 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "peroks-fields-columns/editor-color",
+	"title": "Post panel color field",
+	"description": "A color picker.",
+	"textdomain": "peroks-fields-columns",
+	"editorScript": "file:index.js"
+}

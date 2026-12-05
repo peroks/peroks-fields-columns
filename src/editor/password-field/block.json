@@ -1,0 +1,9 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "peroks-fields-columns/editor-password",
+	"title": "Post panel password field",
+	"description": "A password input.",
+	"textdomain": "peroks-fields-columns",
+	"editorScript": "file:index.js"
+}

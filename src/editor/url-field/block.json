@@ -1,0 +1,9 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "peroks-fields-columns/editor-url",
+	"title": "Post panel URL field",
+	"description": "A URL input.",
+	"textdomain": "peroks-fields-columns",
+	"editorScript": "file:index.js"
+}

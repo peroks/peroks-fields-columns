@@ -1,0 +1,9 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "peroks-fields-columns/editor-time",
+	"title": "Post panel time field",
+	"description": "A time input.",
+	"textdomain": "peroks-fields-columns",
+	"editorScript": "file:index.js"
+}

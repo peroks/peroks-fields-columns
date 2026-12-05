@@ -1,0 +1,10 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "peroks-fields-columns/classic-media",
+	"title": "Classic media field",
+	"description": "An image and/or video from the media library, optionally bound to a focal point.",
+	"textdomain": "peroks-fields-columns",
+	"editorScript": "file:index.js",
+	"editorStyle": "file:index.css"
+}

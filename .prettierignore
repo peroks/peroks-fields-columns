@@ -1,0 +1,5 @@
+# Prettier 3.x also reads .gitignore, so those patterns don't need repeating here.
+*.lock
+LICENSE.md
+languages/
+package-lock.json

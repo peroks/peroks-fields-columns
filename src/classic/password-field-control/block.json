@@ -1,0 +1,10 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "peroks-fields-columns/classic-password",
+	"title": "Classic password field",
+	"description": "A password input with a button showing and hiding the password.",
+	"textdomain": "peroks-fields-columns",
+	"editorScript": "file:index.js",
+	"editorStyle": "file:index.css"
+}

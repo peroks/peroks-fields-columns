@@ -1,0 +1,10 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "peroks-fields-columns/editor-focalpoint",
+	"title": "Post panel focal point field",
+	"description": "A focal point picker for a bound media field or the featured image.",
+	"textdomain": "peroks-fields-columns",
+	"editorScript": "file:index.js",
+	"editorStyle": "file:index.css"
+}

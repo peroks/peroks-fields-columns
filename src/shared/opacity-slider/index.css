@@ -1,0 +1,15 @@
+.peroks-fields-columns-opacity-slider {
+	align-items: center;
+	display: flex;
+	gap: 0.5em;
+
+	input {
+		flex: 1;
+		margin: 0;
+	}
+
+	output {
+		min-inline-size: 3ch;
+		text-align: end;
+	}
+}

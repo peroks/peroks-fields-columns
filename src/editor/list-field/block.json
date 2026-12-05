@@ -1,0 +1,9 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "peroks-fields-columns/editor-list",
+	"title": "Post panel list field",
+	"description": "A textarea storing one value per line.",
+	"textdomain": "peroks-fields-columns",
+	"editorScript": "file:index.js"
+}

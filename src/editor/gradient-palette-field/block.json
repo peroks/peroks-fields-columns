@@ -1,0 +1,9 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "peroks-fields-columns/editor-gradient-palette",
+	"title": "Post panel gradient palette field",
+	"description": "A picker for the gradient presets of the theme.",
+	"textdomain": "peroks-fields-columns",
+	"editorScript": "file:index.js"
+}

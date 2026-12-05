@@ -1,0 +1,9 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "peroks-fields-columns/editor-textarea",
+	"title": "Post panel textarea field",
+	"description": "A multi-line text input.",
+	"textdomain": "peroks-fields-columns",
+	"editorScript": "file:index.js"
+}

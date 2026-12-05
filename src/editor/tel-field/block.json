@@ -1,0 +1,9 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "peroks-fields-columns/editor-tel",
+	"title": "Post panel telephone field",
+	"description": "A telephone number input.",
+	"textdomain": "peroks-fields-columns",
+	"editorScript": "file:index.js"
+}

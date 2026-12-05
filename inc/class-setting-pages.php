@@ -1,0 +1,253 @@
+<?php
+/**
+ * A helper class for creating simple settings pages.
+ *
+ * @package peroks-fields-columns
+ */
+
+// phpcs:disable Squiz.Commenting.FunctionComment.MissingParamTag
+// phpcs:disable Squiz.Commenting.FunctionComment.MissingParamName
+
+declare( strict_types = 1 );
+namespace Peroks\Fields_Columns;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * A helper class for creating simple settings pages.
+ */
+class Setting_Pages {
+	/**
+	 * An array of registered setting page instances.
+	 *
+	 * @var static[]
+	 */
+	protected static array $instances = [];
+
+	/**
+	 * The slug name of the settings page.
+	 */
+	public string $slug;
+
+	/**
+	 * The settings page arguments.
+	 *
+	 * @var array{
+	 *   'menu_type': string,
+	 *   'menu_title': string,
+	 *   'page_title': string,
+	 *   'page_description': string,
+	 *   'parent_slug': string,
+	 *   'form_action': string,
+	 *   'capability': string,
+	 *   'load_page_callback': callable|null,
+	 *   'show_page_callback': callable,
+	 *   'icon_url': string,
+	 *   'position': int|null,
+	 *   'plugin_basename': string,
+	 * } $args
+	 */
+	public array $args;
+
+	/**
+	 * Registers a submenu settings page and returns its instance.
+	 *
+	 * This function and the `add_*` methods of its returned instance should be
+	 * called during the `init` action at the latest in order to register the
+	 * settings (options) with their default values BEFORE they are used with
+	 * `get_option()` elsewhere in your code.
+	 *
+	 * The registered settings are not only used in the admin area but also
+	 * on the frontend and in REST API responses as well. Therefore, don't
+	 * use `is_admin()` to limit execution to the admin.
+	 *
+	 * The actual settings submenu/page and the settings fields are only created
+	 * during the `admin_menu` action. This is handled internally, so you can
+	 * call this function and the `add_*` methods earlier without problems.
+	 *
+	 * @param string $slug The settings page slug.
+	 * @param array{
+	 *   'menu_type'?: string,
+	 *   'menu_title': string,
+	 *   'page_title': string,
+	 *   'page_description'?: string,
+	 *   'parent_slug'?: string,
+	 *   'form_action'?: string,
+	 *   'capability'?: string,
+	 *   'load_page_callback'?: callable,
+	 *   'show_page_callback'?: callable,
+	 *   'icon_url'?: string,
+	 *   'position'?: int,
+	 *   'plugin_basename'?: string,
+	 * } $args The settings page arguments.
+	 *
+	 * @return static|null A new or existing settings page instance matching the slug,
+	 * or null if the slug is empty.
+	 */
+	public static function register_page( string $slug, array $args ): static|null {
+		if ( empty( $slug ) ) {
+			return null;
+		}
+
+		if ( ! array_key_exists( $slug, static::$instances ) ) {
+			static::$instances[ $slug ] = new static( $slug, $args );
+		}
+
+		return static::$instances[ $slug ];
+	}
+
+	/**
+	 * Constructor.
+	 *
+	 * @param string $slug The settings page slug.
+	 * @param array{
+	 *   'menu_type'?: string,
+	 *   'menu_title': string,
+	 *   'page_title': string,
+	 *   'page_description'?: string,
+	 *   'parent_slug'?: string,
+	 *   'form_action'?: string,
+	 *   'capability'?: string,
+	 *   'load_page_callback'?: callable,
+	 *   'show_page_callback'?: callable,
+	 *   'icon_url'?: string,
+	 *   'position'?: int,
+	 *   'plugin_basename'?: string,
+	 * } $args The settings page arguments
+	 */
+	protected function __construct( string $slug, array $args ) {
+		$this->slug  = $slug;
+		$parent_slug = $args['parent_slug'] ?? '';
+		$icon_url    = $args['icon_url'] ?? '';
+
+		// Determine the menu type if not explicitly set.
+		$menu_type = $args['menu_type'] ?? match ( true ) {
+			$parent_slug === $this->slug => 'top-menu',
+			boolval( $icon_url ) => 'top-menu',
+			default => 'sub-menu',
+		};
+
+		$this->args = wp_parse_args( $args, [
+			'menu_type'          => $menu_type, // Options: 'top-menu' | 'sub-menu'.
+			'menu_title'         => $this->slug,
+			'page_title'         => $this->slug,
+			'page_description'   => '',
+			'parent_slug'        => 'top-menu' === $menu_type ? $this->slug : 'options-general.php',
+			'form_action'        => 'options.php',
+			'capability'         => 'manage_options',
+			'load_page_callback' => null,
+			'show_page_callback' => [ $this, 'show_page' ],
+			'icon_url'           => $icon_url,
+			'position'           => null,
+			'plugin_basename'    => '',
+		] );
+
+		// Adds the submenu page to the admin menu.
+		add_action( 'admin_menu', [ $this, 'add_menu' ] );
+
+		// Displays a "Settings" link on the Plugins page.
+		if ( $this->args['plugin_basename'] ) {
+			$name = $this->args['plugin_basename'];
+			add_filter( "plugin_action_links_{$name}", [ $this, 'plugin_action_links' ] );
+		}
+	}
+
+	/**
+	 * Gets the settings page instance matching the given slug.
+	 *
+	 * @param string $slug The settings page slug.
+	 *
+	 * @return static|null The settings page instance matching the given slug,
+	 * or null if not found.
+	 */
+	public static function get_page( string $slug ): static|null {
+		return static::$instances[ $slug ] ?? null;
+	}
+
+	/**
+	 * Checks if a settings page with the given slug has been registered.
+	 *
+	 * @param string $slug The settings page slug.
+	 */
+	public static function has_page( string $slug ): bool {
+		return (bool) static::get_page( $slug );
+	}
+
+	/**
+	 * Adds a submenu page to the admin menu.
+	 */
+	public function add_menu(): void {
+		// Create a top-level menu page.
+		if ( 'top-menu' === $this->args['menu_type'] ) {
+			add_menu_page(
+				$this->args['page_title'],
+				$this->args['menu_title'],
+				$this->args['capability'],
+				$this->slug,
+				null,
+				$this->args['icon_url'],
+			);
+		}
+
+		// Create the submenu page.
+		$page = add_submenu_page(
+			$this->args['parent_slug'],
+			$this->args['page_title'],
+			$this->args['menu_title'],
+			$this->args['capability'],
+			$this->slug,
+			$this->args['show_page_callback'],
+			$this->args['position'],
+		);
+
+		$hook_name = "load-{$page}";
+		$callback  = $this->args['load_page_callback'];
+
+		// Enqueue custom assets before the page is loaded.
+		if ( $callback ) {
+			add_action( $hook_name, $callback );
+		}
+	}
+
+	/**
+	 * Displays a "Settings" link for this plugin on the Plugins page.
+	 *
+	 * @param array $actions An array of plugin action links.
+	 *
+	 * @return array The modified action links.
+	 */
+	public function plugin_action_links( array $actions ): array {
+		array_unshift( $actions, sprintf( '<a href="%s">%s</a>',
+			esc_url( menu_page_url( $this->slug, false ) ),
+			esc_html__( 'Settings', 'peroks-fields-columns' ),
+		) );
+
+		return $actions;
+	}
+
+	/**
+	 * Displays the settings page with content.
+	 */
+	public function show_page(): void {
+		if ( current_user_can( $this->args['capability'] ) ) {
+			printf( '<div class="wrap">' );
+			printf( '<h1 class="peroks-fields-columns-settings-page__title">%s</h1>', esc_html( get_admin_page_title() ) );
+
+			if ( $this->args['page_description'] ) {
+				printf( '<p class="peroks-fields-columns-settings-page__description description">%s</p>',
+					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered with wp_kses().
+					Utils::kses_description( (string) $this->args['page_description'] )
+				);
+			}
+
+			printf( '<form method="post" action="%s">', esc_url( $this->args['form_action'] ) );
+
+			settings_fields( $this->slug );
+			do_settings_sections( $this->slug );
+			submit_button();
+
+			printf( '</form>' );
+			printf( '</div>' );
+		}
+	}
+}

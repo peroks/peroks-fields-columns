@@ -1,0 +1,9 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "peroks-fields-columns/editor-post-picker",
+	"title": "Post panel post picker field",
+	"description": "A searchable post picker.",
+	"textdomain": "peroks-fields-columns",
+	"editorScript": "file:index.js"
+}

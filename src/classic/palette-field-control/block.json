@@ -1,0 +1,10 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "peroks-fields-columns/classic-palette",
+	"title": "Classic palette field",
+	"description": "A picker for the color or gradient presets of the theme.",
+	"textdomain": "peroks-fields-columns",
+	"editorScript": "file:index.js",
+	"editorStyle": "file:index.css"
+}

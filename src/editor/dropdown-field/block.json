@@ -1,0 +1,10 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "peroks-fields-columns/editor-dropdown",
+	"title": "Post panel dropdown field",
+	"description": "A dropdown menu of options.",
+	"textdomain": "peroks-fields-columns",
+	"editorScript": "file:index.js",
+	"editorStyle": "file:index.css"
+}

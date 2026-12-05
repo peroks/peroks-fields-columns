@@ -1,0 +1,9 @@
+/* The suggestion list is positioned below the search box, see ../../shared/combobox.ts. */
+.post-picker-field-control-wrapper {
+	max-inline-size: 25em;
+	position: relative;
+
+	input[type="text"] {
+		inline-size: 100%;
+	}
+}

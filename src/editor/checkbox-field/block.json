@@ -1,0 +1,9 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "peroks-fields-columns/editor-checkbox",
+	"title": "Post panel checkbox field",
+	"description": "A single checkbox.",
+	"textdomain": "peroks-fields-columns",
+	"editorScript": "file:index.js"
+}

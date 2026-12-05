@@ -1,0 +1,9 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "peroks-fields-columns/editor-post-selector",
+	"title": "Post panel post selector field",
+	"description": "A hierarchical post selector.",
+	"textdomain": "peroks-fields-columns",
+	"editorScript": "file:index.js"
+}

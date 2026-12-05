@@ -1,0 +1,16 @@
+.peroks-fields-columns-field.dropdown-field-type {
+	.dropdown-field__container {
+		border: 1px solid #8c8f94;
+		border-radius: 2px;
+	}
+
+	.components-dropdown {
+		display: block;
+	}
+
+	.components-button {
+		gap: 0.5em;
+		justify-content: flex-start;
+		width: 100%;
+	}
+}

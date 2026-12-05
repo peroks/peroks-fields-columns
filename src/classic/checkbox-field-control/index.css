@@ -1,0 +1,19 @@
+/**
+ * Checkbox field: the checkbox next to its description.
+ */
+:where(.peroks-fields-columns-field) {
+	&.checkbox-field-type {
+		td {
+			display: flex;
+			gap: 0.25em;
+
+			input {
+				margin-block-start: 0.5em;
+			}
+		}
+	}
+
+	.checkbox-field-control + p.description {
+		display: inline-block;
+	}
+}

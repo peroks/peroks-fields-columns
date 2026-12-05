@@ -1,0 +1,26 @@
+/* Core's own stylesheet for the palettes draws the swatches (wp-components), only what core draws with CSS-in-JS is here. */
+/* Core aligns the Clear button to the end: here it follows the swatches, at the start. */
+div.peroks-fields-columns-palette .components-circular-option-picker__custom-clear-wrapper {
+	justify-content: flex-start;
+}
+
+.peroks-fields-columns-palette__groups {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+.peroks-fields-columns-palette__group {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.peroks-fields-columns-palette__heading {
+	color: #1e1e1e;
+	font-size: 0.6875rem;
+	font-weight: 500;
+	line-height: 1.4;
+	margin: 0;
+	text-transform: uppercase;
+}

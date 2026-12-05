@@ -1,0 +1,94 @@
+/**
+ * Toggle field: a checkbox with the role of a switch, next to its description. Core's forms.css styles every checkbox
+ * (size, margin, a checkmark in :checked::before), so the rules start with the field class to win over core without
+ * relying on load order. The checked track is core's blue; the focus ring follows the admin color scheme.
+ */
+:where(.peroks-fields-columns-field) {
+	&.toggle-field-type {
+		td {
+			align-items: center;
+			display: flex;
+			gap: 0.5em;
+		}
+	}
+
+	.toggle-field-control + p.description {
+		display: inline-block;
+	}
+}
+
+.peroks-fields-columns-field input.toggle-field-control {
+	appearance: none;
+	background: #8c8f94;
+	block-size: 1.125rem;
+	border: 0;
+	border-radius: 0.5625rem;
+	cursor: pointer;
+	inline-size: 1.875rem;
+	margin: 0;
+	position: relative;
+	transition: background-color 0.15s;
+
+	/* The thumb. */
+	&::after {
+		background: #fff;
+		block-size: 0.875rem;
+		border-radius: 50%;
+		content: "";
+		inline-size: 0.875rem;
+		inset-block-start: 50%;
+		inset-inline-start: 0.125rem;
+		position: absolute;
+		transform: translateY(-50%);
+		transition: inset-inline-start 0.15s;
+	}
+
+	/* Core's checkmark. */
+	&:checked::before {
+		content: none;
+	}
+
+	&:checked {
+		background: #3582c4;
+
+		&::after {
+			inset-inline-start: calc(100% - 1rem);
+		}
+	}
+
+	/* The focus ring is the color scheme's own checkbox ring (colors.css): box-shadow, with the border hidden. */
+	&:focus {
+		/* Only visible in Windows High Contrast mode. */
+		outline: 2px solid transparent;
+	}
+
+	&:disabled {
+		cursor: default;
+		opacity: 0.5;
+	}
+
+	/* Backgrounds are dropped in forced colors: draw the track as an outline and fill it with the system colors. */
+	@media (forced-colors: active) {
+		background: ButtonFace;
+		border: 1px solid ButtonText;
+
+		&::after {
+			background: ButtonText;
+		}
+
+		&:checked {
+			background: Highlight;
+
+			&::after {
+				background: HighlightText;
+			}
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		&,
+		&::after {
+			transition: none;
+		}
+	}
+}

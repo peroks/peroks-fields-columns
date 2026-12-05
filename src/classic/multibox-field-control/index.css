@@ -1,0 +1,11 @@
+/**
+ * Multibox field: the description above the options.
+ */
+:where(.peroks-fields-columns-field) {
+	&.multibox-field-type {
+		td {
+			display: flex;
+			flex-flow: column-reverse;
+		}
+	}
+}

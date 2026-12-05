@@ -1,0 +1,9 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "peroks-fields-columns/classic-richtext",
+	"title": "Classic richtext field",
+	"description": "A classic editor (TinyMCE and Quicktags).",
+	"textdomain": "peroks-fields-columns",
+	"editorScript": "file:index.js"
+}

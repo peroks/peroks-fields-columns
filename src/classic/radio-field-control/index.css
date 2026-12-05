@@ -1,0 +1,11 @@
+/**
+ * Radio field: the description above the options.
+ */
+:where(.peroks-fields-columns-field) {
+	&.radio-field-type {
+		td {
+			display: flex;
+			flex-flow: column-reverse;
+		}
+	}
+}

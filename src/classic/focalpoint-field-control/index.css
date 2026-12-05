@@ -1,0 +1,30 @@
+div.focalpoint-field-control {
+	max-inline-size: 25em;
+
+	.focalpoint-field-control__stage {
+		cursor: crosshair;
+		position: relative;
+		touch-action: none;
+		user-select: none;
+	}
+
+	/* The marker is centered on the point, which is measured from the left and top edge of the media. */
+	.focalpoint-field-control__marker {
+		background: rgb(255 255 255 / 40%);
+		block-size: 1.5rem;
+		border: 2px solid #fff;
+		border-radius: 50%;
+		box-shadow: 0 0 0 1px rgb(0 0 0 / 50%);
+		box-sizing: border-box;
+		inline-size: 1.5rem;
+		pointer-events: none;
+		position: absolute;
+		transform: translate(-50%, -50%);
+	}
+
+	.focalpoint-field-control__inputs {
+		display: flex;
+		gap: 1rem;
+		margin-block-start: 0.5rem;
+	}
+}

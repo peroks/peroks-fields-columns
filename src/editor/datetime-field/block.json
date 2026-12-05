@@ -1,0 +1,9 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "peroks-fields-columns/editor-datetime",
+	"title": "Post panel date and time field",
+	"description": "A date and time picker.",
+	"textdomain": "peroks-fields-columns",
+	"editorScript": "file:index.js"
+}

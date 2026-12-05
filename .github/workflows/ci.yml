@@ -1,0 +1,44 @@
+name: CI
+
+on:
+    pull_request:
+    push:
+        branches: [main]
+
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
+
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.2'
+                  tools: composer
+                  coverage: none
+
+            - run: composer install --no-interaction --no-progress
+            - run: npm ci
+
+            - run: npx wp-scripts lint-js
+            - run: npx wp-scripts lint-style --allow-empty-input
+            - run: npx tsc --noEmit
+            - run: composer lint:check
+
+            - run: npm run build
+            - run: npm run package
+
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: peroks-fields-columns
+                  path: dist/peroks-fields-columns.zip
+
+            - uses: wordpress/plugin-check-action@v1
+              with:
+                  build-dir: ./dist/peroks-fields-columns
+                  categories: plugin_repo

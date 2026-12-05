@@ -1,0 +1,9 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "peroks-fields-columns/editor-radio",
+	"title": "Post panel radio field",
+	"description": "A group of radio buttons.",
+	"textdomain": "peroks-fields-columns",
+	"editorScript": "file:index.js"
+}

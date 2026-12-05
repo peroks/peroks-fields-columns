@@ -1,0 +1,9 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "peroks-fields-columns/classic",
+	"title": "Classic field plumbing",
+	"description": "Shared classic field plumbing, i.e. the field bindings.",
+	"textdomain": "peroks-fields-columns",
+	"editorScript": "file:index.js"
+}

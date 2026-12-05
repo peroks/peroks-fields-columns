@@ -1,0 +1,9 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "peroks-fields-columns/editor-toggle",
+	"title": "Post panel toggle field",
+	"description": "A toggle switch.",
+	"textdomain": "peroks-fields-columns",
+	"editorScript": "file:index.js"
+}
