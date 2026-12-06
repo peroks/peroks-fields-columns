@@ -270,6 +270,8 @@ On the **backend** (term meta, user meta and settings), the following field type
 - focalpoint       - A focal point picker for the media of a bound media field
 ```
 
+![A category edit screen: rich text, media with a focal point, a color palette and checkboxes](.wordpress-org/screenshot-03.png)
+
 ### Custom field types
 
 A **field** is a wrapper around two or three separate parts: a **field label**, a **field control** and optionally a
@@ -423,8 +425,7 @@ The following field types are supported out of the box:
 - focalpoint       - A focal point picker for a bound media field, or else the post featured image
 ```
 
-| ![post-meta-text-fields-01.png](screenshots/post-meta-text-fields-01.png) ![post-meta-section-two-02.png](screenshots/post-meta-section-two-02.png) | ![post-meta-section-two-01.png](screenshots/post-meta-section-two-01.png) ![post-meta-textarea-fields-01.png](screenshots/post-meta-textarea-fields-01.png) | ![post-meta-date-fields-01.png](screenshots/post-meta-date-fields-01.png) |
-| --------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+![Post fields in the block editor: text, media with a focal point, checkboxes and a color palette](.wordpress-org/screenshot-01.png)
 
 You can use your own frontend post meta field types by hooking into both the backend
 `peroks_fields_columns/post/field_types` filter **and** the frontend `peroksFieldsColumns.editor.RenderField` filter.
@@ -1110,6 +1111,8 @@ columns in WordPress core, so setting columns are not supported.
 
 You can use fields and columns together on the same meta key, or just one of them.
 
+![Sortable columns in the post list table](.wordpress-org/screenshot-04.png)
+
 ### Minimal post meta column example
 
 Adding the `column` property as `true` or an empty array `[]` when registering post meta keys is enough to generate a
@@ -1335,6 +1338,8 @@ empty or just set `column` to `true`.
 In order to display setting fields, you need a setting **page**. You can use the native `add_submenu_page()` or
 `add_menu_page()` functions for this, or the convenient `Setting_Pages::register_page()` method. The minimal example
 below will create a new admin submenu under "Settings" for a custom settings page.
+
+![A settings page: text, email, password, color, date, time, radio, number and toggle fields](.wordpress-org/screenshot-02.png)
 
 ### Minimal setting page example
 
