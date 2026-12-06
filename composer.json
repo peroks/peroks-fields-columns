@@ -42,6 +42,7 @@
 			"phpcbf",
 			"phpcs"
 		],
-		"lint:check": "phpcs"
+		"lint:check": "phpcs",
+		"lint:fix": "phpcbf"
 	}
 }
