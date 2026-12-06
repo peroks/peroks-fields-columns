@@ -27,7 +27,7 @@ meta key or option — but not the admin UI to edit it. Building that UI yoursel
 same boring, repetitive boilerplate every time: a meta box for term meta, a settings field for options, a React panel
 for post meta in the block editor.
 
-Fields and Columns is a tried-and-true, maintained alternative to doing that yourself on every project — with 25 field
+Fields and Columns is a tried-and-true, maintained alternative to doing that yourself on every project — with 24 field
 types already built in. Add one `field` property to the same `args` array you already pass to those functions, and you
 get a rendered control for free — built straight from the label and description already in it, nonce-checked and escaped
 for you. Solved once, in one place, instead of re-solved (and re-debugged) per project.
@@ -157,6 +157,9 @@ this:
 'sanitize_callback' => fn( $value ) => intval( $value ),
 ```
 
+Wrap a function whose second argument means something else too: `sanitize_html_class()` returns it for an empty value,
+so used directly it stores the meta key when a field is cleared.
+
 Recommended `sanitize_callback` per field type, each storing the value the field reads back:
 
 | Field type                           | Meta type | `sanitize_callback`                                      |
@@ -166,7 +169,7 @@ Recommended `sanitize_callback` per field type, each storing the value the field
 | email                                | `string`  | `'sanitize_email'`                                       |
 | url                                  | `string`  | `'esc_url_raw'`                                          |
 | color                                | `string`  | `[ Convert::class, 'to_color' ]`, keeps an alpha channel |
-| color-palette, gradient-palette      | `string`  | `'sanitize_html_class'`                                  |
+| color-palette, gradient-palette      | `string`  | `fn( $value ) => sanitize_html_class( $value )`          |
 | number                               | `integer` | `fn( $value ) => Convert::to_type( $value, 'integer' )`  |
 | number                               | `number`  | `fn( $value ) => Convert::to_type( $value, 'number' )`   |
 | checkbox, toggle                     | `boolean` | `'rest_sanitize_boolean'`                                |
@@ -729,14 +732,14 @@ Styles. They have no custom color or gradient, use `color` for a free color.
 The stored value is the **slug** of the preset, i.e. `contrast` or `gradient-5`, like a block's `backgroundColor`, and
 `''` when the choice is cleared. What to do with the slug (a class, a CSS variable) is up to the code that reads it. A
 slug the theme no longer has shows nothing selected, and is kept until the author picks another one. Use
-`sanitize_html_class` as the `sanitize_callback`.
+`sanitize_html_class()` in the `sanitize_callback`, wrapped as below.
 
 ```php
 register_post_meta( 'my-post-type', 'my_page_color', [
     'type'              => 'string',
     'label'             => __( 'Page color', 'my-plugin' ),
     'default'           => '',
-    'sanitize_callback' => 'sanitize_html_class',
+    'sanitize_callback' => fn( $value ) => sanitize_html_class( $value ),
     'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
