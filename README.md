@@ -1,8 +1,11 @@
 # Fields and Columns
 
+[![WordPress 6.6+](https://img.shields.io/badge/WordPress-6.6%2B-21759b.svg)](https://wordpress.org/)
+[![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777bb4.svg)](https://www.php.net/)
+
 This plugin generates admin page **fields** and admin table **columns** from registered **post meta**, **term meta**,
 **user meta** and **settings** in WordPress. All you need to do is to add a `field` or `column` property when
-**registering** meta or setting keys with the native WordPress functions.
+**registering** meta or settings with the native WordPress functions.
 
 See [CHANGELOG.md](CHANGELOG.md) for release history.
 
@@ -1393,7 +1396,10 @@ There are no network settings.
 
 ## Build
 
-Requirements: Node (see `.nvmrc`), npm and Composer.
+Requirements:
+
+- PHP 8.2 or later and [Composer](https://getcomposer.org/) 2
+- Node 24.15 or later (see `.nvmrc`) and npm 11 or later
 
 ```bash
 composer install

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-06T09:45:15+00:00\n"
+"POT-Creation-Date: 2026-12-06T12:55:17+00:00\n"
 "Project-Id-Version: Fields and Columns 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/peroks-fields-columns\n"
 "X-Domain: peroks-fields-columns\n"
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the plugin
 #: peroks-fields-columns.php:4
-msgid "Admin fields and list table columns from the meta and settings you register with WordPress."
+msgid "Generates admin fields and table columns from registered post meta, term meta, user meta and settings."
 msgstr ""
 
 #. Author of the plugin
@@ -45,198 +45,198 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: inc/class-post-fields.php:77
-#: inc/class-render.php:114
+#: inc/class-post-fields.php:78
+#: inc/class-render.php:115
 msgid "Text"
 msgstr ""
 
-#: inc/class-post-fields.php:81
-#: inc/class-render.php:118
+#: inc/class-post-fields.php:82
+#: inc/class-render.php:119
 msgid "Telephone"
 msgstr ""
 
-#: inc/class-post-fields.php:85
-#: inc/class-render.php:122
+#: inc/class-post-fields.php:86
+#: inc/class-render.php:123
 msgid "Email"
 msgstr ""
 
-#: inc/class-post-fields.php:89
-#: inc/class-render.php:126
+#: inc/class-post-fields.php:90
+#: inc/class-render.php:127
 msgid "URL"
 msgstr ""
 
-#: inc/class-post-fields.php:93
-#: inc/class-render.php:130
+#: inc/class-post-fields.php:94
+#: inc/class-render.php:131
 msgid "Password"
 msgstr ""
 
-#: inc/class-post-fields.php:97
-#: inc/class-render.php:135
+#: inc/class-post-fields.php:98
+#: inc/class-render.php:136
 msgid "Number"
 msgstr ""
 
-#: inc/class-post-fields.php:101
-#: inc/class-render.php:139
+#: inc/class-post-fields.php:102
+#: inc/class-render.php:140
 msgid "Color picker"
 msgstr ""
 
-#: inc/class-post-fields.php:105
-#: inc/class-render.php:144
+#: inc/class-post-fields.php:106
+#: inc/class-render.php:145
 msgid "Color palette"
 msgstr ""
 
-#: inc/class-post-fields.php:109
-#: inc/class-render.php:149
+#: inc/class-post-fields.php:110
+#: inc/class-render.php:150
 msgid "Gradient palette"
 msgstr ""
 
-#: inc/class-post-fields.php:113
-#: inc/class-render.php:154
+#: inc/class-post-fields.php:114
+#: inc/class-render.php:155
 msgid "Date and time"
 msgstr ""
 
-#: inc/class-post-fields.php:117
-#: inc/class-render.php:159
+#: inc/class-post-fields.php:118
+#: inc/class-render.php:160
 msgid "Date"
 msgstr ""
 
-#: inc/class-post-fields.php:121
-#: inc/class-render.php:164
+#: inc/class-post-fields.php:122
+#: inc/class-render.php:165
 msgid "Time"
 msgstr ""
 
-#: inc/class-post-fields.php:125
-#: inc/class-render.php:174
+#: inc/class-post-fields.php:126
+#: inc/class-render.php:175
 msgid "Toggle"
 msgstr ""
 
-#: inc/class-post-fields.php:129
-#: inc/class-render.php:169
+#: inc/class-post-fields.php:130
+#: inc/class-render.php:170
 msgid "Checkbox"
 msgstr ""
 
-#: inc/class-post-fields.php:133
-#: inc/class-render.php:179
+#: inc/class-post-fields.php:134
+#: inc/class-render.php:180
 msgid "Multibox"
 msgstr ""
 
-#: inc/class-post-fields.php:137
-#: inc/class-render.php:185
+#: inc/class-post-fields.php:138
+#: inc/class-render.php:186
 msgid "Radio buttons"
 msgstr ""
 
-#: inc/class-post-fields.php:141
-#: inc/class-render.php:191
+#: inc/class-post-fields.php:142
+#: inc/class-render.php:192
 msgid "Dropdown"
 msgstr ""
 
-#: inc/class-post-fields.php:145
-#: inc/class-render.php:200
+#: inc/class-post-fields.php:146
+#: inc/class-render.php:201
 msgid "Post picker"
 msgstr ""
 
-#: inc/class-post-fields.php:149
-#: inc/class-render.php:196
+#: inc/class-post-fields.php:150
+#: inc/class-render.php:197
 msgid "Post selector"
 msgstr ""
 
-#: inc/class-post-fields.php:153
-#: inc/class-render.php:205
+#: inc/class-post-fields.php:154
+#: inc/class-render.php:206
 msgid "Textarea"
 msgstr ""
 
-#: inc/class-post-fields.php:157
-#: inc/class-render.php:214
+#: inc/class-post-fields.php:158
+#: inc/class-render.php:215
 msgid "List"
 msgstr ""
 
-#: inc/class-post-fields.php:161
-#: inc/class-render.php:219
+#: inc/class-post-fields.php:162
+#: inc/class-render.php:220
 msgid "Media"
 msgstr ""
 
-#: inc/class-post-fields.php:166
-#: inc/class-render.php:225
+#: inc/class-post-fields.php:167
+#: inc/class-render.php:226
 msgid "Focal point"
 msgstr ""
 
 #. Translators: %s: column name.
-#: inc/class-post-fields.php:410
+#: inc/class-post-fields.php:411
 #: inc/class-term-fields.php:429
 #: inc/class-user-fields.php:303
 #, php-format
 msgid "Table ordered by %s."
 msgstr ""
 
-#: inc/class-render.php:209
+#: inc/class-render.php:210
 msgid "Rich text"
 msgstr ""
 
-#: inc/class-render.php:376
+#: inc/class-render.php:407
 #: build/classic/password-field-control/index.js:1
 #: build/editor/password-field/index.js:1
 msgid "Show password"
 msgstr ""
 
-#: inc/class-render.php:833
+#: inc/class-render.php:864
 #: build/editor/post-selector-field/index.js:1
 msgid "— Select —"
 msgstr ""
 
-#: inc/class-render.php:868
+#: inc/class-render.php:899
 msgid "No posts found"
 msgstr ""
 
-#: inc/class-render.php:942
+#: inc/class-render.php:973
 #: build/editor/post-picker-field/index.js:1
 msgid "Search…"
 msgstr ""
 
-#: inc/class-render.php:1206
-#: inc/class-render.php:1208
+#: inc/class-render.php:1239
+#: inc/class-render.php:1241
 msgid "Insert from URL"
 msgstr ""
 
-#: inc/class-render.php:1207
-#: inc/class-render.php:1208
+#: inc/class-render.php:1240
+#: inc/class-render.php:1241
 msgid "Replace from URL"
 msgstr ""
 
-#: inc/class-render.php:1216
+#: inc/class-render.php:1249
 msgid "Paste or type URL"
 msgstr ""
 
-#: inc/class-render.php:1217
+#: inc/class-render.php:1250
 msgid "Apply"
 msgstr ""
 
-#: inc/class-render.php:1225
+#: inc/class-render.php:1258
 #: build/editor/media-field/index.js:1
 msgid "Select image"
 msgstr ""
 
-#: inc/class-render.php:1226
+#: inc/class-render.php:1259
 #: build/editor/media-field/index.js:1
 msgid "Select video"
 msgstr ""
 
-#: inc/class-render.php:1227
+#: inc/class-render.php:1260
 #: build/editor/media-field/index.js:1
 msgid "Select media"
 msgstr ""
 
-#: inc/class-render.php:1261
-#: inc/class-render.php:1262
+#: inc/class-render.php:1294
+#: inc/class-render.php:1295
 #: build/editor/media-field/index.js:1
 msgid "Replace"
 msgstr ""
 
-#: inc/class-render.php:1265
+#: inc/class-render.php:1298
 #: build/editor/media-field/index.js:1
 msgid "Remove"
 msgstr ""
 
-#: inc/class-render.php:1329
+#: inc/class-render.php:1362
 #: build/editor/focalpoint-field/index.js:1
 msgid "Select media to set a focal point."
 msgstr ""

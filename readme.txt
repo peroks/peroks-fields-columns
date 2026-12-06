@@ -8,11 +8,11 @@ Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Admin fields and list table columns from the meta and settings you register with WordPress.
+Generates admin fields and table columns from registered post meta, term meta, user meta and settings.
 
 == Description ==
 
-`register_post_meta()`, `register_term_meta()`, `register_meta()` and `register_setting()` register a value, but not the admin UI to edit it. This plugin is for developers: add a `field` or `column` property to the registration you already have, and the field or list table column appears.
+This plugin generates admin page **fields** and admin table **columns** from registered **post meta**, **term meta**, **user meta** and **settings** in WordPress. All you need to do is add a `field` or `column` property when **registering** meta or settings with the native WordPress functions.
 
 `
 register_post_meta( 'post', 'my_subtitle', [
