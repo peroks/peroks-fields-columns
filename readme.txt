@@ -19,7 +19,7 @@ register_post_meta( 'post', 'my_subtitle', [
     'type'              => 'string',
     'label'             => 'Subtitle',
     'sanitize_callback' => 'sanitize_text_field',
-    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => $allowed && current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'field'             => [ 'type' => 'text' ],
