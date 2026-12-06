@@ -56,6 +56,10 @@ Yes. Fields and columns come from registrations in your theme or plugin. There i
 
 The meta key must be registered with `show_in_rest`, and you must be allowed to edit it.
 
+= Does the plugin sanitize values or check permissions? =
+
+A post, term or user meta field is only shown to a user who may edit it, but the rules are yours: register a `sanitize_callback` for every meta key and setting, and an `auth_callback` to restrict who can edit a meta key. The plugin adds no sanitizing of its own.
+
 == Changelog ==
 
 = 2.0.0 =

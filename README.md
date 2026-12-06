@@ -26,8 +26,8 @@ for post meta in the block editor.
 
 Fields and Columns is a tried-and-true, maintained alternative to doing that yourself on every project — with 25 field
 types already built in. Add one `field` property to the same `args` array you already pass to those functions, and you
-get a rendered control for free — built straight from the label, description, and `sanitize_callback` already in it,
-nonce-checked and escaped for you. Solved once, in one place, instead of re-solved (and re-debugged) per project.
+get a rendered control for free — built straight from the label and description already in it, nonce-checked and escaped
+for you. Solved once, in one place, instead of re-solved (and re-debugged) per project.
 
 The same applies to admin table **Columns**: one `column` property on the same registration generates a corresponding
 column — optionally hidable, sortable, and searchable.
@@ -59,10 +59,9 @@ register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
 Post meta keys **must** be registered with `'show_in_rest' => true` to be available in the block editor. Without it, no
 field will be generated.
 
-A post, term or user meta field is only shown to a user who can edit its meta key, so it can't be saved either.
-WordPress decides with `edit_post_meta`, `edit_term_meta` or `edit_user_meta`, which runs the `auth_callback` of the
-registered meta. Without one, a key starting with an underscore is protected and its field is never shown. The add term
-form has no term to check yet, so it shows all fields, but saves only those the user can edit on the new term.
+A post, term or user meta field is only shown to a user who can edit its meta key, so it can't be saved either, see
+[Set security callbacks](#set-security-callbacks). The add term form has no term to check yet, so it shows all fields,
+but saves only those the user can edit on the new term.
 
 ### Minimal term, user and setting field examples
 
@@ -112,11 +111,23 @@ register_setting( 'setting-page-slug', 'peroks_fields_columns_test_text', [
 
 For setting fields, the `section` property is **required** inside the `field` array. See more about sections below.
 
+### Set security callbacks
+
+Fields and Columns builds the admin UI for what you register. It adds no sanitizing or permission checks of its own, so
+set the callbacks that decide what a valid value is and who may change it.
+
+- **`sanitize_callback`:** register one for every meta key and setting. The plugin adds none: without it, a submitted
+  value is only converted to its type, and markup is stored as typed.
+- **`auth_callback`** (post, term and user meta): register one to restrict who can edit a key. WordPress decides with
+  `edit_post_meta`, `edit_term_meta` or `edit_user_meta`, which runs it. Without it, anyone who can edit the post, term
+  or user can edit the key, including users on their own profile. A key starting with an underscore is protected
+  instead. Nobody can edit a protected key, or one whose callback returns false, and its field is never shown, except
+  for a super admin on a multisite.
+
 ### Recommended meta/setting args
 
-In the examples above, the meta/setting args `type`, `sanitize_callback` and `show_in_rest` have mostly been omitted for
-brevity. This is **not** best practice, and you should at least include `type` and `sanitize_callback` when registering
-meta and settings, e.g. like this:
+The examples above mostly leave out `type`, `sanitize_callback` and `show_in_rest` for brevity. Include at least `type`
+and `sanitize_callback` when registering meta and settings, e.g. like this:
 
 ```php
 register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
@@ -164,8 +175,9 @@ Recommended `sanitize_callback` per field type, each storing the value the field
 | date, datetime, time                 | `string`  | `'sanitize_text_field'`                                  |
 | focalpoint, richtext                 |           | See their own sections below.                            |
 
-A cleared number never reaches the `sanitize_callback`: the conversion below turns it into `null`, which deletes the
-value, so the registered default applies. The block editor sends `null` too. A setting stores its registered default.
+A cleared number is `null` after the conversion below, which deletes the value, so the registered default applies, and
+it never reaches the `sanitize_callback`. The block editor sends `null` too. A setting stores its registered default
+instead, and the `sanitize_callback` receives that.
 
 ### Conversion and sanitizing
 
@@ -183,7 +195,9 @@ Every save on term, user and setting screens follows the same steps, the way cor
 2. **Type (core):** `rest_sanitize_value_from_schema()` converts the value to its type, i.e. `"10"` to `10`. The value
    isn't validated on these screens yet: an invalid value, i.e. an option that doesn't exist, is stored as sanitized. In
    the block editor, REST validates it.
-3. **Sanitizing (the developer):** the registered `sanitize_callback` runs last, when the value is stored.
+3. **Sanitizing (the developer):** the registered `sanitize_callback` runs last, when the value is stored. On term and
+   user screens it also runs on the default, the new and the current value, to compare them, so up to four times in one
+   save. It must give the same result when it runs on its own output, and have no side effects.
 
 **The schema** is the registered `show_in_rest.schema` when there is one. Otherwise, on term, user and setting screens,
 it comes from the field type's `get_schema` callback, see "Custom field types". The registered `type` always wins, and
@@ -920,14 +934,12 @@ register_setting( 'test-setting-page', 'peroks_fields_columns_test_richtext', [
 ] );
 ```
 
-**Sanitization is your responsibility, and it matters more here than for other field types.** peroks-fields-columns
-never supplies a default `sanitize_callback` for any field type. `textarea` and `list` escape the stored value on every
-render, so the admin never runs it, but a missing `sanitize_callback` stores what is typed, markup included, for
-whatever else reads the meta, i.e. your theme. `richtext` cannot have that same fallback: preserving real HTML through
-re-renders is the entire point of the field, so whatever is stored is rendered live inside the TinyMCE editor with no
-plugin-level safety net. A missing or weak `sanitize_callback` here is a genuine stored-XSS risk. Always sanitize on
-save — the recommended pattern above mirrors how WordPress core treats `post_content`: users with the `unfiltered_html`
-capability can save raw HTML, everyone else is filtered through `wp_kses_post()`.
+**A `sanitize_callback` matters more here than for other field types.** `textarea` and `list` escape the stored value on
+every render, so a missing callback only stores markup for whatever else reads the meta, i.e. your theme. `richtext`
+can't do that: preserving real HTML through re-renders is the point of the field, so whatever is stored is rendered live
+inside the TinyMCE editor. A missing or weak callback is a genuine stored-XSS risk. The pattern above mirrors how
+WordPress core treats `post_content`: users with the `unfiltered_html` capability can save raw HTML, everyone else is
+filtered through `wp_kses_post()`.
 
 The following properties are supported inside the `field` array for `richtext`:
 
