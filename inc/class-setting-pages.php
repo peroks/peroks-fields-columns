@@ -233,6 +233,11 @@ class Setting_Pages {
 			printf( '<div class="wrap">' );
 			printf( '<h1 class="peroks-fields-columns-settings-page__title">%s</h1>', esc_html( get_admin_page_title() ) );
 
+			// Core prints the notices, e.g. "Settings saved", only on pages under Settings.
+			if ( 'options-general.php' !== $this->args['parent_slug'] ) {
+				settings_errors();
+			}
+
 			if ( $this->args['page_description'] ) {
 				printf( '<p class="peroks-fields-columns-settings-page__description description">%s</p>',
 					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered with wp_kses().
