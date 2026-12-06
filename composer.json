@@ -33,10 +33,9 @@
 		"sort-packages": true
 	},
 	"scripts": {
-		"i18n:po": [
+		"i18n:pot": [
 			"npm run build",
-			"wp i18n make-pot . languages/peroks-fields-columns.pot --exclude=src,dev,dist --skip-block-json",
-			"wp i18n update-po languages/peroks-fields-columns.pot"
+			"wp i18n make-pot . languages/peroks-fields-columns.pot --exclude=src,dev,dist --skip-block-json"
 		],
 		"lint": [
 			"phpcbf",
