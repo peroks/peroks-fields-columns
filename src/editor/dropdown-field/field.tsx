@@ -12,8 +12,8 @@ import { BaseFieldset } from '../base-fieldset';
 import { Convert } from '../convert';
 
 const DEFAULT_OPTION: OptionProps = {
-	label: __('Default', 'peroks-fields-columns'),
 	value: '',
+	label: __('Default', 'peroks-fields-columns'),
 };
 
 function getOption(selected: string | undefined, options: OptionProps[]) {

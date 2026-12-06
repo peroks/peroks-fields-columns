@@ -630,7 +630,7 @@ register_setting( 'test-setting-page', 'peroks_fields_columns_test_radio', [
 ] );
 ```
 
-#### Post Selector example
+#### Post selector example
 
 The `post-selector` field type renders a hierarchical post selector. In the **block editor** it uses `TreeSelect` from
 `@wordpress/components`. In the **admin** (term, user, settings) it uses the native `wp_dropdown_pages()` function. The
@@ -673,7 +673,7 @@ in classic admin only.
 The classic admin lists the posts of `post_status`. A stored post that isn't listed, i.e. a draft, shows as none, and
 saving stores that: add its status to `post_status` to keep it selectable.
 
-#### Post Picker example
+#### Post picker example
 
 The `post-picker` field type is a live-search box backed by the `/wp/v2/search` REST endpoint, in the block editor and
 in classic admin (term, user and setting fields). It is suited for non-hierarchical post types or large post collections
@@ -920,7 +920,7 @@ other sources, e.g. other REST clients, `update_post_meta()` or WP-CLI.
 The `time` field type stores a **24-hour `HH:mm` string** (e.g. `"15:00"`) — no date component. Use
 `sanitize_text_field` as the `sanitize_callback` and `'type' => 'string'` for the meta registration.
 
-#### Richtext example
+#### Rich text example
 
 The `richtext` field type renders a classic (TinyMCE + Quicktags) editor for term meta, user meta and setting fields. It
 is **not available for post meta** — post content already has the full block editor available via its own React panel.

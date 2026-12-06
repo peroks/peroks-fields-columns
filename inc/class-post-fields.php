@@ -9,8 +9,8 @@ declare( strict_types = 1 );
 namespace Peroks\Fields_Columns;
 
 use WP_Meta_Query;
-use WP_Screen;
 use WP_Query;
+use WP_Screen;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -43,6 +43,7 @@ class Post_Fields extends Base_Sections {
 	 */
 	protected function __construct() {
 		parent::__construct();
+		// Initialize the post meta fields and columns on the current screen.
 		add_action( 'current_screen', [ $this, 'init' ], 5 );
 	}
 
@@ -109,15 +110,15 @@ class Post_Fields extends Base_Sections {
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'datetime'         => [
-				'name'            => __( 'DateTime picker', 'peroks-fields-columns' ),
+				'name'            => __( 'Date and time', 'peroks-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'date'             => [
-				'name'            => __( 'Date picker', 'peroks-fields-columns' ),
+				'name'            => __( 'Date', 'peroks-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'time'             => [
-				'name'            => __( 'Time picker', 'peroks-fields-columns' ),
+				'name'            => __( 'Time', 'peroks-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'toggle'           => [
@@ -141,11 +142,11 @@ class Post_Fields extends Base_Sections {
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'post-picker'      => [
-				'name'            => __( 'Post Picker', 'peroks-fields-columns' ),
+				'name'            => __( 'Post picker', 'peroks-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'post-selector'    => [
-				'name'            => __( 'Post Selector', 'peroks-fields-columns' ),
+				'name'            => __( 'Post selector', 'peroks-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'textarea'         => [
@@ -187,7 +188,7 @@ class Post_Fields extends Base_Sections {
 	/**
 	 * Initialize post meta fields.
 	 *
-	 * @param \WP_Screen $screen The current screen.
+	 * @param WP_Screen $screen The current screen.
 	 */
 	public function init( WP_Screen $screen ): void {
 		// Only proceed on post-related screens.
@@ -344,6 +345,7 @@ class Post_Fields extends Base_Sections {
 			return $column_names;
 		} );
 
+		// Display the post meta values in the columns.
 		add_action( "manage_{$this->screen->post_type}_posts_custom_column", function ( string $column_name, int $post_id ): void {
 			$args = $this->columns[ $column_name ] ?? [];
 
@@ -527,7 +529,7 @@ class Post_Fields extends Base_Sections {
 	}
 
 	/**
-	 * Enqueues the post panel assets,
+	 * Enqueues the post panel assets.
 	 */
 	public function enqueue_post_panel(): string {
 		$asset_path = Plugin::path( 'build/editor/index.asset.php' );

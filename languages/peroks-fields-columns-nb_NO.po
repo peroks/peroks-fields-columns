@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Norsk bokmål\n"
 "Last-Translator: Peroks\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-06T00:53:53+00:00\n"
+"PO-Revision-Date: 2026-12-06T09:45:16+00:00\n"
 "POT-Creation-Date: 2026-11-07T15:12:54+00:00\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Project-Id-Version: Fields and Columns 2.0.0\n"
@@ -41,211 +41,202 @@ msgstr ""
 
 #: inc/class-base-sections.php:90
 #: inc/class-setting-fields.php:55
-#: inc/class-setting-pages.php:222
+#: inc/class-setting-pages.php:207
 msgid "Settings"
 msgstr "Innstillinger"
 
-#: inc/class-post-fields.php:76
-#: inc/class-render.php:111
+#: inc/class-post-fields.php:77
+#: inc/class-render.php:114
 msgid "Text"
 msgstr "Tekst"
 
-#: inc/class-post-fields.php:80
-#: inc/class-render.php:115
+#: inc/class-post-fields.php:81
+#: inc/class-render.php:118
 msgid "Telephone"
 msgstr "Telefon"
 
-#: inc/class-post-fields.php:84
-#: inc/class-render.php:119
+#: inc/class-post-fields.php:85
+#: inc/class-render.php:122
 msgid "Email"
 msgstr "E-post"
 
-#: inc/class-post-fields.php:88
-#: inc/class-render.php:123
+#: inc/class-post-fields.php:89
+#: inc/class-render.php:126
 msgid "URL"
 msgstr "URL"
 
-#: inc/class-post-fields.php:92
-#: inc/class-render.php:127
+#: inc/class-post-fields.php:93
+#: inc/class-render.php:130
 msgid "Password"
 msgstr "Passord"
 
-#: inc/class-post-fields.php:96
-#: inc/class-render.php:132
+#: inc/class-post-fields.php:97
+#: inc/class-render.php:135
 msgid "Number"
 msgstr "Tall"
 
-#: inc/class-post-fields.php:100
-#: inc/class-render.php:136
+#: inc/class-post-fields.php:101
+#: inc/class-render.php:139
 msgid "Color picker"
 msgstr "Fargevelger"
 
-#: inc/class-post-fields.php:104
-#: inc/class-render.php:141
+#: inc/class-post-fields.php:105
+#: inc/class-render.php:144
 msgid "Color palette"
 msgstr "Fargepalett"
 
-#: inc/class-post-fields.php:108
-#: inc/class-render.php:146
+#: inc/class-post-fields.php:109
+#: inc/class-render.php:149
 msgid "Gradient palette"
 msgstr "Gradientpalett"
 
-#: inc/class-post-fields.php:112
-msgid "DateTime picker"
-msgstr "Dato- og tidsvelger"
+#: inc/class-post-fields.php:113
+#: inc/class-render.php:154
+msgid "Date and time"
+msgstr "Dato og tid"
 
-#: inc/class-post-fields.php:116
-msgid "Date picker"
-msgstr "Datovelger"
+#: inc/class-post-fields.php:117
+#: inc/class-render.php:159
+msgid "Date"
+msgstr "Dato"
 
-#: inc/class-post-fields.php:120
-msgid "Time picker"
-msgstr "Tidsvelger"
+#: inc/class-post-fields.php:121
+#: inc/class-render.php:164
+msgid "Time"
+msgstr "Tid"
 
-#: inc/class-post-fields.php:124
-#: inc/class-render.php:171
+#: inc/class-post-fields.php:125
+#: inc/class-render.php:174
 msgid "Toggle"
 msgstr "Bryter"
 
-#: inc/class-post-fields.php:128
-#: inc/class-render.php:166
+#: inc/class-post-fields.php:129
+#: inc/class-render.php:169
 msgid "Checkbox"
 msgstr "Avkrysningsboks"
 
-#: inc/class-post-fields.php:132
-#: inc/class-render.php:176
+#: inc/class-post-fields.php:133
+#: inc/class-render.php:179
 msgid "Multibox"
 msgstr "Flervalg"
 
-#: inc/class-post-fields.php:136
-#: inc/class-render.php:182
+#: inc/class-post-fields.php:137
+#: inc/class-render.php:185
 msgid "Radio buttons"
 msgstr "Alternativknapper"
 
-#: inc/class-post-fields.php:140
-#: inc/class-render.php:188
+#: inc/class-post-fields.php:141
+#: inc/class-render.php:191
 msgid "Dropdown"
 msgstr "Nedtrekksmeny"
 
-#: inc/class-post-fields.php:144
-#: inc/class-render.php:197
-msgid "Post Picker"
+#: inc/class-post-fields.php:145
+#: inc/class-render.php:200
+msgid "Post picker"
 msgstr "Innleggsvelger"
 
-#: inc/class-post-fields.php:148
-#: inc/class-render.php:193
-msgid "Post Selector"
+#: inc/class-post-fields.php:149
+#: inc/class-render.php:196
+msgid "Post selector"
 msgstr "Innleggsutvalg"
 
-#: inc/class-post-fields.php:152
-#: inc/class-render.php:202
+#: inc/class-post-fields.php:153
+#: inc/class-render.php:205
 msgid "Textarea"
 msgstr "Tekstområde"
 
-#: inc/class-post-fields.php:156
-#: inc/class-render.php:211
+#: inc/class-post-fields.php:157
+#: inc/class-render.php:214
 msgid "List"
 msgstr "Liste"
 
-#: inc/class-post-fields.php:160
-#: inc/class-render.php:216
+#: inc/class-post-fields.php:161
+#: inc/class-render.php:219
 msgid "Media"
 msgstr "Media"
 
-#: inc/class-post-fields.php:165
-#: inc/class-render.php:222
+#: inc/class-post-fields.php:166
+#: inc/class-render.php:225
 msgid "Focal point"
 msgstr "Fokuspunkt"
 
 #. Translators: %s: column name.
-#: inc/class-post-fields.php:408
-#: inc/class-term-fields.php:428
-#: inc/class-user-fields.php:298
+#: inc/class-post-fields.php:410
+#: inc/class-term-fields.php:429
+#: inc/class-user-fields.php:303
 #, php-format
 msgid "Table ordered by %s."
 msgstr "Tabellen sortert etter %s."
 
-#: inc/class-render.php:151
-msgid "Date and time"
-msgstr "Dato og tid"
-
-#: inc/class-render.php:156
-msgid "Date"
-msgstr "Dato"
-
-#: inc/class-render.php:161
-msgid "Time"
-msgstr "Tid"
-
-#: inc/class-render.php:206
-msgid "Richtext"
+#: inc/class-render.php:209
+msgid "Rich text"
 msgstr "Rik tekst"
 
-#: inc/class-render.php:373
+#: inc/class-render.php:376
 #: build/classic/password-field-control/index.js:1
 #: build/editor/password-field/index.js:1
 msgid "Show password"
 msgstr "Vis passord"
 
-#: inc/class-render.php:826
+#: inc/class-render.php:833
 #: build/editor/post-selector-field/index.js:1
 msgid "— Select —"
 msgstr "— Velg —"
 
-#: inc/class-render.php:863
+#: inc/class-render.php:868
 msgid "No posts found"
 msgstr "Fant ikke noen innlegg"
 
-#: inc/class-render.php:927
+#: inc/class-render.php:942
 #: build/editor/post-picker-field/index.js:1
 msgid "Search…"
 msgstr "Søk …"
 
-#: inc/class-render.php:1191
-#: inc/class-render.php:1193
+#: inc/class-render.php:1206
+#: inc/class-render.php:1208
 msgid "Insert from URL"
 msgstr "Sett inn fra nettadresse"
 
-#: inc/class-render.php:1192
-#: inc/class-render.php:1193
+#: inc/class-render.php:1207
+#: inc/class-render.php:1208
 msgid "Replace from URL"
 msgstr "Erstatt fra nettadresse"
 
-#: inc/class-render.php:1201
+#: inc/class-render.php:1216
 msgid "Paste or type URL"
 msgstr "Lim inn eller skriv URL"
 
-#: inc/class-render.php:1202
+#: inc/class-render.php:1217
 msgid "Apply"
 msgstr "Bruk"
 
-#: inc/class-render.php:1210
+#: inc/class-render.php:1225
 #: build/editor/media-field/index.js:1
 msgid "Select image"
 msgstr "Velg bilde"
 
-#: inc/class-render.php:1211
+#: inc/class-render.php:1226
 #: build/editor/media-field/index.js:1
 msgid "Select video"
 msgstr "Velg video"
 
-#: inc/class-render.php:1212
+#: inc/class-render.php:1227
 #: build/editor/media-field/index.js:1
 msgid "Select media"
 msgstr "Velg media"
 
-#: inc/class-render.php:1246
-#: inc/class-render.php:1247
+#: inc/class-render.php:1261
+#: inc/class-render.php:1262
 #: build/editor/media-field/index.js:1
 msgid "Replace"
 msgstr "Erstatt"
 
-#: inc/class-render.php:1250
+#: inc/class-render.php:1265
 #: build/editor/media-field/index.js:1
 msgid "Remove"
 msgstr "Fjern"
 
-#: inc/class-render.php:1314
+#: inc/class-render.php:1329
 #: build/editor/focalpoint-field/index.js:1
 msgid "Select media to set a focal point."
 msgstr "Velg media for å angi et fokuspunkt."

@@ -5,9 +5,6 @@
  * @package peroks-fields-columns
  */
 
-// phpcs:disable Squiz.Commenting.FunctionComment.MissingParamTag
-// phpcs:disable Squiz.Commenting.FunctionComment.MissingParamName
-
 declare( strict_types = 1 );
 namespace Peroks\Fields_Columns;
 
@@ -66,20 +63,9 @@ class Setting_Pages {
 	 * call this function and the `add_*` methods earlier without problems.
 	 *
 	 * @param string $slug The settings page slug.
-	 * @param array{
-	 *   'menu_type'?: string,
-	 *   'menu_title': string,
-	 *   'page_title': string,
-	 *   'page_description'?: string,
-	 *   'parent_slug'?: string,
-	 *   'form_action'?: string,
-	 *   'capability'?: string,
-	 *   'load_page_callback'?: callable,
-	 *   'show_page_callback'?: callable,
-	 *   'icon_url'?: string,
-	 *   'position'?: int,
-	 *   'plugin_basename'?: string,
-	 * } $args The settings page arguments.
+	 * @param array  $args The settings page arguments keyed by: menu_type, menu_title, page_title, page_description,
+	 *                     parent_slug, form_action, capability, load_page_callback, show_page_callback, icon_url, position,
+	 *                     plugin_basename. The menu and page titles default to the slug.
 	 *
 	 * @return static|null A new or existing settings page instance matching the slug,
 	 * or null if the slug is empty.
@@ -100,20 +86,9 @@ class Setting_Pages {
 	 * Constructor.
 	 *
 	 * @param string $slug The settings page slug.
-	 * @param array{
-	 *   'menu_type'?: string,
-	 *   'menu_title': string,
-	 *   'page_title': string,
-	 *   'page_description'?: string,
-	 *   'parent_slug'?: string,
-	 *   'form_action'?: string,
-	 *   'capability'?: string,
-	 *   'load_page_callback'?: callable,
-	 *   'show_page_callback'?: callable,
-	 *   'icon_url'?: string,
-	 *   'position'?: int,
-	 *   'plugin_basename'?: string,
-	 * } $args The settings page arguments
+	 * @param array  $args The settings page arguments keyed by: menu_type, menu_title, page_title, page_description,
+	 *                     parent_slug, form_action, capability, load_page_callback, show_page_callback, icon_url, position,
+	 *                     plugin_basename. The menu and page titles default to the slug.
 	 */
 	protected function __construct( string $slug, array $args ) {
 		$this->slug  = $slug;
@@ -240,7 +215,7 @@ class Setting_Pages {
 	 */
 	public function show_page(): void {
 		if ( current_user_can( $this->args['capability'] ) ) {
-			printf( '<div class="wrap">' );
+			echo '<div class="wrap">';
 			printf( '<h1 class="peroks-fields-columns-settings-page__title">%s</h1>', esc_html( get_admin_page_title() ) );
 
 			// Core prints the notices, e.g. "Settings saved", only on pages under Settings.
@@ -261,8 +236,8 @@ class Setting_Pages {
 			do_settings_sections( $this->slug );
 			submit_button();
 
-			printf( '</form>' );
-			printf( '</div>' );
+			echo '</form>';
+			echo '</div>';
 		}
 	}
 }

@@ -10,6 +10,7 @@ declare( strict_types = 1 );
 use Peroks\Fields_Columns\Convert;
 use Peroks\Fields_Columns\Setting_Fields;
 
+// Register the demo settings.
 add_action( 'init', function () {
 	peroks_fields_columns_test_setting_meta();
 } );

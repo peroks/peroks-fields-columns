@@ -10,7 +10,7 @@
 
 	.components-button {
 		gap: 0.5em;
+		inline-size: 100%;
 		justify-content: flex-start;
-		width: 100%;
 	}
 }

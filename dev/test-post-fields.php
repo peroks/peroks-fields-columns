@@ -11,6 +11,7 @@ use Peroks\Fields_Columns\Convert;
 use Peroks\Fields_Columns\Post_Fields;
 use Peroks\Fields_Columns\Schema;
 
+// Register the demo post type and post meta.
 add_action( 'init', function () {
 	peroks_fields_columns_test_register_post_type();
 	peroks_fields_columns_test_register_post_meta();

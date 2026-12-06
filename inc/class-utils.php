@@ -405,7 +405,7 @@ class Utils {
 	 */
 	public static function has_color_alpha( array $args ): bool {
 		$drops_alpha = 'sanitize_hex_color' === ( $args['sanitize_callback'] ?? null );
-		return (bool) ( $args['field']['attributes']['enableAlpha'] ?? ! $drops_alpha );
+		return boolval( $args['field']['attributes']['enableAlpha'] ?? ! $drops_alpha );
 	}
 
 	/**

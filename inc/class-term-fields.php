@@ -246,7 +246,7 @@ class Term_Fields extends Base_Sections {
 				default           => '',
 			};
 
-			if ( $screen && class_exists( WP_Screen::class ) ) {
+			if ( $screen ) {
 				WP_Screen::get( $screen )->set_current_screen();
 			}
 		}
@@ -255,7 +255,7 @@ class Term_Fields extends Base_Sections {
 	/**
 	 * Initialize term meta fields and columns.
 	 *
-	 * @param \WP_Screen $screen The current screen.
+	 * @param WP_Screen $screen The current screen.
 	 */
 	public function init( WP_Screen $screen ): void {
 		// Only proceed on term-related screens.
@@ -293,7 +293,7 @@ class Term_Fields extends Base_Sections {
 		}
 
 		// Initialize term meta columns.
-		if ( $this->columns && in_array( $this->screen->base, [ 'edit-tags' ], true ) ) {
+		if ( $this->columns && 'edit-tags' === $this->screen->base ) {
 			add_action( 'current_screen', [ $this, 'init_columns' ] );
 			add_action( 'current_screen', [ $this, 'init_hidden_columns' ] );
 			add_action( 'current_screen', [ $this, 'init_sortable_columns' ] );
@@ -365,6 +365,7 @@ class Term_Fields extends Base_Sections {
 			return $column_names;
 		} );
 
+		// Display the term meta values in the columns.
 		add_filter( "manage_{$this->screen->taxonomy}_custom_column", function ( string $output, string $column_name, int $term_id ) {
 			$args = $this->columns[ $column_name ] ?? [];
 

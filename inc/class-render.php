@@ -193,11 +193,11 @@ class Render {
 				'get_schema'     => [ Schema::class, 'for_options' ],
 			],
 			'post-selector'    => [
-				'name'           => __( 'Post Selector', 'peroks-fields-columns' ),
+				'name'           => __( 'Post selector', 'peroks-fields-columns' ),
 				'render_control' => [ static::class, 'post_selector_control' ],
 			],
 			'post-picker'      => [
-				'name'            => __( 'Post Picker', 'peroks-fields-columns' ),
+				'name'            => __( 'Post picker', 'peroks-fields-columns' ),
 				'enqueue_control' => [ static::class, 'post_picker_enqueue' ],
 				'render_control'  => [ static::class, 'post_picker_control' ],
 			],
@@ -206,7 +206,7 @@ class Render {
 				'render_control' => [ static::class, 'textarea_control' ],
 			],
 			'richtext'         => [
-				'name'            => __( 'Richtext', 'peroks-fields-columns' ),
+				'name'            => __( 'Rich text', 'peroks-fields-columns' ),
 				'enqueue_control' => [ static::class, 'richtext_enqueue' ],
 				'render_control'  => [ static::class, 'richtext_control' ],
 			],
@@ -1207,8 +1207,8 @@ class Render {
 				esc_attr__( 'Replace from URL', 'peroks-fields-columns' ),
 				esc_html( $url ? __( 'Replace from URL', 'peroks-fields-columns' ) : __( 'Insert from URL', 'peroks-fields-columns' ) )
 			);
-			$url_row    = sprintf(
-				'<div class="media-field-control__url" hidden>
+			$url_row    = sprintf( '
+				<div class="media-field-control__url" hidden>
 					<input type="url" placeholder="%1$s" aria-label="%1$s">
 					<button type="button" class="button apply-url">%2$s</button>
 					<p class="media-field-control__error" role="alert"></p>

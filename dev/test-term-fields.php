@@ -10,6 +10,7 @@ declare( strict_types = 1 );
 use Peroks\Fields_Columns\Convert;
 use Peroks\Fields_Columns\Term_Fields;
 
+// Register the demo taxonomy and term meta.
 add_action( 'init', function () {
 	peroks_fields_columns_test_taxonomy();
 	peroks_fields_columns_test_term_meta();

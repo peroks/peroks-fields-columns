@@ -43,6 +43,8 @@ class User_Fields extends Base_Sections {
 	 */
 	protected function __construct() {
 		parent::__construct();
+
+		// Initialize the user meta fields and columns on the current screen.
 		add_action( 'current_screen', [ $this, 'init' ], 5 );
 	}
 
@@ -149,7 +151,7 @@ class User_Fields extends Base_Sections {
 	/**
 	 * Initialize user meta fields and columns.
 	 *
-	 * @param \WP_Screen $screen The current screen.
+	 * @param WP_Screen $screen The current screen.
 	 */
 	public function init( WP_Screen $screen ): void {
 		// Only proceed on user-related screens.
@@ -184,7 +186,7 @@ class User_Fields extends Base_Sections {
 		}
 
 		// Initialize user meta columns in user tables.
-		if ( $this->columns && in_array( $this->screen->base, [ 'users' ], true ) ) {
+		if ( $this->columns && 'users' === $this->screen->base ) {
 			add_action( 'current_screen', [ $this, 'init_columns' ] );
 			add_action( 'current_screen', [ $this, 'init_hidden_columns' ] );
 			add_action( 'current_screen', [ $this, 'init_sortable_columns' ] );
@@ -205,6 +207,7 @@ class User_Fields extends Base_Sections {
 				}, $section_args['priority'] ?? 10 );
 			}
 
+			// Store the values when the own profile is saved.
 			add_action( 'personal_options_update', [ $this, 'store_values' ] );
 		}
 
@@ -217,6 +220,7 @@ class User_Fields extends Base_Sections {
 				}, $section_args['priority'] ?? 10 );
 			}
 
+			// Store the values when another user's profile is saved.
 			add_action( 'edit_user_profile_update', [ $this, 'store_values' ] );
 		}
 	}
@@ -235,6 +239,7 @@ class User_Fields extends Base_Sections {
 			return $column_names;
 		} );
 
+		// Display the user meta values in the columns.
 		add_filter( 'manage_users_custom_column', function ( string $output, string $column_name, int $user_id ) {
 			$args = $this->columns[ $column_name ] ?? [];
 
