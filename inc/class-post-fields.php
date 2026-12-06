@@ -43,6 +43,7 @@ class Post_Fields extends Base_Sections {
 	 */
 	protected function __construct() {
 		parent::__construct();
+
 		// Initialize the post meta fields and columns on the current screen.
 		add_action( 'current_screen', [ $this, 'init' ], 5 );
 	}
@@ -235,7 +236,7 @@ class Post_Fields extends Base_Sections {
 	public function init_fields(): void {
 		// Enqueue post panel assets with sections and fields.
 		add_action( 'enqueue_block_editor_assets', function (): void {
-			$handle = $this->enqueue_post_panel();
+			$handle = $this->enqueue_assets();
 
 			if ( empty( $handle ) ) {
 				return;
@@ -529,13 +530,13 @@ class Post_Fields extends Base_Sections {
 	}
 
 	/**
-	 * Enqueues the post panel assets.
+	 * Enqueues the shared block editor script and style, `peroks-fields-columns-editor`.
 	 */
-	public function enqueue_post_panel(): string {
+	public function enqueue_assets(): string {
 		$asset_path = Plugin::path( 'build/editor/index.asset.php' );
 
 		if ( file_exists( $asset_path ) ) {
-			$handle = 'peroks-fields-columns-post-panel';
+			$handle = 'peroks-fields-columns-editor';
 			$style  = Plugin::url( 'build/editor/index.css' );
 			$script = Plugin::url( 'build/editor/index.js' );
 			$asset  = require $asset_path;
@@ -557,20 +558,29 @@ class Post_Fields extends Base_Sections {
 	/**
 	 * Enqueues the block editor script and style of a built-in post meta field type.
 	 *
-	 * Built from `src/editor/{type}-field/` and registered as `peroks-fields-columns-editor-{type}`
-	 * (see Setup::register_editor_assets()). The script adds the field type's
-	 * 'peroksFieldsColumns.editor.RenderField' filter.
+	 * Built from `src/editor/{type}-field/` and enqueued as `peroks-fields-columns-editor-{type}`.
+	 * The script adds the field type's 'peroksFieldsColumns.editor.RenderField' filter.
 	 *
 	 * @param string $key The post meta key.
 	 * @param array  $args The post meta args.
 	 */
 	public static function enqueue_field( string $key, array $args ): void {
-		$handle = 'peroks-fields-columns-editor-' . Utils::get_field_type( $args );
+		$field_type = Utils::get_field_type( $args );
+		$field_path = "build/editor/{$field_type}-field/index";
+		$asset_path = Plugin::path( "{$field_path}.asset.php" );
 
-		wp_enqueue_script( $handle );
+		if ( file_exists( $asset_path ) ) {
+			$handle     = "peroks-fields-columns-editor-{$field_type}";
+			$script_url = Plugin::url( "{$field_path}.js" );
+			$style_url  = Plugin::url( "{$field_path}.css" );
+			$asset      = require $asset_path;
 
-		if ( wp_style_is( $handle, 'registered' ) ) {
-			wp_enqueue_style( $handle );
+			wp_enqueue_script( $handle, $script_url, $asset['dependencies'], $asset['version'], [ 'strategy' => 'defer' ] );
+			wp_set_script_translations( $handle, 'peroks-fields-columns' );
+
+			if ( file_exists( Plugin::path( "{$field_path}.css" ) ) ) {
+				wp_enqueue_style( $handle, $style_url, [], $asset['version'] );
+			}
 		}
 	}
 }

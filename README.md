@@ -318,7 +318,8 @@ too, i.e. per-field data added with `wp_add_inline_script()`.
  * @param array  $args The registered meta or setting args.
  */
 function ( string $key, array $args ): void {
-    wp_enqueue_script( 'your-script-handle' ); // Registered, i.e. on admin_enqueue_scripts.
+    // Registers and enqueues in one call, so the script is only registered on pages with your field type.
+    wp_enqueue_script( 'your-script-handle', plugins_url( 'build/index.js', __FILE__ ), [ 'jquery' ], '1.0.0' );
     wp_enqueue_media(); // Or anything else the control needs.
 }
 ```
@@ -414,7 +415,7 @@ add_filter( 'peroks_fields_columns/post/field_types', function ( array $field_ty
         'name'            => __( 'Custom field type name', 'your-text-domain' ),
         // Optional: enqueues the script adding your filter, for each field of this type on the screen.
         'enqueue_control' => function ( string $key, array $args ): void {
-            wp_enqueue_script( 'your-script-handle' ); // Registered, i.e. on admin_init.
+            wp_enqueue_script( 'your-script-handle', plugins_url( 'build/index.js', __FILE__ ), [ 'wp-hooks' ], '1.0.0' );
         },
         // There is no backend render_control callback for post meta fields.
     ];
@@ -447,9 +448,9 @@ unchanged.
 `metaArgs.description` is HTML, filtered like the classic descriptions, so `&` arrives as `&amp;`. `baseProps.help`
 already renders it, so you only need to handle it yourself if you display the description another way.
 
-The optional `enqueue_control` callback runs on `enqueue_block_editor_assets`, before `admin_enqueue_scripts`, so
-register your handles earlier, i.e. on `admin_init`. Like the classic one, it runs once for each field of its type. Its
-`$args` are the field's args as sent to the block editor (`type`, `label`, `description`, `single`, `field`).
+The optional `enqueue_control` callback runs on `enqueue_block_editor_assets`, so it can register and enqueue your
+script in one `wp_enqueue_script()` call. Like the classic one, it runs once for each field of its type. Its `$args` are
+the field's args as sent to the block editor (`type`, `label`, `description`, `single`, `field`).
 
 In the block editor, each section is displayed as a collapsible `<PluginDocumentSettingPanel>` panel (roughly the same
 as the `<PanelBody>` component) with the section description (if any) at the top, followed by the fields. Fields without

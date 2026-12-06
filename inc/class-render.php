@@ -99,7 +99,8 @@ class Render {
 	 * Built-in and custom controls work the same way: each loads its own script and
 	 * style, built from `src/classic/{type}-field-control/`, and WordPress assets such
 	 * as the media library. A control that takes part in bindings lists the
-	 * `peroks-fields-columns-classic` script as a dependency, see Setup::register_admin_assets().
+	 * `peroks-fields-columns-classic` script as a dependency, which is registered before
+	 * the callback runs, see register_assets().
 	 *
 	 * A field control's optional 'get_schema' callback returns the REST schema of the
 	 * field's value for the given meta or setting args, i.e. the options as an enum.
@@ -232,6 +233,35 @@ class Render {
 	}
 
 	/**
+	 * Registers the shared classic plumbing script, `peroks-fields-columns-classic`.
+	 *
+	 * It holds the code the classic field controls share at runtime and that must exist
+	 * only once per page, i.e. the field bindings (see src/classic/index.js). It's never
+	 * enqueued: the controls that need it, built-in or custom, list it as a dependency in
+	 * their 'enqueue_control' callback (see get_field_controls()). Every control enqueues
+	 * its own script and style there, so this is the only classic asset registered
+	 * centrally. It's registered when a classic control renders, before its
+	 * 'enqueue_control' callback runs (see field_control()), so it can be called again
+	 * for every control.
+	 */
+	public static function register_assets(): void {
+		$asset_path = Plugin::path( 'build/classic/index.asset.php' );
+
+		if ( file_exists( $asset_path ) ) {
+			$handle = 'peroks-fields-columns-classic';
+			$script = Plugin::url( 'build/classic/index.js' );
+			$asset  = require $asset_path;
+			$deps   = array_merge( $asset['dependencies'], [ 'jquery' ] );
+
+			wp_register_script( $handle, $script, $deps, $asset['version'], [ 'strategy' => 'defer' ] );
+
+			// This script is registered manually rather than through block registration, which
+			// would set up its translations.
+			wp_set_script_translations( $handle, 'peroks-fields-columns' );
+		}
+	}
+
+	/**
 	 * Renders a field control based on its type.
 	 *
 	 * @param string $key The meta or settings key.
@@ -254,6 +284,7 @@ class Render {
 
 		// Enqueued in the page body, the styles print as late styles and the scripts in the footer.
 		if ( is_callable( $enqueue ) ) {
+			static::register_assets();
 			call_user_func( $enqueue, $key, $args );
 		}
 
