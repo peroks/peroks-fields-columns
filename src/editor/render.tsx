@@ -48,7 +48,7 @@ export default function Render() {
 			const args = fields[key];
 			return [key, args?.schema ? Convert.toSchema(value, args.schema, args.field.separator) : value];
 		});
-		return editPost({ meta: { ...postMeta, ...Object.fromEntries(converted) } });
+		return editPost({ meta: Object.fromEntries(converted) });
 	};
 
 	return Object.entries(sections).map(([sectionKey, sectionArgs]) => (

@@ -8,5 +8,7 @@ settings. Namespace `Peroks\Fields_Columns`, text domain `peroks-fields-columns`
 - `inc/class-render.php` holds the classic field controls, `inc/class-post-fields.php` the block editor field types.
 - `build/` is generated, never edit it.
 - Check with `npm run lint`, `npm run build` and `composer lint`.
+- Translations are made on translate.wordpress.org: the repo has only the `.pot` (`composer i18n:pot`), no `.po`, `.mo`
+  or `.json`, and no `Domain Path` header.
 - Demo fields: symlink `dev/demo-fields.php` into the site's `mu-plugins` folder.
-- Releases: keep the version equal in the plugin header, `readme.txt` (`Stable tag`) and `package.json`; push a tag.
+- Releases: keep the version equal in the plugin header and `readme.txt` (`Stable tag`); push a tag.

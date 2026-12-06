@@ -7,9 +7,8 @@ import { clsx } from 'clsx';
  * WordPress dependencies
  */
 import type { Element } from '@wordpress/element';
-import deprecated from '@wordpress/deprecated';
 import { Fragment } from '@wordpress/element';
-import { applyFilters, filters } from '@wordpress/hooks';
+import { applyFilters } from '@wordpress/hooks';
 import { sprintf } from '@wordpress/i18n';
 
 /**
@@ -25,22 +24,9 @@ import { Convert } from './convert';
  * built-in field types add theirs at priority 5 (see register-field-type.tsx), the
  * same way custom field types do. A field without a filter returning an element
  * renders nothing.
- *
- * The filter was called `peroksFieldsColumns.postPanel.RenderField` before 1.22.0. That
- * name still works for backward compatibility: its filters run after the new
- * ones and receive the field they returned, like a filter at a later priority.
  */
 export function RenderFields(props: RenderFieldsProps) {
 	const { fields, postMeta, setPostMeta } = props;
-
-	// Logged once, and only if something hooks the deprecated name. (hasFilter() is true once a filter has run.)
-	if (filters['peroksFieldsColumns.postPanel.RenderField']?.handlers.length) {
-		deprecated('peroksFieldsColumns.postPanel.RenderField', {
-			since: '1.22.0',
-			alternative: 'peroksFieldsColumns.editor.RenderField',
-			plugin: 'Fields and Columns',
-		});
-	}
 
 	return Object.entries(fields).map(([metaKey, args]) => {
 		// `attributes` can override any of these defaults (e.g. a custom id/label/help),
@@ -67,10 +53,7 @@ export function RenderFields(props: RenderFieldsProps) {
 			setPostMeta,
 		};
 
-		let field = applyFilters('peroksFieldsColumns.editor.RenderField', null, fieldProps) as Element | null;
-
-		// Deprecated name, kept for backward compatibility.
-		field = applyFilters('peroksFieldsColumns.postPanel.RenderField', field, fieldProps) as Element | null;
+		const field = applyFilters('peroksFieldsColumns.editor.RenderField', null, fieldProps) as Element | null;
 		return <Fragment key={metaKey}>{field}</Fragment>;
 	});
 }

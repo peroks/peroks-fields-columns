@@ -1,18 +1,19 @@
 /**
  * WordPress dependencies
  */
-import { DropdownMenu, BaseControl, useBaseControlProps } from '@wordpress/components';
+import { DropdownMenu } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
 /**
  * Internal dependencies
  */
 import type { FieldProps, OptionProps } from '../types';
+import { BaseFieldset } from '../base-fieldset';
 import { Convert } from '../convert';
 
 const DEFAULT_OPTION: OptionProps = {
-	label: __('Default', 'peroks-fields-columns'),
 	value: '',
+	label: __('Default', 'peroks-fields-columns'),
 };
 
 function getOption(selected: string | undefined, options: OptionProps[]) {
@@ -26,7 +27,6 @@ function getOption(selected: string | undefined, options: OptionProps[]) {
 export default function Field(props: FieldProps) {
 	const { baseProps, metaArgs, metaKey, postMeta, setPostMeta } = props;
 	const options = metaArgs.field.options || [];
-	const { controlProps, baseControlProps } = useBaseControlProps(baseProps);
 
 	if (options.length === 0) {
 		return <></>;
@@ -40,10 +40,9 @@ export default function Field(props: FieldProps) {
 	};
 
 	return (
-		<BaseControl {...baseControlProps} __nextHasNoMarginBottom>
+		<BaseFieldset baseProps={baseProps}>
 			<div className="dropdown-field__container">
 				<DropdownMenu
-					{...controlProps}
 					text={option.label}
 					label={option.label}
 					controls={options.map((item) => ({
@@ -53,6 +52,6 @@ export default function Field(props: FieldProps) {
 					}))}
 				/>
 			</div>
-		</BaseControl>
+		</BaseFieldset>
 	);
 }

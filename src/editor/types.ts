@@ -1,7 +1,7 @@
 /**
  * External dependencies
  */
-import type { ComponentProps, ComponentType } from 'react';
+import type { ComponentProps, ComponentType, ReactNode } from 'react';
 
 /**
  * WordPress dependencies
@@ -92,6 +92,12 @@ export type FieldProps = {
 	baseProps: Omit<ComponentProps<typeof BaseControl>, 'children'>;
 	postMeta: Record<string, MetaValueType>;
 	setPostMeta: (meta: Record<string, MetaValueType>) => void;
+};
+
+/** The props of a field made of several controls, see BaseFieldset. */
+export type BaseFieldsetProps = {
+	baseProps: FieldProps['baseProps'];
+	children: ReactNode;
 };
 
 /** The settings of a field type, see registerFieldType(). */

@@ -17,6 +17,9 @@ defined( 'ABSPATH' ) || exit;
  * Convert values to different types.
  */
 class Convert {
+	/**
+	 * The number of decimals of a focal point's x and y.
+	 */
 	const FOCALPOINT_PRECISION = 2;
 
 	/**
@@ -44,7 +47,7 @@ class Convert {
 	 * Converts a value to a string.
 	 *
 	 * Arrays and objects are joined using the given separator, nested ones too.
-	 * String are returned without changes, other types are cast to string.
+	 * Strings are returned without changes, other types are cast to string.
 	 *
 	 * @param mixed  $value The value to convert.
 	 * @param string $separator The separator to use between array elements.
@@ -287,7 +290,7 @@ class Convert {
 	 *
 	 * @param string ...$classes Class names.
 	 *
-	 * @return string The concatenated class names, escaped for HTML attribute.
+	 * @return string The concatenated, unique class names.
 	 */
 	public static function to_classes( string ...$classes ): string {
 		return join( ' ', array_unique( array_filter( array_map( 'trim', $classes ) ) ) );
@@ -517,7 +520,7 @@ class Convert {
 			// A numeric string can still overflow to +/-INF (e.g. "1e400").
 			if ( 2 === count( $parts ) && is_numeric( $number ) && is_finite( floatval( $number ) ) ) {
 				$fraction       = $percent ? floatval( $number ) / 100 : floatval( $number );
-				$point[ $axis ] = round( max( 0, min( 1, $fraction ) ), self::FOCALPOINT_PRECISION );
+				$point[ $axis ] = round( max( 0, min( 1, $fraction ) ), static::FOCALPOINT_PRECISION );
 			}
 		}
 

@@ -15,4 +15,4 @@ import './index.css';
  * Each field type is a script of its own (`{type}-field/`), enqueued only on
  * screens with a field of that type (see Post_Fields::enqueue_field()).
  */
-registerPlugin('peroks-fields-columns-post-panel', { render });
+registerPlugin('peroks-fields-columns-editor', { render });

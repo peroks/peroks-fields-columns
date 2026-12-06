@@ -2,18 +2,18 @@
  * WordPress dependencies
  */
 import type { Element } from '@wordpress/element';
-import { BaseControl, ColorPalette, useBaseControlProps } from '@wordpress/components';
+import { ColorPalette } from '@wordpress/components';
 
 /**
  * Internal dependencies
  */
 import type { FieldProps } from '../types';
 import type { ColorPreset } from '../presets';
+import { BaseFieldset } from '../base-fieldset';
 import { usePresets } from '../presets';
 
 export default function Field(props: FieldProps): Element {
 	const { baseProps, metaArgs } = props;
-	const { controlProps, baseControlProps } = useBaseControlProps(baseProps);
 	const { origins, flat, value, onChange } = usePresets<ColorPreset>(props, 'color');
 	const colors = flat ?? origins.map(({ name, presets }) => ({ name, colors: presets }));
 	const label = typeof baseProps.label === 'string' ? baseProps.label : metaArgs.label;
@@ -22,9 +22,8 @@ export default function Field(props: FieldProps): Element {
 	const ariaLabel = typeof attributeLabel === 'string' ? attributeLabel : label;
 
 	return (
-		<BaseControl {...baseControlProps} __nextHasNoMarginBottom>
+		<BaseFieldset baseProps={baseProps}>
 			<ColorPalette
-				{...controlProps}
 				aria-label={ariaLabel}
 				colors={colors}
 				value={value}
@@ -32,6 +31,6 @@ export default function Field(props: FieldProps): Element {
 				headingLevel={3}
 				disableCustomColors
 			/>
-		</BaseControl>
+		</BaseFieldset>
 	);
 }

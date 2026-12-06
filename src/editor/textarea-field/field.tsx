@@ -11,10 +11,12 @@ import { Convert } from '../convert';
 
 export default function Field(props: FieldProps) {
 	const { baseProps, metaArgs, metaKey, postMeta, setPostMeta } = props;
+	// TextareaControl labels an ID of its own: one passed in only replaces the textarea's, which leaves it unlabelled.
+	const { id, ...controlProps } = baseProps;
 
 	return (
 		<TextareaControl
-			{...baseProps}
+			{...controlProps}
 			__nextHasNoMarginBottom
 			value={Convert.toString(postMeta[metaKey], metaArgs.field.separator)}
 			onChange={(value) => setPostMeta({ [metaKey]: value })}

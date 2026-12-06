@@ -7,12 +7,13 @@ import type { ComponentProps } from 'react';
  * WordPress dependencies
  */
 import type { Element } from '@wordpress/element';
-import { BaseControl, ColorPicker, useBaseControlProps } from '@wordpress/components';
+import { ColorPicker } from '@wordpress/components';
 
 /**
  * Internal dependencies
  */
 import type { FieldProps } from '../types';
+import { BaseFieldset } from '../base-fieldset';
 import { Convert } from '../convert';
 
 // ColorPicker is exported through a legacy adapter, so its props are a union of the current and the deprecated shape:
@@ -21,19 +22,17 @@ type ColorPickerProps = Extract<ComponentProps<typeof ColorPicker>, { enableAlph
 
 export default function Field(props: FieldProps): Element {
 	const { baseProps, metaArgs, metaKey, postMeta, setPostMeta } = props;
-	const { controlProps, baseControlProps } = useBaseControlProps(baseProps);
 	const options = (metaArgs.field.attributes ?? {}) as ColorPickerProps;
 	const { copyFormat = 'hex', enableAlpha = true } = options;
 
 	return (
-		<BaseControl {...baseControlProps} __nextHasNoMarginBottom>
+		<BaseFieldset baseProps={baseProps}>
 			<ColorPicker
-				{...controlProps}
 				color={Convert.toString(postMeta[metaKey], metaArgs.field.separator)}
 				onChange={(value) => setPostMeta({ [metaKey]: value ?? '' })}
 				copyFormat={copyFormat}
 				enableAlpha={enableAlpha}
 			/>
-		</BaseControl>
+		</BaseFieldset>
 	);
 }

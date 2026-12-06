@@ -8,6 +8,9 @@
 declare( strict_types = 1 );
 namespace Peroks\Fields_Columns;
 
+use WP_HTML_Tag_Processor;
+use WP_Post;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -96,7 +99,8 @@ class Render {
 	 * Built-in and custom controls work the same way: each loads its own script and
 	 * style, built from `src/classic/{type}-field-control/`, and WordPress assets such
 	 * as the media library. A control that takes part in bindings lists the
-	 * `peroks-fields-columns-classic` script as a dependency, see Setup::register_admin_assets().
+	 * `peroks-fields-columns-classic` script as a dependency, which is registered before
+	 * the callback runs, see register_assets().
 	 *
 	 * A field control's optional 'get_schema' callback returns the REST schema of the
 	 * field's value for the given meta or setting args, i.e. the options as an enum.
@@ -190,11 +194,11 @@ class Render {
 				'get_schema'     => [ Schema::class, 'for_options' ],
 			],
 			'post-selector'    => [
-				'name'           => __( 'Post Selector', 'peroks-fields-columns' ),
+				'name'           => __( 'Post selector', 'peroks-fields-columns' ),
 				'render_control' => [ static::class, 'post_selector_control' ],
 			],
 			'post-picker'      => [
-				'name'            => __( 'Post Picker', 'peroks-fields-columns' ),
+				'name'            => __( 'Post picker', 'peroks-fields-columns' ),
 				'enqueue_control' => [ static::class, 'post_picker_enqueue' ],
 				'render_control'  => [ static::class, 'post_picker_control' ],
 			],
@@ -203,7 +207,7 @@ class Render {
 				'render_control' => [ static::class, 'textarea_control' ],
 			],
 			'richtext'         => [
-				'name'            => __( 'Richtext', 'peroks-fields-columns' ),
+				'name'            => __( 'Rich text', 'peroks-fields-columns' ),
 				'enqueue_control' => [ static::class, 'richtext_enqueue' ],
 				'render_control'  => [ static::class, 'richtext_control' ],
 			],
@@ -211,11 +215,6 @@ class Render {
 				'name'           => __( 'List', 'peroks-fields-columns' ),
 				'render_control' => [ static::class, 'list_control' ],
 				'get_schema'     => [ Schema::class, 'for_list' ],
-			],
-			'image'            => [
-				'name'            => __( 'Image', 'peroks-fields-columns' ),
-				'enqueue_control' => [ static::class, 'image_enqueue' ],
-				'render_control'  => [ static::class, 'image_control' ],
 			],
 			'media'            => [
 				'name'            => __( 'Media', 'peroks-fields-columns' ),
@@ -231,6 +230,35 @@ class Render {
 				'bindings'        => [ 'media' ],
 			],
 		] );
+	}
+
+	/**
+	 * Registers the shared classic plumbing script, `peroks-fields-columns-classic`.
+	 *
+	 * It holds the code the classic field controls share at runtime and that must exist
+	 * only once per page, i.e. the field bindings (see src/classic/index.js). It's never
+	 * enqueued: the controls that need it, built-in or custom, list it as a dependency in
+	 * their 'enqueue_control' callback (see get_field_controls()). Every control enqueues
+	 * its own script and style there, so this is the only classic asset registered
+	 * centrally. It's registered when a classic control renders, before its
+	 * 'enqueue_control' callback runs (see field_control()), so it can be called again
+	 * for every control.
+	 */
+	public static function register_assets(): void {
+		$asset_path = Plugin::path( 'build/classic/index.asset.php' );
+
+		if ( file_exists( $asset_path ) ) {
+			$handle = 'peroks-fields-columns-classic';
+			$script = Plugin::url( 'build/classic/index.js' );
+			$asset  = require $asset_path;
+			$deps   = array_merge( $asset['dependencies'], [ 'jquery' ] );
+
+			wp_register_script( $handle, $script, $deps, $asset['version'], [ 'strategy' => 'defer' ] );
+
+			// This script is registered manually rather than through block registration, which
+			// would set up its translations.
+			wp_set_script_translations( $handle, 'peroks-fields-columns' );
+		}
 	}
 
 	/**
@@ -256,6 +284,7 @@ class Render {
 
 		// Enqueued in the page body, the styles print as late styles and the scripts in the footer.
 		if ( is_callable( $enqueue ) ) {
+			static::register_assets();
 			call_user_func( $enqueue, $key, $args );
 		}
 
@@ -803,6 +832,9 @@ class Render {
 	 * - option_none_value  (string)  Value when "none" is selected. Default '0'.
 	 * - post_status, exclude, sort_column, sort_order: like the block editor, see the README.
 	 *
+	 * The attribute aria-describedby isn't an argument of wp_dropdown_pages(): it is set on the select tag afterwards,
+	 * by default the ID of the field's description.
+	 *
 	 * @param string $key The meta or settings key.
 	 * @param mixed  $value The meta or settings value.
 	 * @param array  $args The meta or settings args.
@@ -815,8 +847,9 @@ class Render {
 		unset( $attributes['class'] );
 
 		$attributes = wp_parse_args( $attributes, [
-			'id'    => Utils::get_field_control_id( $key ),
-			'class' => Utils::get_field_control_class( $args, 'regular-text' ),
+			'id'               => Utils::get_field_control_id( $key ),
+			'class'            => Utils::get_field_control_class( $args, 'regular-text' ),
+			'aria-describedby' => Utils::get_field_description_id( $key, $args ),
 		] );
 
 		$attributes = apply_filters( "peroks_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
@@ -844,18 +877,16 @@ class Render {
 
 		// get_pages() doesn't check read access to posts of a private status it is asked for, so list only the ones the
 		// user can read, i.e. for a profile field, which anyone with the read capability sees.
-		$can_read = static fn( array $pages ): array => array_filter( $pages, static fn( \WP_Post $page ): bool => current_user_can( 'read_post', $page->ID ) );
+		$can_read = static fn( array $pages ): array => array_filter( $pages, static fn( WP_Post $page ): bool => current_user_can( 'read_post', $page->ID ) );
 
 		add_filter( 'get_pages', $can_read );
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		$result = wp_dropdown_pages( $post_selector_args );
 		remove_filter( 'get_pages', $can_read );
 
-		// wp_dropdown_pages() returns an empty string when no posts are found. Unlike
-		// every other control, this doesn't expose data-context on its primary,
-		// wp_dropdown_pages()-rendered path — that function builds its own markup with
-		// no way to pass an extra attribute through, not worth a regex splice to fix
-		// for a value with no current consumer. The fallback below gets it for free.
+		// wp_dropdown_pages() returns an empty string when no posts are found. This control
+		// doesn't expose data-context on its primary path, as it has no consumer there;
+		// the fallback below has it.
 		if ( empty( $result ) ) {
 			$result = sprintf( '
 				<select name="%s" id="%s" class="%s" data-context="%s" disabled>
@@ -867,6 +898,16 @@ class Render {
 				esc_attr( $args['field']['context'] ?? '' ),
 				esc_html__( 'No posts found', 'peroks-fields-columns' )
 			);
+		}
+
+		// Set aria-describedby on the select tag, whichever path made it.
+		if ( ! empty( $attributes['aria-describedby'] ) ) {
+			$tags = new WP_HTML_Tag_Processor( $result );
+
+			if ( $tags->next_tag( 'select' ) ) {
+				$tags->set_attribute( 'aria-describedby', $attributes['aria-describedby'] );
+				$result = $tags->get_updated_html();
+			}
 		}
 
 		return apply_filters( "peroks_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
@@ -1052,6 +1093,7 @@ class Render {
 		// Each resolves independently, so overriding one via the `toolbar`/`plugins`
 		// field args doesn't lose the other's teeny default.
 		if ( empty( $toolbar ) ) {
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own filter.
 			$toolbar = apply_filters( 'teeny_mce_buttons', [
 				'bold',
 				'italic',
@@ -1071,6 +1113,7 @@ class Render {
 		}
 
 		if ( empty( $plugins ) ) {
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own filter.
 			$plugins = apply_filters( 'teeny_mce_plugins', [
 				'colorpicker',
 				'lists',
@@ -1127,32 +1170,6 @@ class Render {
 		);
 
 		return apply_filters( "peroks_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
-	}
-
-	/**
-	 * Enqueues the assets of an image control, i.e. a media control for images.
-	 *
-	 * @param string $key The meta or settings key.
-	 * @param array  $args The meta or settings args.
-	 */
-	public static function image_enqueue( string $key, array $args ): void {
-		static::media_enqueue( $key, $args );
-	}
-
-	/**
-	 * Renders an image control, i.e. a media control for images, storing the attachment ID.
-	 *
-	 * @param string $key The meta or settings key.
-	 * @param mixed  $value The meta or settings value.
-	 * @param array  $args The meta or settings args.
-	 *
-	 * @return string The rendered control markup.
-	 */
-	public static function image_control( string $key, mixed $value, array $args ): string {
-		$args['field']['attributes']['accept']      = 'image/*';
-		$args['field']['attributes']['data-size'] ??= 'medium';
-
-		return static::media_control( $key, $value, $args );
 	}
 
 	/**
@@ -1223,8 +1240,8 @@ class Render {
 				esc_attr__( 'Replace from URL', 'peroks-fields-columns' ),
 				esc_html( $url ? __( 'Replace from URL', 'peroks-fields-columns' ) : __( 'Insert from URL', 'peroks-fields-columns' ) )
 			);
-			$url_row    = sprintf(
-				'<div class="media-field-control__url" hidden>
+			$url_row    = sprintf( '
+				<div class="media-field-control__url" hidden>
 					<input type="url" placeholder="%1$s" aria-label="%1$s">
 					<button type="button" class="button apply-url">%2$s</button>
 					<p class="media-field-control__error" role="alert"></p>

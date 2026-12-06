@@ -8,6 +8,8 @@
 
 declare( strict_types = 1 );
 
+use Peroks\Fields_Columns\Setting_Pages;
+
 defined( 'ABSPATH' ) || exit;
 
 const PEROKS_FIELDS_COLUMNS_DEMO_PAGE = 'peroks-fields-columns-demo';
@@ -15,7 +17,7 @@ const PEROKS_FIELDS_COLUMNS_DEMO_PAGE = 'peroks-fields-columns-demo';
 // Registers the demo settings page and fields once the plugin is loaded.
 add_action( 'peroks_fields_columns_loaded', function () {
 	add_action( 'init', function () {
-		Peroks\Fields_Columns\Setting_Pages::register_page( PEROKS_FIELDS_COLUMNS_DEMO_PAGE, [
+		Setting_Pages::register_page( PEROKS_FIELDS_COLUMNS_DEMO_PAGE, [
 			'menu_title' => 'Demo fields',
 			'page_title' => 'Demo fields',
 		] );

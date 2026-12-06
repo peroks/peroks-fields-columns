@@ -1,8 +1,11 @@
 # Fields and Columns
 
+[![WordPress 6.6+](https://img.shields.io/badge/WordPress-6.6%2B-21759b.svg)](https://wordpress.org/)
+[![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777bb4.svg)](https://www.php.net/)
+
 This plugin generates admin page **fields** and admin table **columns** from registered **post meta**, **term meta**,
 **user meta** and **settings** in WordPress. All you need to do is to add a `field` or `column` property when
-**registering** meta or setting keys with the native WordPress functions.
+**registering** meta or settings with the native WordPress functions.
 
 See [CHANGELOG.md](CHANGELOG.md) for release history.
 
@@ -26,8 +29,8 @@ for post meta in the block editor.
 
 Fields and Columns is a tried-and-true, maintained alternative to doing that yourself on every project — with 25 field
 types already built in. Add one `field` property to the same `args` array you already pass to those functions, and you
-get a rendered control for free — built straight from the label, description, and `sanitize_callback` already in it,
-nonce-checked and escaped for you. Solved once, in one place, instead of re-solved (and re-debugged) per project.
+get a rendered control for free — built straight from the label and description already in it, nonce-checked and escaped
+for you. Solved once, in one place, instead of re-solved (and re-debugged) per project.
 
 The same applies to admin table **Columns**: one `column` property on the same registration generates a corresponding
 column — optionally hidable, sortable, and searchable.
@@ -45,12 +48,15 @@ array.
 
 ```php
 register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
-    'label'        => __( 'Text field', 'peroks-fields-columns' ),
-    'description'  => __( 'This is a text field description', 'peroks-fields-columns' ),
-    'default'      => __( 'Default text', 'peroks-fields-columns' ),
-    'show_in_rest' => true, // Required for post meta in the block editor.
-    'single'       => true,
-    'field'        => [
+    'type'              => 'string',
+    'label'             => __( 'Text field', 'peroks-fields-columns' ),
+    'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
+    'default'           => __( 'Default text', 'peroks-fields-columns' ),
+    'sanitize_callback' => 'sanitize_text_field',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => $allowed && current_user_can( 'edit_post', $id ),
+    'show_in_rest'      => true, // Required for post meta in the block editor.
+    'single'            => true,
+    'field'             => [
         'type' => 'text',
     ],
 ] );
@@ -59,10 +65,9 @@ register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
 Post meta keys **must** be registered with `'show_in_rest' => true` to be available in the block editor. Without it, no
 field will be generated.
 
-A post, term or user meta field is only shown to a user who can edit its meta key, so it can't be saved either.
-WordPress decides with `edit_post_meta`, `edit_term_meta` or `edit_user_meta`, which runs the `auth_callback` of the
-registered meta. Without one, a key starting with an underscore is protected and its field is never shown. The add term
-form has no term to check yet, so it shows all fields, but saves only those the user can edit on the new term.
+A post, term or user meta field is only shown to a user who can edit its meta key, so it can't be saved either, see
+[Set security callbacks](#set-security-callbacks). The add term form has no term to check yet, so it shows all fields,
+but saves only those the user can edit on the new term.
 
 ### Minimal term, user and setting field examples
 
@@ -72,11 +77,14 @@ form has no term to check yet, so it shows all fields, but saves only those the 
 
 ```php
 register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_text', [
-    'label'       => __( 'Text field', 'peroks-fields-columns' ),
-    'description' => __( 'This is a text field description', 'peroks-fields-columns' ),
-    'default'     => __( 'Default text', 'peroks-fields-columns' ),
-    'single'      => true,
-    'field'       => [
+    'type'              => 'string',
+    'label'             => __( 'Text field', 'peroks-fields-columns' ),
+    'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
+    'default'           => __( 'Default text', 'peroks-fields-columns' ),
+    'sanitize_callback' => 'sanitize_text_field',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => $allowed && current_user_can( 'edit_term', $id ),
+    'single'            => true,
+    'field'             => [
         'type' => 'text',
     ],
 ] );
@@ -86,11 +94,14 @@ register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_text', [
 
 ```php
 register_meta( 'user', 'peroks_fields_columns_test_text', [
-    'label'       => __( 'Text field', 'peroks-fields-columns' ),
-    'description' => __( 'This is a text field description', 'peroks-fields-columns' ),
-    'default'     => __( 'Default text', 'peroks-fields-columns' ),
-    'single'      => true,
-    'field'       => [
+    'type'              => 'string',
+    'label'             => __( 'Text field', 'peroks-fields-columns' ),
+    'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
+    'default'           => __( 'Default text', 'peroks-fields-columns' ),
+    'sanitize_callback' => 'sanitize_text_field',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => $allowed && current_user_can( 'edit_user', $id ),
+    'single'            => true,
+    'field'             => [
         'type' => 'text',
     ],
 ] );
@@ -100,10 +111,12 @@ register_meta( 'user', 'peroks_fields_columns_test_text', [
 
 ```php
 register_setting( 'setting-page-slug', 'peroks_fields_columns_test_text', [
-    'label'       => __( 'Text field', 'peroks-fields-columns' ),
-    'description' => __( 'This is a text field description', 'peroks-fields-columns' ),
-    'default'     => __( 'Default text', 'peroks-fields-columns' ),
-    'field'       => [
+    'type'              => 'string',
+    'label'             => __( 'Text field', 'peroks-fields-columns' ),
+    'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
+    'default'           => __( 'Default text', 'peroks-fields-columns' ),
+    'sanitize_callback' => 'sanitize_text_field',
+    'field'             => [
         'type'    => 'text',
         'section' => 'test-section-one', // A section is required for setting fields
     ],
@@ -112,26 +125,28 @@ register_setting( 'setting-page-slug', 'peroks_fields_columns_test_text', [
 
 For setting fields, the `section` property is **required** inside the `field` array. See more about sections below.
 
+### Set security callbacks
+
+Fields and Columns builds the admin UI for what you register. It adds no sanitizing or permission checks of its own, so
+set the callbacks that decide what a valid value is and who may change it.
+
+- **`sanitize_callback`:** register one for every meta key and setting. The plugin adds none: without it, a submitted
+  value is only converted to its type, and markup is stored as typed.
+- **`auth_callback`** (post, term and user meta): register one to restrict who can edit a key. WordPress decides with
+  `edit_post_meta`, `edit_term_meta` or `edit_user_meta`, which runs it with `$allowed`, the meta key and the object ID.
+  The first examples only check the capability WordPress would check anyway: change it to restrict. Without a callback,
+  anyone who can edit the post, term or user can edit the key, including users on their own profile. A key starting with
+  an underscore is protected instead: nobody can edit it, and its field is never shown, except for a super admin on a
+  multisite. A callback replaces that rule and gets the decision in `$allowed`, which is false for a protected key, so
+  start with `$allowed &&` to keep a protected key protected. A key whose callback returns false can't be edited either.
+- **Settings** have no `auth_callback`. Who can save them is the capability of the setting page, `manage_options` by
+  default, see [Setting pages](#setting-pages). A page you register yourself needs core's
+  `option_page_capability_{$option_page}` filter to let anyone below `manage_options` save.
+
 ### Recommended meta/setting args
 
-In the examples above, the meta/setting args `type`, `sanitize_callback` and `show_in_rest` have mostly been omitted for
-brevity. This is **not** best practice, and you should at least include `type` and `sanitize_callback` when registering
-meta and settings, e.g. like this:
-
-```php
-register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
-    'type'              => 'string',
-    'label'             => __( 'Text field', 'peroks-fields-columns' ),
-    'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
-    'default'           => __( 'Default text', 'peroks-fields-columns' ),
-    'sanitize_callback' => 'sanitize_text_field',
-    'show_in_rest'      => true,
-    'single'            => true,
-    'field'             => [
-        'type' => 'text',
-    ],
-] );
-```
+Register `type`, `sanitize_callback` and, for post, term and user meta, `auth_callback` with every key, as the examples
+above do.
 
 **Please note**: In addition to the first `value` argument, up to 3 extra arguments are passed to the
 `sanitize_callback` function. Some native PHP functions like `intval()` will **fail** if too many arguments are passed.
@@ -144,28 +159,29 @@ this:
 
 Recommended `sanitize_callback` per field type, each storing the value the field reads back:
 
-| Field type                               | Meta type | `sanitize_callback`                                      |
-| :--------------------------------------- | :-------- | :------------------------------------------------------- |
-| text, tel, password, radio, dropdown     | `string`  | `'sanitize_text_field'`                                  |
-| textarea                                 | `string`  | `'sanitize_textarea_field'`                              |
-| email                                    | `string`  | `'sanitize_email'`                                       |
-| url                                      | `string`  | `'esc_url_raw'`                                          |
-| color                                    | `string`  | `[ Convert::class, 'to_color' ]`, keeps an alpha channel |
-| color-palette, gradient-palette          | `string`  | `'sanitize_html_class'`                                  |
-| number                                   | `integer` | `fn( $value ) => Convert::to_type( $value, 'integer' )`  |
-| number                                   | `number`  | `fn( $value ) => Convert::to_type( $value, 'number' )`   |
-| checkbox, toggle                         | `boolean` | `'rest_sanitize_boolean'`                                |
-| checkbox, toggle                         | `integer` | `'absint'`, stores `1` or `0`                            |
-| checkbox, toggle                         | `string`  | `'sanitize_text_field'`, stores `'1'` or `''`            |
-| multibox                                 | `array`   | `fn( $value ) => Convert::to_array( $value )`            |
-| list                                     | `array`   | `fn( $value ) => Convert::to_list( $value, "\n" )`       |
-| post-selector, post-picker, image, media | `integer` | `'absint'`                                               |
-| media                                    | `string`  | `[ Convert::class, 'to_media' ]`                         |
-| date, datetime, time                     | `string`  | `'sanitize_text_field'`                                  |
-| focalpoint, richtext                     |           | See their own sections below.                            |
+| Field type                           | Meta type | `sanitize_callback`                                      |
+| :----------------------------------- | :-------- | :------------------------------------------------------- |
+| text, tel, password, radio, dropdown | `string`  | `'sanitize_text_field'`                                  |
+| textarea                             | `string`  | `'sanitize_textarea_field'`                              |
+| email                                | `string`  | `'sanitize_email'`                                       |
+| url                                  | `string`  | `'esc_url_raw'`                                          |
+| color                                | `string`  | `[ Convert::class, 'to_color' ]`, keeps an alpha channel |
+| color-palette, gradient-palette      | `string`  | `'sanitize_html_class'`                                  |
+| number                               | `integer` | `fn( $value ) => Convert::to_type( $value, 'integer' )`  |
+| number                               | `number`  | `fn( $value ) => Convert::to_type( $value, 'number' )`   |
+| checkbox, toggle                     | `boolean` | `'rest_sanitize_boolean'`                                |
+| checkbox, toggle                     | `integer` | `'absint'`, stores `1` or `0`                            |
+| checkbox, toggle                     | `string`  | `'sanitize_text_field'`, stores `'1'` or `''`            |
+| multibox                             | `array`   | `fn( $value ) => Convert::to_array( $value )`            |
+| list                                 | `array`   | `fn( $value ) => Convert::to_list( $value, "\n" )`       |
+| post-selector, post-picker, media    | `integer` | `'absint'`                                               |
+| media                                | `string`  | `[ Convert::class, 'to_media' ]`                         |
+| date, datetime, time                 | `string`  | `'sanitize_text_field'`                                  |
+| focalpoint, richtext                 |           | See their own sections below.                            |
 
-A cleared number never reaches the `sanitize_callback`: the conversion below turns it into `null`, which deletes the
-value, so the registered default applies. The block editor sends `null` too. A setting stores its registered default.
+A cleared number is `null` after the conversion below, which deletes the value, so the registered default applies, and
+it never reaches the `sanitize_callback`. The block editor sends `null` too. A setting stores its registered default
+instead, and the `sanitize_callback` receives that.
 
 ### Conversion and sanitizing
 
@@ -183,7 +199,9 @@ Every save on term, user and setting screens follows the same steps, the way cor
 2. **Type (core):** `rest_sanitize_value_from_schema()` converts the value to its type, i.e. `"10"` to `10`. The value
    isn't validated on these screens yet: an invalid value, i.e. an option that doesn't exist, is stored as sanitized. In
    the block editor, REST validates it.
-3. **Sanitizing (the developer):** the registered `sanitize_callback` runs last, when the value is stored.
+3. **Sanitizing (the developer):** the registered `sanitize_callback` runs last, when the value is stored. On term and
+   user screens it also runs on the default, the new and the current value, to compare them, so up to four times in one
+   save. It must give the same result when it runs on its own output, and have no side effects.
 
 **The schema** is the registered `show_in_rest.schema` when there is one. Otherwise, on term, user and setting screens,
 it comes from the field type's `get_schema` callback, see "Custom field types". The registered `type` always wins, and
@@ -245,7 +263,6 @@ On the **backend** (term meta, user meta and settings), the following field type
 - textarea         - A multi-line text area
 - richtext         - A classic (TinyMCE) rich text editor
 - list             - A list displayed in a text area
-- image            - An image picker field (a `media` field for images)
 - media            - An image and/or video picker field, optionally bound to a focal point
 - focalpoint       - A focal point picker for the media of a bound media field
 ```
@@ -305,7 +322,8 @@ too, i.e. per-field data added with `wp_add_inline_script()`.
  * @param array  $args The registered meta or setting args.
  */
 function ( string $key, array $args ): void {
-    wp_enqueue_script( 'your-script-handle' ); // Registered, i.e. on admin_enqueue_scripts.
+    // Registers and enqueues in one call, so the script is only registered on pages with your field type.
+    wp_enqueue_script( 'your-script-handle', plugins_url( 'build/index.js', __FILE__ ), [ 'jquery' ], '1.0.0' );
     wp_enqueue_media(); // Or anything else the control needs.
 }
 ```
@@ -325,6 +343,19 @@ function ( array $args ): array {
     return 'array' === $args['type'] ? [ 'items' => [ 'type' => 'string' ] ] : [];
 }
 ```
+
+The built-in controls are made with public helpers that you can use for yours too, so your markup gets the same IDs,
+classes and attributes:
+
+| Helper                                               | Returns                                                                                    |
+| :--------------------------------------------------- | :----------------------------------------------------------------------------------------- |
+| `Utils::get_field_type( $args )`                     | The field type of the args, or an empty string.                                            |
+| `Utils::get_field_control_id( $key )`                | The control's ID, the key in kebab-case.                                                   |
+| `Utils::get_field_control_class( $args, $fallback )` | The control's classes, with a class from the field's `attributes` instead of the fallback. |
+| `Utils::get_field_description_id( $key, $args )`     | The ID for `aria-describedby`, or an empty string for a field without a description.       |
+| `Utils::get_binding_attributes( $key, $args )`       | The binding attributes of a control's root element, see "Bindings in classic admin".       |
+| `Convert::to_attributes( $attributes )`              | A string of escaped HTML attributes from an array.                                         |
+| `Convert::to_string( $value, $separator )`           | A string from a value, arrays are joined with the separator.                               |
 
 Your custom field types are available for use in term meta, user meta and setting fields by setting the `type` property
 inside the `field` array to your custom field type.
@@ -401,7 +432,7 @@ add_filter( 'peroks_fields_columns/post/field_types', function ( array $field_ty
         'name'            => __( 'Custom field type name', 'your-text-domain' ),
         // Optional: enqueues the script adding your filter, for each field of this type on the screen.
         'enqueue_control' => function ( string $key, array $args ): void {
-            wp_enqueue_script( 'your-script-handle' ); // Registered, i.e. on admin_init.
+            wp_enqueue_script( 'your-script-handle', plugins_url( 'build/index.js', __FILE__ ), [ 'wp-hooks' ], '1.0.0' );
         },
         // There is no backend render_control callback for post meta fields.
     ];
@@ -434,9 +465,9 @@ unchanged.
 `metaArgs.description` is HTML, filtered like the classic descriptions, so `&` arrives as `&amp;`. `baseProps.help`
 already renders it, so you only need to handle it yourself if you display the description another way.
 
-The optional `enqueue_control` callback runs on `enqueue_block_editor_assets`, before `admin_enqueue_scripts`, so
-register your handles earlier, i.e. on `admin_init`. Like the classic one, it runs once for each field of its type. Its
-`$args` are the field's args as sent to the block editor (`type`, `label`, `description`, `single`, `field`).
+The optional `enqueue_control` callback runs on `enqueue_block_editor_assets`, so it can register and enqueue your
+script in one `wp_enqueue_script()` call. Like the classic one, it runs once for each field of its type. Its `$args` are
+the field's args as sent to the block editor (`type`, `label`, `description`, `single`, `field`).
 
 In the block editor, each section is displayed as a collapsible `<PluginDocumentSettingPanel>` panel (roughly the same
 as the `<PanelBody>` component) with the section description (if any) at the top, followed by the fields. Fields without
@@ -446,15 +477,14 @@ a section are placed in a default "Settings" panel.
 
 The same field type looks and behaves the same in both, with these differences, each for a reason:
 
-| Field type or property              | Difference                                                                                   | Reason                                                                                                |
-| :---------------------------------- | :------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------- |
-| `richtext`                          | Classic admin only.                                                                          | The block editor has no rich text control outside blocks: use blocks or the post content.             |
-| `image`                             | Classic admin only. In the block editor use `media` with `accept: image/*`.                  | `image` is the `media` control for images only.                                                       |
-| `post-selector`                     | The classic admin also takes any other `wp_dropdown_pages()` argument in its attributes.     | The block editor builds its own tree from REST records instead of calling `wp_dropdown_pages()`.      |
-| `focalpoint` without a `bind`       | A focal point for the featured image in the block editor. Classic admin has nothing to show. | Only a post has a featured image.                                                                     |
-| `color-palette`, `gradient-palette` | The classic admin has a Clear button for gradients too, and native tooltips.                 | The palette is core's own markup and stylesheet without React, which isn't loaded in classic admin.   |
-| `dropdown`                          | A menu of buttons in the block editor and a native `<select>` in the classic admin.          | Intended: both can become browser-supported customizable selects when browsers support them.          |
-| `date`, `datetime`                  | `attributes` `startOfWeek`, `is12Hour` and `dateOrder` only in the block editor.             | The classic admin uses the browser's native inputs, which follow the browser's and the user's locale. |
+| Field type or property              | Difference                                                                                        | Reason                                                                                                |
+| :---------------------------------- | :------------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------- |
+| `richtext`                          | Classic admin only.                                                                               | The block editor has no rich text control outside blocks: use blocks or the post content.             |
+| `post-selector`                     | The classic admin also takes any other `wp_dropdown_pages()` argument in its attributes.          | The block editor builds its own tree from REST records instead of calling `wp_dropdown_pages()`.      |
+| `focalpoint` without a `bind`       | A focal point for the featured image in the block editor. Classic admin has nothing to show.      | Only a post has a featured image.                                                                     |
+| `color-palette`, `gradient-palette` | The classic admin has a Clear button for gradients too, and native tooltips.                      | The palette is core's own markup and stylesheet without React, which isn't loaded in classic admin.   |
+| `dropdown`                          | A menu of buttons in the block editor and a native `<select>` in the classic admin.               | Intended: both can become browser-supported customizable selects when browsers support them.          |
+| `date`, `datetime`                  | `attributes` `startOfWeek`, `is12Hour` and `dateOrder` (WordPress 6.7+) only in the block editor. | The classic admin uses the browser's native inputs, which follow the browser's and the user's locale. |
 
 A `color` field stores `#rrggbb`, or `#rrggbbaa` below full opacity. Its picker has an opacity slider in both, and
 `'attributes' => [ 'enableAlpha' => false ]` removes it. A field with WordPress's `sanitize_hex_color()` as its
@@ -530,9 +560,9 @@ register_setting( 'test-setting-page', 'peroks_fields_columns_test_tel', [
     'type'              => 'string',
     'label'             => __( 'Tel field', 'peroks-fields-columns' ),
     'description'       => __( 'This is a phone field description', 'peroks-fields-columns' ),
-    'show_in_rest'      => true,
     'default'           => '+47 45 81 02 00',
     'sanitize_callback' => 'sanitize_text_field',
+    'show_in_rest'      => true,
     'field'             => [
         'type'    => 'tel',
         'section' => 'test-section-one',
@@ -618,7 +648,7 @@ register_setting( 'test-setting-page', 'peroks_fields_columns_test_radio', [
 ] );
 ```
 
-#### Post Selector example
+#### Post selector example
 
 The `post-selector` field type renders a hierarchical post selector. In the **block editor** it uses `TreeSelect` from
 `@wordpress/components`. In the **admin** (term, user, settings) it uses the native `wp_dropdown_pages()` function. The
@@ -641,9 +671,9 @@ register_setting( 'my-settings-page', 'my_related_post', [
 
 The following `attributes` are supported for `post-selector`, in both the block editor and classic admin:
 
-- **post_type** - (string) The post type to query. Default: current screen post type, or `'page'` if unavailable. Works
-  with both hierarchical and non-hierarchical post types. Note: the admin control uses `wp_dropdown_pages()` which only
-  renders hierarchy for hierarchical types; non-hierarchical posts are listed flat.
+- **post_type** - (string) The post type to query. Default: current screen post type, or `'page'` if unavailable. The
+  classic admin needs a hierarchical post type, since `wp_dropdown_pages()` lists no others: use `post-picker` for the
+  rest. The block editor lists both.
 - **show_option_none** - (string) Label for the "none" option. Default `'— Select —'`.
 - **depth** - (int) Maximum nesting depth to display. Default `0` (no limit).
 - **child_of** - (int) Restrict the list to children of this post ID. Default `0`.
@@ -658,7 +688,10 @@ The following `attributes` are supported for `post-selector`, in both the block 
 Any other `wp_dropdown_pages()` argument, i.e. `option_none_value` and `show_option_no_change`, works in the attributes
 in classic admin only.
 
-#### Post Picker example
+The classic admin lists the posts of `post_status`. A stored post that isn't listed, i.e. a draft, shows as none, and
+saving stores that: add its status to `post_status` to keep it selectable.
+
+#### Post picker example
 
 The `post-picker` field type is a live-search box backed by the `/wp/v2/search` REST endpoint, in the block editor and
 in classic admin (term, user and setting fields). It is suited for non-hierarchical post types or large post collections
@@ -672,6 +705,7 @@ register_post_meta( 'my-post-type', 'my_related_post', [
     'description'       => __( 'Start typing to search for a post.', 'my-plugin' ),
     'default'           => 0,
     'sanitize_callback' => 'absint',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'field'             => [
@@ -703,6 +737,7 @@ register_post_meta( 'my-post-type', 'my_page_color', [
     'label'             => __( 'Page color', 'my-plugin' ),
     'default'           => '',
     'sanitize_callback' => 'sanitize_html_class',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'field'             => [
@@ -740,8 +775,7 @@ without a known extension is accepted. Nothing is checked on the server, so use 
 stored URLs. Classic admin has the same "Insert from URL" button for the `string` meta type, with the same check.
 Picking media from the library replaces a stored URL with an attachment ID.
 
-The `image` field type is the same control for images only (`accept` is always `image/*`) and always stores an
-attachment ID, `0` for none. Its `data-size` attribute (default `medium`) is the size displayed in classic admin.
+The `data-size` attribute is the image size displayed in classic admin, default `large`.
 
 The picker needs **WordPress 6.8** or later for its intended look. Older versions render the Replace button as a plain
 toolbar-style button.
@@ -752,6 +786,7 @@ register_post_meta( 'page', 'hero_image', [
     'label'             => __( 'Hero image', 'my-plugin' ),
     'default'           => 0,
     'sanitize_callback' => 'absint',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'field'             => [
@@ -787,6 +822,7 @@ register_post_meta( 'page', 'hero_image', [
     'label'             => __( 'Hero image', 'my-plugin' ),
     'default'           => 0,
     'sanitize_callback' => 'absint',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'field'             => [
@@ -800,6 +836,7 @@ register_post_meta( 'page', 'hero_focal', [
     'label'             => __( 'Focal point', 'my-plugin' ),
     'default'           => '0.5,0.5',
     'sanitize_callback' => [ Convert::class, 'to_focalpoint' ],
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'field'             => [
@@ -901,7 +938,7 @@ other sources, e.g. other REST clients, `update_post_meta()` or WP-CLI.
 The `time` field type stores a **24-hour `HH:mm` string** (e.g. `"15:00"`) — no date component. Use
 `sanitize_text_field` as the `sanitize_callback` and `'type' => 'string'` for the meta registration.
 
-#### Richtext example
+#### Rich text example
 
 The `richtext` field type renders a classic (TinyMCE + Quicktags) editor for term meta, user meta and setting fields. It
 is **not available for post meta** — post content already has the full block editor available via its own React panel.
@@ -920,14 +957,12 @@ register_setting( 'test-setting-page', 'peroks_fields_columns_test_richtext', [
 ] );
 ```
 
-**Sanitization is your responsibility, and it matters more here than for other field types.** peroks-fields-columns
-never supplies a default `sanitize_callback` for any field type. `textarea` and `list` escape the stored value on every
-render and `image` casts it to an integer, so the admin never runs it, but a missing `sanitize_callback` stores what is
-typed, markup included, for whatever else reads the meta, i.e. your theme. `richtext` cannot have that same fallback:
-preserving real HTML through re-renders is the entire point of the field, so whatever is stored is rendered live inside
-the TinyMCE editor with no plugin-level safety net. A missing or weak `sanitize_callback` here is a genuine stored-XSS
-risk. Always sanitize on save — the recommended pattern above mirrors how WordPress core treats `post_content`: users
-with the `unfiltered_html` capability can save raw HTML, everyone else is filtered through `wp_kses_post()`.
+**A `sanitize_callback` matters more here than for other field types.** `textarea` and `list` escape the stored value on
+every render, so a missing callback only stores markup for whatever else reads the meta, i.e. your theme. `richtext`
+can't do that: preserving real HTML through re-renders is the point of the field, so whatever is stored is rendered live
+inside the TinyMCE editor. A missing or weak callback is a genuine stored-XSS risk. The pattern above mirrors how
+WordPress core treats `post_content`: users with the `unfiltered_html` capability can save raw HTML, everyone else is
+filtered through `wp_kses_post()`.
 
 The following properties are supported inside the `field` array for `richtext`:
 
@@ -1079,12 +1114,15 @@ new column in the post list table for displaying the meta value.
 
 ```php
 register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
-    'label'        => __( 'Text field', 'peroks-fields-columns' ),
-    'description'  => __( 'This is a text field description', 'peroks-fields-columns' ),
-    'default'      => __( 'Default text', 'peroks-fields-columns' ),
-    'show_in_rest' => true,
-    'single'       => true,
-    'column'       => [],
+    'type'              => 'string',
+    'label'             => __( 'Text field', 'peroks-fields-columns' ),
+    'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
+    'default'           => __( 'Default text', 'peroks-fields-columns' ),
+    'sanitize_callback' => 'sanitize_text_field',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
+    'show_in_rest'      => true,
+    'single'            => true,
+    'column'            => [],
 ] );
 ```
 
@@ -1103,6 +1141,7 @@ register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
     'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
     'default'           => __( 'Default text', 'peroks-fields-columns' ),
     'sanitize_callback' => 'sanitize_text_field',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'column'            => [
@@ -1123,6 +1162,7 @@ register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
     'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
     'default'           => __( 'Default text', 'peroks-fields-columns' ),
     'sanitize_callback' => 'sanitize_text_field',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'column'            => [
@@ -1145,6 +1185,7 @@ register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
     'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
     'default'           => __( 'Default text', 'peroks-fields-columns' ),
     'sanitize_callback' => 'sanitize_text_field',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'column'            => [
@@ -1187,6 +1228,7 @@ register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
     'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
     'default'           => __( 'Default text', 'peroks-fields-columns' ),
     'sanitize_callback' => 'sanitize_text_field',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'column'            => [
@@ -1209,6 +1251,7 @@ register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
     'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
     'default'           => __( 'Default text', 'peroks-fields-columns' ),
     'sanitize_callback' => 'sanitize_text_field',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'column'            => [
@@ -1231,6 +1274,7 @@ register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
     'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
     'default'           => __( 'Default text', 'peroks-fields-columns' ),
     'sanitize_callback' => 'sanitize_text_field',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'column'            => [
@@ -1256,6 +1300,7 @@ register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
     'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
     'default'           => __( 'Default text', 'peroks-fields-columns' ),
     'sanitize_callback' => 'sanitize_text_field',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'column'            => [
@@ -1339,7 +1384,7 @@ Setting_Pages::register_page( 'peroks-fields-columns-settings', [
 - **page_title** - (string) The text to be displayed as the setting page title.
 - **page_description** - (string) An optional description displayed below the page title.
 - **form_action** - (string) The form action URL for submitting the settings form. Default is `options.php`.
-- **capability** - (string) The capability required for this menu to be displayed to the user. Default is
+- **capability** - (string) The capability required to display the menu and to save the settings. Default is
   `manage_options`.
 - **load_page_callback** - (callable|null) Supports a custom callback function to load assets for the settings page.
   Default is `null`.
@@ -1365,7 +1410,10 @@ There are no network settings.
 
 ## Build
 
-Requirements: Node (see `.nvmrc`), npm and Composer.
+Requirements:
+
+- PHP 8.2 or later and [Composer](https://getcomposer.org/) 2
+- Node 24.15 or later (see `.nvmrc`) and npm 11 or later
 
 ```bash
 composer install
@@ -1385,7 +1433,7 @@ For demo fields and columns, symlink `dev/demo-fields.php` into the site's `mu-p
 
 ## Releases
 
-Pushing a version tag, i.e. `1.0.0`, builds the plugin and commits it to the WordPress.org Subversion repository
+Pushing a version tag, i.e. `2.0.0`, builds the plugin and commits it to the WordPress.org Subversion repository
 (`.github/workflows/release.yml`). `.distignore` lists what stays out of a release.
 
 ## Architecture

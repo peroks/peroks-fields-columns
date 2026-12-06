@@ -2,18 +2,18 @@
  * WordPress dependencies
  */
 import type { Element } from '@wordpress/element';
-import { BaseControl, CheckboxControl, useBaseControlProps } from '@wordpress/components';
+import { CheckboxControl } from '@wordpress/components';
 
 /**
  * Internal dependencies
  */
 import type { FieldProps, OptionProps } from '../types';
+import { BaseFieldset } from '../base-fieldset';
 import { Convert } from '../convert';
 
 export default function Field(props: FieldProps): Element {
 	const { baseProps, metaArgs, metaKey, postMeta, setPostMeta } = props;
 	const options = metaArgs.field.options || [];
-	const { controlProps, baseControlProps } = useBaseControlProps(baseProps);
 
 	if (options.length === 0) {
 		return <></>;
@@ -33,22 +33,16 @@ export default function Field(props: FieldProps): Element {
 	};
 
 	return (
-		<BaseControl {...baseControlProps} __nextHasNoMarginBottom>
-			<div
-				{...controlProps}
-				role="group"
-				aria-label={typeof baseProps.label === 'string' ? baseProps.label : undefined}
-			>
-				{options.map((option) => (
-					<CheckboxControl
-						key={option.value}
-						__nextHasNoMarginBottom
-						label={option.label}
-						checked={checked.includes(option.value)}
-						onChange={(value) => changeHandler(value, option)}
-					/>
-				))}
-			</div>
-		</BaseControl>
+		<BaseFieldset baseProps={baseProps}>
+			{options.map((option) => (
+				<CheckboxControl
+					key={option.value}
+					__nextHasNoMarginBottom
+					label={option.label}
+					checked={checked.includes(option.value)}
+					onChange={(value) => changeHandler(value, option)}
+				/>
+			))}
+		</BaseFieldset>
 	);
 }

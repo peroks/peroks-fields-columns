@@ -1,5 +1,4 @@
 .DS_Store
-.turbo
 /.distignore
 /.git
 /.github
@@ -13,6 +12,7 @@
 /CHANGELOG.md
 /CLAUDE.md
 /README.md
+/bin
 /composer.lock
 /dev
 /dist

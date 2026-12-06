@@ -103,7 +103,7 @@ class Setting_Fields extends Base_Fields {
 	/**
 	 * Initialize setting fields.
 	 *
-	 * @param \WP_Screen $screen The current screen.
+	 * @param WP_Screen $screen The current screen.
 	 */
 	public function init( WP_Screen $screen ): void {
 		$settings = get_registered_settings();

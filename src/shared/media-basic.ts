@@ -1,6 +1,6 @@
 /**
  * Normalized media, framework-agnostic: the classic admin media and focal point controls and the editor's media field
- * all describe a media the same way. Modeled on the BasicMedia of the T2 media suite.
+ * all describe a media the same way.
  *
  * WordPress describes a media in two shapes with different property names, the REST API record (`source_url`,
  * `media_type`, `mime_type`, `alt_text`) and the media library JSON (`url`, `type`, `mime`, `alt`), and sometimes
