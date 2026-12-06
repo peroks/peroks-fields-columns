@@ -1062,6 +1062,7 @@ class Render {
 		// Each resolves independently, so overriding one via the `toolbar`/`plugins`
 		// field args doesn't lose the other's teeny default.
 		if ( empty( $toolbar ) ) {
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own filter.
 			$toolbar = apply_filters( 'teeny_mce_buttons', [
 				'bold',
 				'italic',
@@ -1081,6 +1082,7 @@ class Render {
 		}
 
 		if ( empty( $plugins ) ) {
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own filter.
 			$plugins = apply_filters( 'teeny_mce_plugins', [
 				'colorpicker',
 				'lists',
