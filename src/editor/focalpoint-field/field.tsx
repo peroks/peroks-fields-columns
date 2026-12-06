@@ -20,7 +20,8 @@ import { useMedia } from '../media-field/use-media';
  * A focal point picker for the media of a bound media field, or, without a
  * binding, for the post featured image.
  *
- * A bound focal point is only displayed when its media field has media.
+ * A bound focal point is only displayed when its media field has media. Like in the classic admin, only an image or a
+ * video has a focal point, also a media of unknown type, and any other media, i.e. a PDF, gets a hint.
  */
 export default function Field(props: FieldProps): Element | null {
 	const { baseProps, metaArgs, metaKey, postMeta, setPostMeta } = props;
@@ -49,6 +50,12 @@ export default function Field(props: FieldProps): Element | null {
 		return null;
 	}
 
+	const isPickable = !media?.type || ['image', 'video'].includes(media.type);
+	const url = isPickable ? media?.url : undefined;
+	const hint = binding
+		? __('Select media to set a focal point.', 'peroks-fields-columns')
+		: __('Select a featured image to set a focal point.', 'peroks-fields-columns');
+
 	return (
 		<BaseControl {...groupProps} __nextHasNoMarginBottom>
 			{label && <BaseControl.VisualLabel>{label}</BaseControl.VisualLabel>}
@@ -57,17 +64,15 @@ export default function Field(props: FieldProps): Element | null {
 				aria-label={typeof label === 'string' ? label : undefined}
 				aria-describedby={controlProps['aria-describedby']}
 			>
-				{media?.url ? (
+				{url ? (
 					<FocalPointPicker
-						url={media.url}
+						url={url}
 						value={parseFocalpoint(value) ?? CENTER}
 						onChange={onChange}
 						__nextHasNoMarginBottom
 					/>
 				) : (
-					<p className="peroks-fields-columns-focalpoint-field__notice">
-						{__('Select a featured image to set a focal point.', 'peroks-fields-columns')}
-					</p>
+					<p className="peroks-fields-columns-focalpoint-field__notice">{hint}</p>
 				)}
 			</div>
 		</BaseControl>

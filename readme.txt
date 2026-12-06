@@ -33,7 +33,7 @@ register_post_meta( 'post', 'my_subtitle', [
 
 = Field types =
 
-Text, telephone, email, URL, password, number, color, color palette, gradient palette, date, date and time, time, checkbox, toggle, multibox, radio buttons, dropdown, post selector, post picker, textarea, list, media and focal point. Rich text and image fields are available on term, user and setting screens.
+Text, telephone, email, URL, password, number, color, color palette, gradient palette, date, date and time, time, checkbox, toggle, multibox, radio buttons, dropdown, post selector, post picker, textarea, list, media and focal point. Rich text fields are available on term, user and setting screens.
 
 You can add your own field types, and change the built-in ones, with PHP and JavaScript filters.
 

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-05T23:46:19+00:00\n"
+"POT-Creation-Date: 2026-12-06T00:53:52+00:00\n"
 "Project-Id-Version: Fields and Columns 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/peroks-fields-columns\n"
 "X-Domain: peroks-fields-columns\n"
@@ -148,12 +148,12 @@ msgid "List"
 msgstr ""
 
 #: inc/class-post-fields.php:160
-#: inc/class-render.php:221
+#: inc/class-render.php:216
 msgid "Media"
 msgstr ""
 
 #: inc/class-post-fields.php:165
-#: inc/class-render.php:227
+#: inc/class-render.php:222
 msgid "Focal point"
 msgstr ""
 
@@ -181,75 +181,72 @@ msgstr ""
 msgid "Richtext"
 msgstr ""
 
-#: inc/class-render.php:216
-msgid "Image"
-msgstr ""
-
-#: inc/class-render.php:378
+#: inc/class-render.php:373
 #: build/classic/password-field-control/index.js:1
 #: build/editor/password-field/index.js:1
 msgid "Show password"
 msgstr ""
 
-#: inc/class-render.php:831
+#: inc/class-render.php:826
 #: build/editor/post-selector-field/index.js:1
 msgid "— Select —"
 msgstr ""
 
-#: inc/class-render.php:868
+#: inc/class-render.php:863
 msgid "No posts found"
 msgstr ""
 
-#: inc/class-render.php:932
+#: inc/class-render.php:927
 #: build/editor/post-picker-field/index.js:1
 msgid "Search…"
 msgstr ""
 
-#: inc/class-render.php:1222
-#: inc/class-render.php:1224
+#: inc/class-render.php:1191
+#: inc/class-render.php:1193
 msgid "Insert from URL"
 msgstr ""
 
-#: inc/class-render.php:1223
-#: inc/class-render.php:1224
+#: inc/class-render.php:1192
+#: inc/class-render.php:1193
 msgid "Replace from URL"
 msgstr ""
 
-#: inc/class-render.php:1232
+#: inc/class-render.php:1201
 msgid "Paste or type URL"
 msgstr ""
 
-#: inc/class-render.php:1233
+#: inc/class-render.php:1202
 msgid "Apply"
 msgstr ""
 
-#: inc/class-render.php:1241
+#: inc/class-render.php:1210
 #: build/editor/media-field/index.js:1
 msgid "Select image"
 msgstr ""
 
-#: inc/class-render.php:1242
+#: inc/class-render.php:1211
 #: build/editor/media-field/index.js:1
 msgid "Select video"
 msgstr ""
 
-#: inc/class-render.php:1243
+#: inc/class-render.php:1212
 #: build/editor/media-field/index.js:1
 msgid "Select media"
 msgstr ""
 
-#: inc/class-render.php:1277
-#: inc/class-render.php:1278
+#: inc/class-render.php:1246
+#: inc/class-render.php:1247
 #: build/editor/media-field/index.js:1
 msgid "Replace"
 msgstr ""
 
-#: inc/class-render.php:1281
+#: inc/class-render.php:1250
 #: build/editor/media-field/index.js:1
 msgid "Remove"
 msgstr ""
 
-#: inc/class-render.php:1345
+#: inc/class-render.php:1314
+#: build/editor/focalpoint-field/index.js:1
 msgid "Select media to set a focal point."
 msgstr ""
 

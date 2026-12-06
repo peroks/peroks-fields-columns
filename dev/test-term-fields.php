@@ -610,23 +610,24 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_image', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_media_image', [
 		'type'              => 'integer',
-		'label'             => __( 'Image field', 'peroks-fields-columns' ),
-		'description'       => __( 'This is an image field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Media field (image)', 'peroks-fields-columns' ),
+		'description'       => __( 'This is a media field description', 'peroks-fields-columns' ),
 		'default'           => 0,
 		'sanitize_callback' => 'absint',
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
-			'type' => 'image',
+			'type'       => 'media',
+			'attributes' => [ 'accept' => 'image/*' ],
 		],
 	] );
 
-	// A focal point field stored as an object, bound to the media field below, which stores an attachment ID.
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_media_focal', [
+	// Bound to the media field above, which then hides its preview, stored as an object.
+	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_media_image_focal', [
 		'type'              => 'object',
-		'label'             => __( 'Media focal point', 'peroks-fields-columns' ),
+		'label'             => __( 'Media focal point (image)', 'peroks-fields-columns' ),
 		'default'           => [
 			'x' => 0.5,
 			'y' => 0.5,
@@ -644,76 +645,50 @@ function peroks_fields_columns_test_term_meta(): void {
 		'single'            => true,
 		'field'             => [
 			'type' => 'focalpoint',
-			'bind' => 'peroks_fields_columns_test_media',
+			'bind' => 'peroks_fields_columns_test_media_image',
 		],
 	] );
 
+	// Without an accept attribute, images and videos are accepted. A string meta type also takes an external URL.
 	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_media', [
-		'type'              => 'integer',
+		'type'              => 'string',
 		'label'             => __( 'Media field', 'peroks-fields-columns' ),
 		'description'       => __( 'This is a media field description', 'peroks-fields-columns' ),
-		'default'           => 0,
-		'sanitize_callback' => 'absint',
+		'default'           => '',
+		'sanitize_callback' => [ Convert::class, 'to_media' ],
+		'show_in_rest'      => true,
+		'single'            => true,
+		'field'             => [
+			'type' => 'media',
+		],
+	] );
+
+	// Only these MIME types. The binding can also be declared on the media field.
+	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_media_files', [
+		'type'              => 'string',
+		'label'             => __( 'Media field (MP4, PDF)', 'peroks-fields-columns' ),
+		'description'       => __( 'This is a media field description', 'peroks-fields-columns' ),
+		'default'           => '',
+		'sanitize_callback' => [ Convert::class, 'to_media' ],
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
 			'type'       => 'media',
-			'attributes' => [ 'accept' => 'image/*,video/*' ],
+			'bind'       => 'peroks_fields_columns_test_media_files_focal',
+			'attributes' => [ 'accept' => 'video/mp4,application/pdf' ],
 		],
 	] );
 
-	// A focal point field stored as a CSS position, bound to the media field below, which has a string meta type and also stores an external URL.
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_media_url_focal', [
+	// Stored as a CSS position. A PDF has no focal point, only a hint.
+	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_media_files_focal', [
 		'type'              => 'string',
-		'label'             => __( 'Media with PDF focal point', 'peroks-fields-columns' ),
+		'label'             => __( 'Media focal point (MP4, PDF)', 'peroks-fields-columns' ),
 		'default'           => '50% 50%',
 		'sanitize_callback' => fn( $value ) => Convert::to_focalpoint( $value, 'css' ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
 			'type' => 'focalpoint',
-			'bind' => 'peroks_fields_columns_test_media_url',
-		],
-	] );
-
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_media_url', [
-		'type'              => 'string',
-		'label'             => __( 'Media field with PDF', 'peroks-fields-columns' ),
-		'default'           => '',
-		'sanitize_callback' => [ Convert::class, 'to_media' ],
-		'show_in_rest'      => true,
-		'single'            => true,
-		'field'             => [
-			'type'       => 'media',
-			'attributes' => [ 'accept' => 'image/*,video/*,application/pdf' ],
-		],
-	] );
-
-	// An MP4 video field with a string meta type, which also stores an external video URL.
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_video', [
-		'type'              => 'string',
-		'label'             => __( 'Video field', 'peroks-fields-columns' ),
-		'default'           => '',
-		'sanitize_callback' => [ Convert::class, 'to_media' ],
-		'show_in_rest'      => true,
-		'single'            => true,
-		'field'             => [
-			'type'       => 'media',
-			'attributes' => [ 'accept' => 'video/mp4' ],
-		],
-	] );
-
-	// An unbound media field for documents.
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_document', [
-		'type'              => 'integer',
-		'label'             => __( 'Document field', 'peroks-fields-columns' ),
-		'default'           => 0,
-		'sanitize_callback' => 'absint',
-		'show_in_rest'      => true,
-		'single'            => true,
-		'field'             => [
-			'type'       => 'media',
-			'attributes' => [ 'accept' => 'application/pdf' ],
 		],
 	] );
 }

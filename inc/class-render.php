@@ -212,11 +212,6 @@ class Render {
 				'render_control' => [ static::class, 'list_control' ],
 				'get_schema'     => [ Schema::class, 'for_list' ],
 			],
-			'image'            => [
-				'name'            => __( 'Image', 'peroks-fields-columns' ),
-				'enqueue_control' => [ static::class, 'image_enqueue' ],
-				'render_control'  => [ static::class, 'image_control' ],
-			],
 			'media'            => [
 				'name'            => __( 'Media', 'peroks-fields-columns' ),
 				'enqueue_control' => [ static::class, 'media_enqueue' ],
@@ -1127,32 +1122,6 @@ class Render {
 		);
 
 		return apply_filters( "peroks_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
-	}
-
-	/**
-	 * Enqueues the assets of an image control, i.e. a media control for images.
-	 *
-	 * @param string $key The meta or settings key.
-	 * @param array  $args The meta or settings args.
-	 */
-	public static function image_enqueue( string $key, array $args ): void {
-		static::media_enqueue( $key, $args );
-	}
-
-	/**
-	 * Renders an image control, i.e. a media control for images, storing the attachment ID.
-	 *
-	 * @param string $key The meta or settings key.
-	 * @param mixed  $value The meta or settings value.
-	 * @param array  $args The meta or settings args.
-	 *
-	 * @return string The rendered control markup.
-	 */
-	public static function image_control( string $key, mixed $value, array $args ): string {
-		$args['field']['attributes']['accept']      = 'image/*';
-		$args['field']['attributes']['data-size'] ??= 'medium';
-
-		return static::media_control( $key, $value, $args );
 	}
 
 	/**

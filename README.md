@@ -144,25 +144,25 @@ this:
 
 Recommended `sanitize_callback` per field type, each storing the value the field reads back:
 
-| Field type                               | Meta type | `sanitize_callback`                                      |
-| :--------------------------------------- | :-------- | :------------------------------------------------------- |
-| text, tel, password, radio, dropdown     | `string`  | `'sanitize_text_field'`                                  |
-| textarea                                 | `string`  | `'sanitize_textarea_field'`                              |
-| email                                    | `string`  | `'sanitize_email'`                                       |
-| url                                      | `string`  | `'esc_url_raw'`                                          |
-| color                                    | `string`  | `[ Convert::class, 'to_color' ]`, keeps an alpha channel |
-| color-palette, gradient-palette          | `string`  | `'sanitize_html_class'`                                  |
-| number                                   | `integer` | `fn( $value ) => Convert::to_type( $value, 'integer' )`  |
-| number                                   | `number`  | `fn( $value ) => Convert::to_type( $value, 'number' )`   |
-| checkbox, toggle                         | `boolean` | `'rest_sanitize_boolean'`                                |
-| checkbox, toggle                         | `integer` | `'absint'`, stores `1` or `0`                            |
-| checkbox, toggle                         | `string`  | `'sanitize_text_field'`, stores `'1'` or `''`            |
-| multibox                                 | `array`   | `fn( $value ) => Convert::to_array( $value )`            |
-| list                                     | `array`   | `fn( $value ) => Convert::to_list( $value, "\n" )`       |
-| post-selector, post-picker, image, media | `integer` | `'absint'`                                               |
-| media                                    | `string`  | `[ Convert::class, 'to_media' ]`                         |
-| date, datetime, time                     | `string`  | `'sanitize_text_field'`                                  |
-| focalpoint, richtext                     |           | See their own sections below.                            |
+| Field type                           | Meta type | `sanitize_callback`                                      |
+| :----------------------------------- | :-------- | :------------------------------------------------------- |
+| text, tel, password, radio, dropdown | `string`  | `'sanitize_text_field'`                                  |
+| textarea                             | `string`  | `'sanitize_textarea_field'`                              |
+| email                                | `string`  | `'sanitize_email'`                                       |
+| url                                  | `string`  | `'esc_url_raw'`                                          |
+| color                                | `string`  | `[ Convert::class, 'to_color' ]`, keeps an alpha channel |
+| color-palette, gradient-palette      | `string`  | `'sanitize_html_class'`                                  |
+| number                               | `integer` | `fn( $value ) => Convert::to_type( $value, 'integer' )`  |
+| number                               | `number`  | `fn( $value ) => Convert::to_type( $value, 'number' )`   |
+| checkbox, toggle                     | `boolean` | `'rest_sanitize_boolean'`                                |
+| checkbox, toggle                     | `integer` | `'absint'`, stores `1` or `0`                            |
+| checkbox, toggle                     | `string`  | `'sanitize_text_field'`, stores `'1'` or `''`            |
+| multibox                             | `array`   | `fn( $value ) => Convert::to_array( $value )`            |
+| list                                 | `array`   | `fn( $value ) => Convert::to_list( $value, "\n" )`       |
+| post-selector, post-picker, media    | `integer` | `'absint'`                                               |
+| media                                | `string`  | `[ Convert::class, 'to_media' ]`                         |
+| date, datetime, time                 | `string`  | `'sanitize_text_field'`                                  |
+| focalpoint, richtext                 |           | See their own sections below.                            |
 
 A cleared number never reaches the `sanitize_callback`: the conversion below turns it into `null`, which deletes the
 value, so the registered default applies. The block editor sends `null` too. A setting stores its registered default.
@@ -245,7 +245,6 @@ On the **backend** (term meta, user meta and settings), the following field type
 - textarea         - A multi-line text area
 - richtext         - A classic (TinyMCE) rich text editor
 - list             - A list displayed in a text area
-- image            - An image picker field (a `media` field for images)
 - media            - An image and/or video picker field, optionally bound to a focal point
 - focalpoint       - A focal point picker for the media of a bound media field
 ```
@@ -449,7 +448,6 @@ The same field type looks and behaves the same in both, with these differences, 
 | Field type or property              | Difference                                                                                        | Reason                                                                                                |
 | :---------------------------------- | :------------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------- |
 | `richtext`                          | Classic admin only.                                                                               | The block editor has no rich text control outside blocks: use blocks or the post content.             |
-| `image`                             | Classic admin only. In the block editor use `media` with `accept: image/*`.                       | `image` is the `media` control for images only.                                                       |
 | `post-selector`                     | The classic admin also takes any other `wp_dropdown_pages()` argument in its attributes.          | The block editor builds its own tree from REST records instead of calling `wp_dropdown_pages()`.      |
 | `focalpoint` without a `bind`       | A focal point for the featured image in the block editor. Classic admin has nothing to show.      | Only a post has a featured image.                                                                     |
 | `color-palette`, `gradient-palette` | The classic admin has a Clear button for gradients too, and native tooltips.                      | The palette is core's own markup and stylesheet without React, which isn't loaded in classic admin.   |
@@ -641,9 +639,9 @@ register_setting( 'my-settings-page', 'my_related_post', [
 
 The following `attributes` are supported for `post-selector`, in both the block editor and classic admin:
 
-- **post_type** - (string) The post type to query. Default: current screen post type, or `'page'` if unavailable. Works
-  with both hierarchical and non-hierarchical post types. Note: the admin control uses `wp_dropdown_pages()` which only
-  renders hierarchy for hierarchical types; non-hierarchical posts are listed flat.
+- **post_type** - (string) The post type to query. Default: current screen post type, or `'page'` if unavailable. The
+  classic admin needs a hierarchical post type, since `wp_dropdown_pages()` lists no others: use `post-picker` for the
+  rest. The block editor lists both.
 - **show_option_none** - (string) Label for the "none" option. Default `'— Select —'`.
 - **depth** - (int) Maximum nesting depth to display. Default `0` (no limit).
 - **child_of** - (int) Restrict the list to children of this post ID. Default `0`.
@@ -657,6 +655,9 @@ The following `attributes` are supported for `post-selector`, in both the block 
 
 Any other `wp_dropdown_pages()` argument, i.e. `option_none_value` and `show_option_no_change`, works in the attributes
 in classic admin only.
+
+The classic admin lists the posts of `post_status`. A stored post that isn't listed, i.e. a draft, shows as none, and
+saving stores that: add its status to `post_status` to keep it selectable.
 
 #### Post Picker example
 
@@ -740,8 +741,7 @@ without a known extension is accepted. Nothing is checked on the server, so use 
 stored URLs. Classic admin has the same "Insert from URL" button for the `string` meta type, with the same check.
 Picking media from the library replaces a stored URL with an attachment ID.
 
-The `image` field type is the same control for images only (`accept` is always `image/*`) and always stores an
-attachment ID, `0` for none. Its `data-size` attribute (default `medium`) is the size displayed in classic admin.
+The `data-size` attribute is the image size displayed in classic admin, default `large`.
 
 The picker needs **WordPress 6.8** or later for its intended look. Older versions render the Replace button as a plain
 toolbar-style button.
@@ -922,12 +922,12 @@ register_setting( 'test-setting-page', 'peroks_fields_columns_test_richtext', [
 
 **Sanitization is your responsibility, and it matters more here than for other field types.** peroks-fields-columns
 never supplies a default `sanitize_callback` for any field type. `textarea` and `list` escape the stored value on every
-render and `image` casts it to an integer, so the admin never runs it, but a missing `sanitize_callback` stores what is
-typed, markup included, for whatever else reads the meta, i.e. your theme. `richtext` cannot have that same fallback:
-preserving real HTML through re-renders is the entire point of the field, so whatever is stored is rendered live inside
-the TinyMCE editor with no plugin-level safety net. A missing or weak `sanitize_callback` here is a genuine stored-XSS
-risk. Always sanitize on save — the recommended pattern above mirrors how WordPress core treats `post_content`: users
-with the `unfiltered_html` capability can save raw HTML, everyone else is filtered through `wp_kses_post()`.
+render, so the admin never runs it, but a missing `sanitize_callback` stores what is typed, markup included, for
+whatever else reads the meta, i.e. your theme. `richtext` cannot have that same fallback: preserving real HTML through
+re-renders is the entire point of the field, so whatever is stored is rendered live inside the TinyMCE editor with no
+plugin-level safety net. A missing or weak `sanitize_callback` here is a genuine stored-XSS risk. Always sanitize on
+save — the recommended pattern above mirrors how WordPress core treats `post_content`: users with the `unfiltered_html`
+capability can save raw HTML, everyone else is filtered through `wp_kses_post()`.
 
 The following properties are supported inside the `field` array for `richtext`:
 

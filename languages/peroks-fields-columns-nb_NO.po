@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Norsk bokmål\n"
 "Last-Translator: Peroks\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-05T23:46:20+00:00\n"
+"PO-Revision-Date: 2026-12-06T00:53:53+00:00\n"
 "POT-Creation-Date: 2026-11-07T15:12:54+00:00\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Project-Id-Version: Fields and Columns 2.0.0\n"
@@ -148,12 +148,12 @@ msgid "List"
 msgstr "Liste"
 
 #: inc/class-post-fields.php:160
-#: inc/class-render.php:221
+#: inc/class-render.php:216
 msgid "Media"
 msgstr "Media"
 
 #: inc/class-post-fields.php:165
-#: inc/class-render.php:227
+#: inc/class-render.php:222
 msgid "Focal point"
 msgstr "Fokuspunkt"
 
@@ -181,75 +181,72 @@ msgstr "Tid"
 msgid "Richtext"
 msgstr "Rik tekst"
 
-#: inc/class-render.php:216
-msgid "Image"
-msgstr "Bilde"
-
-#: inc/class-render.php:378
+#: inc/class-render.php:373
 #: build/classic/password-field-control/index.js:1
 #: build/editor/password-field/index.js:1
 msgid "Show password"
 msgstr "Vis passord"
 
-#: inc/class-render.php:831
+#: inc/class-render.php:826
 #: build/editor/post-selector-field/index.js:1
 msgid "— Select —"
 msgstr "— Velg —"
 
-#: inc/class-render.php:868
+#: inc/class-render.php:863
 msgid "No posts found"
 msgstr "Fant ikke noen innlegg"
 
-#: inc/class-render.php:932
+#: inc/class-render.php:927
 #: build/editor/post-picker-field/index.js:1
 msgid "Search…"
 msgstr "Søk …"
 
-#: inc/class-render.php:1222
-#: inc/class-render.php:1224
+#: inc/class-render.php:1191
+#: inc/class-render.php:1193
 msgid "Insert from URL"
 msgstr "Sett inn fra nettadresse"
 
-#: inc/class-render.php:1223
-#: inc/class-render.php:1224
+#: inc/class-render.php:1192
+#: inc/class-render.php:1193
 msgid "Replace from URL"
 msgstr "Erstatt fra nettadresse"
 
-#: inc/class-render.php:1232
+#: inc/class-render.php:1201
 msgid "Paste or type URL"
 msgstr "Lim inn eller skriv URL"
 
-#: inc/class-render.php:1233
+#: inc/class-render.php:1202
 msgid "Apply"
 msgstr "Bruk"
 
-#: inc/class-render.php:1241
+#: inc/class-render.php:1210
 #: build/editor/media-field/index.js:1
 msgid "Select image"
 msgstr "Velg bilde"
 
-#: inc/class-render.php:1242
+#: inc/class-render.php:1211
 #: build/editor/media-field/index.js:1
 msgid "Select video"
 msgstr "Velg video"
 
-#: inc/class-render.php:1243
+#: inc/class-render.php:1212
 #: build/editor/media-field/index.js:1
 msgid "Select media"
 msgstr "Velg media"
 
-#: inc/class-render.php:1277
-#: inc/class-render.php:1278
+#: inc/class-render.php:1246
+#: inc/class-render.php:1247
 #: build/editor/media-field/index.js:1
 msgid "Replace"
 msgstr "Erstatt"
 
-#: inc/class-render.php:1281
+#: inc/class-render.php:1250
 #: build/editor/media-field/index.js:1
 msgid "Remove"
 msgstr "Fjern"
 
-#: inc/class-render.php:1345
+#: inc/class-render.php:1314
+#: build/editor/focalpoint-field/index.js:1
 msgid "Select media to set a focal point."
 msgstr "Velg media for å angi et fokuspunkt."
 
