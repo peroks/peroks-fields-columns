@@ -343,6 +343,19 @@ function ( array $args ): array {
 }
 ```
 
+The built-in controls are made with public helpers that you can use for yours too, so your markup gets the same IDs,
+classes and attributes:
+
+| Helper                                               | Returns                                                                                    |
+| :--------------------------------------------------- | :----------------------------------------------------------------------------------------- |
+| `Utils::get_field_type( $args )`                     | The field type of the args, or an empty string.                                            |
+| `Utils::get_field_control_id( $key )`                | The control's ID, the key in kebab-case.                                                   |
+| `Utils::get_field_control_class( $args, $fallback )` | The control's classes, with a class from the field's `attributes` instead of the fallback. |
+| `Utils::get_field_description_id( $key, $args )`     | The ID for `aria-describedby`, or an empty string for a field without a description.       |
+| `Utils::get_binding_attributes( $key, $args )`       | The binding attributes of a control's root element, see "Bindings in classic admin".       |
+| `Convert::to_attributes( $attributes )`              | A string of escaped HTML attributes from an array.                                         |
+| `Convert::to_string( $value, $separator )`           | A string from a value, arrays are joined with the separator.                               |
+
 Your custom field types are available for use in term meta, user meta and setting fields by setting the `type` property
 inside the `field` array to your custom field type.
 
