@@ -145,6 +145,9 @@ class Setting_Pages {
 		// Adds the submenu page to the admin menu.
 		add_action( 'admin_menu', [ $this, 'add_menu' ] );
 
+		// Core requires manage_options to save any settings group, unless the group's capability is filtered.
+		add_filter( "option_page_capability_{$this->slug}", [ $this, 'get_capability' ] );
+
 		// Displays a "Settings" link on the Plugins page.
 		if ( $this->args['plugin_basename'] ) {
 			$name = $this->args['plugin_basename'];
@@ -207,6 +210,13 @@ class Setting_Pages {
 		if ( $callback ) {
 			add_action( $hook_name, $callback );
 		}
+	}
+
+	/**
+	 * Gets the capability required to save the settings of this page, for core's options.php.
+	 */
+	public function get_capability(): string {
+		return $this->args['capability'];
 	}
 
 	/**

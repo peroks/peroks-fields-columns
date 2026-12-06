@@ -58,7 +58,7 @@ The meta key must be registered with `show_in_rest`, and you must be allowed to 
 
 = Does the plugin sanitize values or check permissions? =
 
-A post, term or user meta field is only shown to a user who may edit it, but the rules are yours: register a `sanitize_callback` for every meta key and setting, and an `auth_callback` to restrict who can edit a meta key. The plugin adds no sanitizing of its own.
+A post, term or user meta field is only shown to a user who may edit it, but the rules are yours: register a `sanitize_callback` for every meta key and setting, and an `auth_callback` to restrict who can edit a meta key. A setting page can be saved by users with its `capability`, `manage_options` by default. The plugin adds no sanitizing of its own.
 
 == Changelog ==
 

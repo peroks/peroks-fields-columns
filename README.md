@@ -123,6 +123,9 @@ set the callbacks that decide what a valid value is and who may change it.
   or user can edit the key, including users on their own profile. A key starting with an underscore is protected
   instead. Nobody can edit a protected key, or one whose callback returns false, and its field is never shown, except
   for a super admin on a multisite.
+- **Settings** have no `auth_callback`. Who can save them is the capability of the setting page, `manage_options` by
+  default, see [Setting pages](#setting-pages). A page you register yourself needs core's
+  `option_page_capability_{$option_page}` filter to let anyone below `manage_options` save.
 
 ### Recommended meta/setting args
 
@@ -1351,7 +1354,7 @@ Setting_Pages::register_page( 'peroks-fields-columns-settings', [
 - **page_title** - (string) The text to be displayed as the setting page title.
 - **page_description** - (string) An optional description displayed below the page title.
 - **form_action** - (string) The form action URL for submitting the settings form. Default is `options.php`.
-- **capability** - (string) The capability required for this menu to be displayed to the user. Default is
+- **capability** - (string) The capability required to display the menu and to save the settings. Default is
   `manage_options`.
 - **load_page_callback** - (callable|null) Supports a custom callback function to load assets for the settings page.
   Default is `null`.
