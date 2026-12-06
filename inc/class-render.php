@@ -8,6 +8,9 @@
 declare( strict_types = 1 );
 namespace Peroks\Fields_Columns;
 
+use WP_HTML_Tag_Processor;
+use WP_Post;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -798,6 +801,9 @@ class Render {
 	 * - option_none_value  (string)  Value when "none" is selected. Default '0'.
 	 * - post_status, exclude, sort_column, sort_order: like the block editor, see the README.
 	 *
+	 * The attribute aria-describedby isn't an argument of wp_dropdown_pages(): it is set on the select tag afterwards,
+	 * by default the ID of the field's description.
+	 *
 	 * @param string $key The meta or settings key.
 	 * @param mixed  $value The meta or settings value.
 	 * @param array  $args The meta or settings args.
@@ -810,8 +816,9 @@ class Render {
 		unset( $attributes['class'] );
 
 		$attributes = wp_parse_args( $attributes, [
-			'id'    => Utils::get_field_control_id( $key ),
-			'class' => Utils::get_field_control_class( $args, 'regular-text' ),
+			'id'               => Utils::get_field_control_id( $key ),
+			'class'            => Utils::get_field_control_class( $args, 'regular-text' ),
+			'aria-describedby' => Utils::get_field_description_id( $key, $args ),
 		] );
 
 		$attributes = apply_filters( "peroks_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
@@ -839,18 +846,16 @@ class Render {
 
 		// get_pages() doesn't check read access to posts of a private status it is asked for, so list only the ones the
 		// user can read, i.e. for a profile field, which anyone with the read capability sees.
-		$can_read = static fn( array $pages ): array => array_filter( $pages, static fn( \WP_Post $page ): bool => current_user_can( 'read_post', $page->ID ) );
+		$can_read = static fn( array $pages ): array => array_filter( $pages, static fn( WP_Post $page ): bool => current_user_can( 'read_post', $page->ID ) );
 
 		add_filter( 'get_pages', $can_read );
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		$result = wp_dropdown_pages( $post_selector_args );
 		remove_filter( 'get_pages', $can_read );
 
-		// wp_dropdown_pages() returns an empty string when no posts are found. Unlike
-		// every other control, this doesn't expose data-context on its primary,
-		// wp_dropdown_pages()-rendered path — that function builds its own markup with
-		// no way to pass an extra attribute through, not worth a regex splice to fix
-		// for a value with no current consumer. The fallback below gets it for free.
+		// wp_dropdown_pages() returns an empty string when no posts are found. This control
+		// doesn't expose data-context on its primary path, as it has no consumer there;
+		// the fallback below has it.
 		if ( empty( $result ) ) {
 			$result = sprintf( '
 				<select name="%s" id="%s" class="%s" data-context="%s" disabled>
@@ -862,6 +867,16 @@ class Render {
 				esc_attr( $args['field']['context'] ?? '' ),
 				esc_html__( 'No posts found', 'peroks-fields-columns' )
 			);
+		}
+
+		// Set aria-describedby on the select tag, whichever path made it.
+		if ( ! empty( $attributes['aria-describedby'] ) ) {
+			$tags = new WP_HTML_Tag_Processor( $result );
+
+			if ( $tags->next_tag( 'select' ) ) {
+				$tags->set_attribute( 'aria-describedby', $attributes['aria-describedby'] );
+				$result = $tags->get_updated_html();
+			}
 		}
 
 		return apply_filters( "peroks_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
