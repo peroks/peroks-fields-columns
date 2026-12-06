@@ -1,7 +1,7 @@
 module.exports = [
 	...require('@wordpress/scripts/config/eslint.config.cjs'),
 	{
-		ignores: ['**/.turbo/**', '**/build/**', '**/dist/**', '**/languages/**', '**/node_modules/**', '**/vendor/**'],
+		ignores: ['**/dist/**', '**/languages/**'],
 	},
 	{
 		languageOptions: {
