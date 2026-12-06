@@ -80,9 +80,9 @@ function peroks_fields_columns_test_setting_meta(): void {
 		'type'              => 'string',
 		'label'             => __( 'Tel field', 'peroks-fields-columns' ),
 		'description'       => __( 'This is a phone field description', 'peroks-fields-columns' ),
-		'show_in_rest'      => true,
 		'default'           => '+47 45 81 02 00',
 		'sanitize_callback' => 'sanitize_text_field',
+		'show_in_rest'      => true,
 		'field'             => [
 			'type'    => 'tel',
 			'section' => 'test-section-one',

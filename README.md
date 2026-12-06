@@ -45,12 +45,15 @@ array.
 
 ```php
 register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
-    'label'        => __( 'Text field', 'peroks-fields-columns' ),
-    'description'  => __( 'This is a text field description', 'peroks-fields-columns' ),
-    'default'      => __( 'Default text', 'peroks-fields-columns' ),
-    'show_in_rest' => true, // Required for post meta in the block editor.
-    'single'       => true,
-    'field'        => [
+    'type'              => 'string',
+    'label'             => __( 'Text field', 'peroks-fields-columns' ),
+    'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
+    'default'           => __( 'Default text', 'peroks-fields-columns' ),
+    'sanitize_callback' => 'sanitize_text_field',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
+    'show_in_rest'      => true, // Required for post meta in the block editor.
+    'single'            => true,
+    'field'             => [
         'type' => 'text',
     ],
 ] );
@@ -71,11 +74,14 @@ but saves only those the user can edit on the new term.
 
 ```php
 register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_text', [
-    'label'       => __( 'Text field', 'peroks-fields-columns' ),
-    'description' => __( 'This is a text field description', 'peroks-fields-columns' ),
-    'default'     => __( 'Default text', 'peroks-fields-columns' ),
-    'single'      => true,
-    'field'       => [
+    'type'              => 'string',
+    'label'             => __( 'Text field', 'peroks-fields-columns' ),
+    'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
+    'default'           => __( 'Default text', 'peroks-fields-columns' ),
+    'sanitize_callback' => 'sanitize_text_field',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
+    'single'            => true,
+    'field'             => [
         'type' => 'text',
     ],
 ] );
@@ -85,11 +91,14 @@ register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_text', [
 
 ```php
 register_meta( 'user', 'peroks_fields_columns_test_text', [
-    'label'       => __( 'Text field', 'peroks-fields-columns' ),
-    'description' => __( 'This is a text field description', 'peroks-fields-columns' ),
-    'default'     => __( 'Default text', 'peroks-fields-columns' ),
-    'single'      => true,
-    'field'       => [
+    'type'              => 'string',
+    'label'             => __( 'Text field', 'peroks-fields-columns' ),
+    'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
+    'default'           => __( 'Default text', 'peroks-fields-columns' ),
+    'sanitize_callback' => 'sanitize_text_field',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
+    'single'            => true,
+    'field'             => [
         'type' => 'text',
     ],
 ] );
@@ -99,10 +108,12 @@ register_meta( 'user', 'peroks_fields_columns_test_text', [
 
 ```php
 register_setting( 'setting-page-slug', 'peroks_fields_columns_test_text', [
-    'label'       => __( 'Text field', 'peroks-fields-columns' ),
-    'description' => __( 'This is a text field description', 'peroks-fields-columns' ),
-    'default'     => __( 'Default text', 'peroks-fields-columns' ),
-    'field'       => [
+    'type'              => 'string',
+    'label'             => __( 'Text field', 'peroks-fields-columns' ),
+    'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
+    'default'           => __( 'Default text', 'peroks-fields-columns' ),
+    'sanitize_callback' => 'sanitize_text_field',
+    'field'             => [
         'type'    => 'text',
         'section' => 'test-section-one', // A section is required for setting fields
     ],
@@ -119,33 +130,19 @@ set the callbacks that decide what a valid value is and who may change it.
 - **`sanitize_callback`:** register one for every meta key and setting. The plugin adds none: without it, a submitted
   value is only converted to its type, and markup is stored as typed.
 - **`auth_callback`** (post, term and user meta): register one to restrict who can edit a key. WordPress decides with
-  `edit_post_meta`, `edit_term_meta` or `edit_user_meta`, which runs it. Without it, anyone who can edit the post, term
-  or user can edit the key, including users on their own profile. A key starting with an underscore is protected
-  instead. Nobody can edit a protected key, or one whose callback returns false, and its field is never shown, except
-  for a super admin on a multisite.
+  `edit_post_meta`, `edit_term_meta` or `edit_user_meta`, which runs it with `$allowed`, the meta key and the object ID.
+  The examples only check the capability WordPress would check anyway: change it to restrict. Without a callback, anyone
+  who can edit the post, term or user can edit the key, including users on their own profile. A key starting with an
+  underscore is protected instead. Nobody can edit a protected key, or one whose callback returns false, and its field
+  is never shown, except for a super admin on a multisite.
 - **Settings** have no `auth_callback`. Who can save them is the capability of the setting page, `manage_options` by
   default, see [Setting pages](#setting-pages). A page you register yourself needs core's
   `option_page_capability_{$option_page}` filter to let anyone below `manage_options` save.
 
 ### Recommended meta/setting args
 
-The examples above mostly leave out `type`, `sanitize_callback` and `show_in_rest` for brevity. Include at least `type`
-and `sanitize_callback` when registering meta and settings, e.g. like this:
-
-```php
-register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
-    'type'              => 'string',
-    'label'             => __( 'Text field', 'peroks-fields-columns' ),
-    'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
-    'default'           => __( 'Default text', 'peroks-fields-columns' ),
-    'sanitize_callback' => 'sanitize_text_field',
-    'show_in_rest'      => true,
-    'single'            => true,
-    'field'             => [
-        'type' => 'text',
-    ],
-] );
-```
+Register `type`, `sanitize_callback` and, for post, term and user meta, `auth_callback` with every key, as the examples
+above do.
 
 **Please note**: In addition to the first `value` argument, up to 3 extra arguments are passed to the
 `sanitize_callback` function. Some native PHP functions like `intval()` will **fail** if too many arguments are passed.
@@ -545,9 +542,9 @@ register_setting( 'test-setting-page', 'peroks_fields_columns_test_tel', [
     'type'              => 'string',
     'label'             => __( 'Tel field', 'peroks-fields-columns' ),
     'description'       => __( 'This is a phone field description', 'peroks-fields-columns' ),
-    'show_in_rest'      => true,
     'default'           => '+47 45 81 02 00',
     'sanitize_callback' => 'sanitize_text_field',
+    'show_in_rest'      => true,
     'field'             => [
         'type'    => 'tel',
         'section' => 'test-section-one',
@@ -690,6 +687,7 @@ register_post_meta( 'my-post-type', 'my_related_post', [
     'description'       => __( 'Start typing to search for a post.', 'my-plugin' ),
     'default'           => 0,
     'sanitize_callback' => 'absint',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'field'             => [
@@ -721,6 +719,7 @@ register_post_meta( 'my-post-type', 'my_page_color', [
     'label'             => __( 'Page color', 'my-plugin' ),
     'default'           => '',
     'sanitize_callback' => 'sanitize_html_class',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'field'             => [
@@ -769,6 +768,7 @@ register_post_meta( 'page', 'hero_image', [
     'label'             => __( 'Hero image', 'my-plugin' ),
     'default'           => 0,
     'sanitize_callback' => 'absint',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'field'             => [
@@ -804,6 +804,7 @@ register_post_meta( 'page', 'hero_image', [
     'label'             => __( 'Hero image', 'my-plugin' ),
     'default'           => 0,
     'sanitize_callback' => 'absint',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'field'             => [
@@ -817,6 +818,7 @@ register_post_meta( 'page', 'hero_focal', [
     'label'             => __( 'Focal point', 'my-plugin' ),
     'default'           => '0.5,0.5',
     'sanitize_callback' => [ Convert::class, 'to_focalpoint' ],
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'field'             => [
@@ -1094,12 +1096,15 @@ new column in the post list table for displaying the meta value.
 
 ```php
 register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
-    'label'        => __( 'Text field', 'peroks-fields-columns' ),
-    'description'  => __( 'This is a text field description', 'peroks-fields-columns' ),
-    'default'      => __( 'Default text', 'peroks-fields-columns' ),
-    'show_in_rest' => true,
-    'single'       => true,
-    'column'       => [],
+    'type'              => 'string',
+    'label'             => __( 'Text field', 'peroks-fields-columns' ),
+    'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
+    'default'           => __( 'Default text', 'peroks-fields-columns' ),
+    'sanitize_callback' => 'sanitize_text_field',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
+    'show_in_rest'      => true,
+    'single'            => true,
+    'column'            => [],
 ] );
 ```
 
@@ -1118,6 +1123,7 @@ register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
     'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
     'default'           => __( 'Default text', 'peroks-fields-columns' ),
     'sanitize_callback' => 'sanitize_text_field',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'column'            => [
@@ -1138,6 +1144,7 @@ register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
     'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
     'default'           => __( 'Default text', 'peroks-fields-columns' ),
     'sanitize_callback' => 'sanitize_text_field',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'column'            => [
@@ -1160,6 +1167,7 @@ register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
     'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
     'default'           => __( 'Default text', 'peroks-fields-columns' ),
     'sanitize_callback' => 'sanitize_text_field',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'column'            => [
@@ -1202,6 +1210,7 @@ register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
     'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
     'default'           => __( 'Default text', 'peroks-fields-columns' ),
     'sanitize_callback' => 'sanitize_text_field',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'column'            => [
@@ -1224,6 +1233,7 @@ register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
     'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
     'default'           => __( 'Default text', 'peroks-fields-columns' ),
     'sanitize_callback' => 'sanitize_text_field',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'column'            => [
@@ -1246,6 +1256,7 @@ register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
     'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
     'default'           => __( 'Default text', 'peroks-fields-columns' ),
     'sanitize_callback' => 'sanitize_text_field',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'column'            => [
@@ -1271,6 +1282,7 @@ register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
     'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
     'default'           => __( 'Default text', 'peroks-fields-columns' ),
     'sanitize_callback' => 'sanitize_text_field',
+    'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'column'            => [

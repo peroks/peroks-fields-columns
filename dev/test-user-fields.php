@@ -35,6 +35,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
 		'default'           => __( 'Default text', 'peroks-fields-columns' ),
 		'sanitize_callback' => 'sanitize_text_field',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -82,6 +83,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is an email field description', 'peroks-fields-columns' ),
 		'default'           => 'a@example.com',
 		'sanitize_callback' => 'sanitize_email',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -108,9 +110,10 @@ function peroks_fields_columns_test_user_meta(): void {
 		'type'              => 'string',
 		'label'             => __( 'Tel field', 'peroks-fields-columns' ),
 		'description'       => __( 'This is a phone field description', 'peroks-fields-columns' ),
-		'show_in_rest'      => true,
 		'default'           => '+47 45 81 02 00',
 		'sanitize_callback' => 'sanitize_text_field',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
+		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
 			'type'    => 'tel',
@@ -130,6 +133,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is an email field description', 'peroks-fields-columns' ),
 		'default'           => 'hello@example.com',
 		'sanitize_callback' => 'sanitize_email',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -144,6 +148,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a URL field description', 'peroks-fields-columns' ),
 		'default'           => 'https://wordpress.org/',
 		'sanitize_callback' => 'esc_url_raw',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -158,6 +163,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a password field description', 'peroks-fields-columns' ),
 		'default'           => 'password',
 		'sanitize_callback' => 'sanitize_text_field',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -172,6 +178,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a number field description', 'peroks-fields-columns' ),
 		'default'           => 10,
 		'sanitize_callback' => fn( $value ) => intval( $value ),
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -187,6 +194,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a color field description', 'peroks-fields-columns' ),
 		'default'           => '#ff0000',
 		'sanitize_callback' => [ Convert::class, 'to_color' ],
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -201,6 +209,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a color field description', 'peroks-fields-columns' ),
 		'default'           => '#ff0000',
 		'sanitize_callback' => [ Convert::class, 'to_color' ],
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -216,6 +225,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a color field description', 'peroks-fields-columns' ),
 		'default'           => '#ff0000',
 		'sanitize_callback' => 'sanitize_hex_color',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -230,6 +240,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a color palette field description', 'peroks-fields-columns' ),
 		'default'           => '',
 		'sanitize_callback' => 'sanitize_html_class',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -244,6 +255,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a color palette field description', 'peroks-fields-columns' ),
 		'default'           => '',
 		'sanitize_callback' => 'sanitize_html_class',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -259,6 +271,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a gradient palette field description', 'peroks-fields-columns' ),
 		'default'           => '',
 		'sanitize_callback' => 'sanitize_html_class',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -273,6 +286,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a gradient palette field description', 'peroks-fields-columns' ),
 		'default'           => '',
 		'sanitize_callback' => 'sanitize_html_class',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -288,6 +302,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a DateTime field description', 'peroks-fields-columns' ),
 		'default'           => '2026-09-13T12:00:00',
 		'sanitize_callback' => 'sanitize_text_field',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -302,6 +317,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a date field description', 'peroks-fields-columns' ),
 		'default'           => '2026-09-13T00:00:00',
 		'sanitize_callback' => 'sanitize_text_field',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -316,6 +332,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a time field description', 'peroks-fields-columns' ),
 		'default'           => '12:00',
 		'sanitize_callback' => 'sanitize_text_field',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -330,6 +347,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a checkbox field description', 'peroks-fields-columns' ),
 		'default'           => false,
 		'sanitize_callback' => 'rest_sanitize_boolean',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -344,6 +362,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a checkbox field description', 'peroks-fields-columns' ),
 		'default'           => 0,
 		'sanitize_callback' => 'absint',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -358,6 +377,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a checkbox field description', 'peroks-fields-columns' ),
 		'default'           => '',
 		'sanitize_callback' => 'sanitize_text_field',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -372,6 +392,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a toggle field description', 'peroks-fields-columns' ),
 		'default'           => false,
 		'sanitize_callback' => 'rest_sanitize_boolean',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -386,6 +407,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a toggle field description', 'peroks-fields-columns' ),
 		'default'           => 0,
 		'sanitize_callback' => 'absint',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -400,6 +422,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a toggle field description', 'peroks-fields-columns' ),
 		'default'           => '',
 		'sanitize_callback' => 'sanitize_text_field',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -414,6 +437,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a multibox field description', 'peroks-fields-columns' ),
 		'default'           => [ 'option1', 'option3' ],
 		'sanitize_callback' => fn( $value ) => Convert::to_array( $value ),
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => [
 			'schema' => [
 				'type'  => 'array',
@@ -440,6 +464,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a radio field description', 'peroks-fields-columns' ),
 		'default'           => 'option2',
 		'sanitize_callback' => 'sanitize_text_field',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -459,6 +484,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a dropdown field description', 'peroks-fields-columns' ),
 		'default'           => 'option2',
 		'sanitize_callback' => 'sanitize_text_field',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -478,6 +504,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a post selector field description', 'peroks-fields-columns' ),
 		'default'           => 0,
 		'sanitize_callback' => 'absint',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -492,6 +519,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a post selector field description', 'peroks-fields-columns' ),
 		'default'           => 0,
 		'sanitize_callback' => 'absint',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -512,6 +540,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a post picker field description', 'peroks-fields-columns' ),
 		'default'           => 0,
 		'sanitize_callback' => 'absint',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -526,6 +555,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a post picker field description', 'peroks-fields-columns' ),
 		'default'           => 0,
 		'sanitize_callback' => 'absint',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -541,6 +571,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a textarea field description', 'peroks-fields-columns' ),
 		'default'           => __( 'Default textarea content', 'peroks-fields-columns' ),
 		'sanitize_callback' => 'sanitize_textarea_field',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -556,6 +587,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		/* translators: %s: the word "richtext", rendered bold to demonstrate stored HTML formatting. */
 		'default'           => sprintf( __( 'Default %s content', 'peroks-fields-columns' ), '<strong>' . __( 'richtext', 'peroks-fields-columns' ) . '</strong>' ),
 		'sanitize_callback' => fn( $value ) => current_user_can( 'unfiltered_html' ) ? $value : wp_kses_post( $value ),
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -573,6 +605,7 @@ function peroks_fields_columns_test_user_meta(): void {
 			__( 'List item 3', 'peroks-fields-columns' ),
 		],
 		'sanitize_callback' => fn( $value ) => Convert::to_list( $value, "\n" ),
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => [
 			'schema' => [
 				'type'  => 'array',
@@ -594,6 +627,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a media field description', 'peroks-fields-columns' ),
 		'default'           => 0,
 		'sanitize_callback' => 'absint',
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -611,6 +645,7 @@ function peroks_fields_columns_test_user_meta(): void {
 			'y' => 0.5,
 		],
 		'sanitize_callback' => fn( $value ) => Convert::to_focalpoint( $value, 'object' ),
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => [
 			'schema' => [
 				'type'       => 'object',
@@ -634,6 +669,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a media field description', 'peroks-fields-columns' ),
 		'default'           => '',
 		'sanitize_callback' => [ Convert::class, 'to_media' ],
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -648,6 +684,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'description'       => __( 'This is a media field description', 'peroks-fields-columns' ),
 		'default'           => '',
 		'sanitize_callback' => [ Convert::class, 'to_media' ],
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
@@ -663,6 +700,7 @@ function peroks_fields_columns_test_user_meta(): void {
 		'label'             => __( 'Media focal point (MP4, PDF)', 'peroks-fields-columns' ),
 		'default'           => '50% 50%',
 		'sanitize_callback' => fn( $value ) => Convert::to_focalpoint( $value, 'css' ),
+		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_user', $id ),
 		'show_in_rest'      => true,
 		'single'            => true,
 		'field'             => [
