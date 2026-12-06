@@ -2,18 +2,18 @@
  * WordPress dependencies
  */
 import type { Element } from '@wordpress/element';
-import { BaseControl, GradientPicker, useBaseControlProps } from '@wordpress/components';
+import { GradientPicker } from '@wordpress/components';
 
 /**
  * Internal dependencies
  */
 import type { FieldProps } from '../types';
 import type { GradientPreset } from '../presets';
+import { BaseFieldset } from '../base-fieldset';
 import { usePresets } from '../presets';
 
 export default function Field(props: FieldProps): Element {
 	const { baseProps, metaArgs } = props;
-	const { controlProps, baseControlProps } = useBaseControlProps(baseProps);
 	const { origins, flat, value, onChange } = usePresets<GradientPreset>(props, 'gradient');
 	const gradients = flat ?? origins.map(({ name, presets }) => ({ name, gradients: presets }));
 	const label = typeof baseProps.label === 'string' ? baseProps.label : metaArgs.label;
@@ -22,9 +22,8 @@ export default function Field(props: FieldProps): Element {
 	const ariaLabel = typeof attributeLabel === 'string' ? attributeLabel : label;
 
 	return (
-		<BaseControl {...baseControlProps} __nextHasNoMarginBottom>
+		<BaseFieldset baseProps={baseProps}>
 			<GradientPicker
-				{...controlProps}
 				aria-label={ariaLabel}
 				gradients={gradients}
 				value={value}
@@ -32,6 +31,6 @@ export default function Field(props: FieldProps): Element {
 				headingLevel={3}
 				disableCustomGradients
 			/>
-		</BaseControl>
+		</BaseFieldset>
 	);
 }

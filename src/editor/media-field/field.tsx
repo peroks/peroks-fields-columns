@@ -7,8 +7,8 @@ import { clsx } from 'clsx';
  * WordPress dependencies
  */
 import type { Element } from '@wordpress/element';
-import { BaseControl, Button, useBaseControlProps } from '@wordpress/components';
 import { MediaReplaceFlow } from '@wordpress/block-editor';
+import { Button } from '@wordpress/components';
 import { useDispatch } from '@wordpress/data';
 import { __ } from '@wordpress/i18n';
 import { Icon, page } from '@wordpress/icons';
@@ -20,6 +20,7 @@ import { store as noticesStore } from '@wordpress/notices';
 import type { FieldProps, MetaValueType } from '../types';
 import { CENTER } from '../../shared/focalpoint-value';
 import { getBasicMedia, isAcceptedType } from '../../shared/media-basic';
+import { BaseFieldset } from '../base-fieldset';
 import { Convert } from '../convert';
 import { getAttachmentId, useMedia } from './use-media';
 
@@ -54,12 +55,6 @@ export default function Field(props: FieldProps): Element {
 		}
 		setPostMeta(meta);
 	};
-
-	const { controlProps, baseControlProps } = useBaseControlProps(baseProps);
-
-	// The label can't point to a single control, since the field has several buttons.
-	// A <label> would replace the accessible name of the one it points to.
-	const { label, className, ...groupProps } = baseControlProps;
 
 	const media = useMedia(value);
 	const { createErrorNotice } = useDispatch(noticesStore);
@@ -114,44 +109,35 @@ export default function Field(props: FieldProps): Element {
 	}
 
 	return (
-		<BaseControl
-			{...groupProps}
-			className={clsx('peroks-fields-columns-media-field', className)}
-			__nextHasNoMarginBottom
+		<BaseFieldset
+			baseProps={{ ...baseProps, className: clsx('peroks-fields-columns-media-field', baseProps.className) }}
 		>
-			{label && <BaseControl.VisualLabel>{label}</BaseControl.VisualLabel>}
-			<div
-				role="group"
-				aria-label={typeof label === 'string' ? label : undefined}
-				aria-describedby={controlProps['aria-describedby']}
-			>
-				{preview && <div className="peroks-fields-columns-media-field__media">{preview}</div>}
-				{media?.name && (
-					<p className="peroks-fields-columns-media-field__filename" title={media.name}>
-						{media.name}
-					</p>
-				)}
-				<div className="peroks-fields-columns-media-field__picker">
-					<MediaReplaceFlow
-						mediaURL={media?.url}
-						mediaId={getAttachmentId(value)}
-						allowedTypes={allowedTypes}
-						accept={accept}
-						name={value ? __('Replace', 'peroks-fields-columns') : selectLabel}
-						popoverProps={{ placement: 'bottom-start' }}
-						onSelect={(selected) => onChange(String(selected.id))}
-						onSelectURL={allowUrl ? selectUrl : undefined}
-						renderToggle={(toggleProps) => (
-							<Button {...toggleProps} variant="secondary" __next40pxDefaultSize />
-						)}
-					/>
-					{value && (
-						<Button variant="secondary" onClick={() => onChange('')} isDestructive __next40pxDefaultSize>
-							{__('Remove', 'peroks-fields-columns')}
-						</Button>
+			{preview && <div className="peroks-fields-columns-media-field__media">{preview}</div>}
+			{media?.name && (
+				<p className="peroks-fields-columns-media-field__filename" title={media.name}>
+					{media.name}
+				</p>
+			)}
+			<div className="peroks-fields-columns-media-field__picker">
+				<MediaReplaceFlow
+					mediaURL={media?.url}
+					mediaId={getAttachmentId(value)}
+					allowedTypes={allowedTypes}
+					accept={accept}
+					name={value ? __('Replace', 'peroks-fields-columns') : selectLabel}
+					popoverProps={{ placement: 'bottom-start' }}
+					onSelect={(selected) => onChange(String(selected.id))}
+					onSelectURL={allowUrl ? selectUrl : undefined}
+					renderToggle={(toggleProps) => (
+						<Button {...toggleProps} variant="secondary" __next40pxDefaultSize />
 					)}
-				</div>
+				/>
+				{value && (
+					<Button variant="secondary" onClick={() => onChange('')} isDestructive __next40pxDefaultSize>
+						{__('Remove', 'peroks-fields-columns')}
+					</Button>
+				)}
 			</div>
-		</BaseControl>
+		</BaseFieldset>
 	);
 }

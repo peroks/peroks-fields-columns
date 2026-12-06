@@ -7,17 +7,17 @@ import type { ComponentProps } from 'react';
  * WordPress dependencies
  */
 import type { Element } from '@wordpress/element';
-import { BaseControl, DatePicker, useBaseControlProps } from '@wordpress/components';
+import { DatePicker } from '@wordpress/components';
 
 /**
  * Internal dependencies
  */
 import type { FieldProps } from '../types';
+import { BaseFieldset } from '../base-fieldset';
 import { Convert } from '../convert';
 
 export default function Field(props: FieldProps): Element {
 	const { baseProps, metaArgs, metaKey, postMeta, setPostMeta } = props;
-	const { controlProps, baseControlProps } = useBaseControlProps(baseProps);
 	const options = (metaArgs.field.attributes ?? {}) as ComponentProps<typeof DatePicker>;
 	const { startOfWeek = 1 } = options;
 
@@ -26,13 +26,12 @@ export default function Field(props: FieldProps): Element {
 	const onDateChange = (date: string) => setPostMeta({ [metaKey]: date.slice(0, 10) });
 
 	return (
-		<BaseControl {...baseControlProps} __nextHasNoMarginBottom>
+		<BaseFieldset baseProps={baseProps}>
 			<DatePicker
-				{...controlProps}
 				currentDate={Convert.toString(postMeta[metaKey], metaArgs.field.separator)}
 				onChange={onDateChange}
 				startOfWeek={startOfWeek}
 			/>
-		</BaseControl>
+		</BaseFieldset>
 	);
 }

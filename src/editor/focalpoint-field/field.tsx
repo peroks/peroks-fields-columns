@@ -2,7 +2,7 @@
  * WordPress dependencies
  */
 import type { Element } from '@wordpress/element';
-import { BaseControl, FocalPointPicker, useBaseControlProps } from '@wordpress/components';
+import { FocalPointPicker } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
 import { store as editorStore } from '@wordpress/editor';
 import { __ } from '@wordpress/i18n';
@@ -13,6 +13,7 @@ import { __ } from '@wordpress/i18n';
 import type { FocalPoint } from '../../shared/focalpoint-value';
 import type { FieldProps } from '../types';
 import { CENTER, parseFocalpoint } from '../../shared/focalpoint-value';
+import { BaseFieldset } from '../base-fieldset';
 import { Convert } from '../convert';
 import { useMedia } from '../media-field/use-media';
 
@@ -33,12 +34,6 @@ export default function Field(props: FieldProps): Element | null {
 	const value = postMeta[metaKey];
 	const onChange = (point: FocalPoint) => setPostMeta({ [metaKey]: Convert.toFocalpoint(point, metaArgs.type) });
 
-	const { controlProps, baseControlProps } = useBaseControlProps(baseProps);
-
-	// The label can't point to a single control, since the picker has several inputs.
-	// A <label> would point to an element that doesn't exist, so use a labelled group.
-	const { label, ...groupProps } = baseControlProps;
-
 	const featuredId = useSelect((select) => {
 		return select(editorStore).getEditedPostAttribute('featured_media') as number | undefined;
 	}, []);
@@ -57,24 +52,17 @@ export default function Field(props: FieldProps): Element | null {
 		: __('Select a featured image to set a focal point.', 'peroks-fields-columns');
 
 	return (
-		<BaseControl {...groupProps} __nextHasNoMarginBottom>
-			{label && <BaseControl.VisualLabel>{label}</BaseControl.VisualLabel>}
-			<div
-				role="group"
-				aria-label={typeof label === 'string' ? label : undefined}
-				aria-describedby={controlProps['aria-describedby']}
-			>
-				{url ? (
-					<FocalPointPicker
-						url={url}
-						value={parseFocalpoint(value) ?? CENTER}
-						onChange={onChange}
-						__nextHasNoMarginBottom
-					/>
-				) : (
-					<p className="peroks-fields-columns-focalpoint-field__notice">{hint}</p>
-				)}
-			</div>
-		</BaseControl>
+		<BaseFieldset baseProps={baseProps}>
+			{url ? (
+				<FocalPointPicker
+					url={url}
+					value={parseFocalpoint(value) ?? CENTER}
+					onChange={onChange}
+					__nextHasNoMarginBottom
+				/>
+			) : (
+				<p className="peroks-fields-columns-focalpoint-field__notice">{hint}</p>
+			)}
+		</BaseFieldset>
 	);
 }
