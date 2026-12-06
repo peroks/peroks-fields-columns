@@ -188,7 +188,7 @@ function peroks_fields_columns_test_setting_meta(): void {
 		'label'             => __( 'Color palette field', 'peroks-fields-columns' ),
 		'description'       => __( 'This is a color palette field description', 'peroks-fields-columns' ),
 		'default'           => '',
-		'sanitize_callback' => 'sanitize_html_class',
+		'sanitize_callback' => fn( $value ) => sanitize_html_class( $value ),
 		'show_in_rest'      => true,
 		'field'             => [
 			'type'    => 'color-palette',
@@ -201,7 +201,7 @@ function peroks_fields_columns_test_setting_meta(): void {
 		'label'             => __( 'Color palette field (filtered)', 'peroks-fields-columns' ),
 		'description'       => __( 'This is a color palette field description', 'peroks-fields-columns' ),
 		'default'           => '',
-		'sanitize_callback' => 'sanitize_html_class',
+		'sanitize_callback' => fn( $value ) => sanitize_html_class( $value ),
 		'show_in_rest'      => true,
 		'field'             => [
 			'type'    => 'color-palette',
@@ -215,7 +215,7 @@ function peroks_fields_columns_test_setting_meta(): void {
 		'label'             => __( 'Gradient palette field', 'peroks-fields-columns' ),
 		'description'       => __( 'This is a gradient palette field description', 'peroks-fields-columns' ),
 		'default'           => '',
-		'sanitize_callback' => 'sanitize_html_class',
+		'sanitize_callback' => fn( $value ) => sanitize_html_class( $value ),
 		'show_in_rest'      => true,
 		'field'             => [
 			'type'    => 'gradient-palette',
@@ -228,7 +228,7 @@ function peroks_fields_columns_test_setting_meta(): void {
 		'label'             => __( 'Gradient palette field (filtered)', 'peroks-fields-columns' ),
 		'description'       => __( 'This is a gradient palette field description', 'peroks-fields-columns' ),
 		'default'           => '',
-		'sanitize_callback' => 'sanitize_html_class',
+		'sanitize_callback' => fn( $value ) => sanitize_html_class( $value ),
 		'show_in_rest'      => true,
 		'field'             => [
 			'type'    => 'gradient-palette',
