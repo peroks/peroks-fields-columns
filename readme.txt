@@ -62,6 +62,13 @@ The meta key must be registered with `show_in_rest`, and you must be allowed to 
 
 A post, term or user meta field is only shown to a user who may edit it, but the rules are yours: register a `sanitize_callback` for every meta key and setting, and an `auth_callback` to restrict who can edit a meta key. A setting page can be saved by users with its `capability`, `manage_options` by default. The plugin adds no sanitizing of its own.
 
+== Screenshots ==
+
+1. Post fields in the block editor: text, media with a focal point, checkboxes and a color palette.
+2. A settings page in the classic admin: text, email, password, color, date, time, radio, number and toggle fields.
+3. A category edit screen in the classic admin: rich text, media with a focal point, a color palette and checkboxes.
+4. Sortable columns in the post list table.
+
 == Changelog ==
 
 = 2.0.0 =
