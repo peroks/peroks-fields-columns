@@ -55,7 +55,7 @@
 		"lint:js": "wp-scripts lint-js",
 		"lint:ts": "tsc --noEmit",
 		"lint-staged": "lint-staged",
-		"package": "rm -rf dist && mkdir dist && rsync -a --exclude-from=.distignore ./ dist/peroks-fields-columns/ && cd dist && zip -qr peroks-fields-columns.zip peroks-fields-columns"
+		"package": "bin/package.sh"
 	},
 	"lint-staged": {
 		"*.css": [
