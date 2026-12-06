@@ -12,9 +12,12 @@ import { Convert } from '../convert';
 export default function Field(props: FieldProps) {
 	const { baseProps, metaArgs, metaKey, postMeta, setPostMeta } = props;
 
+	// ToggleControl ties its label to its own id: an `id` prop (also from `attributes`) only reaches the input.
+	const { id, ...controlProps } = baseProps;
+
 	return (
 		<ToggleControl
-			{...baseProps}
+			{...controlProps}
 			__nextHasNoMarginBottom
 			label={typeof baseProps.label === 'string' ? baseProps.label : metaArgs.label}
 			checked={Convert.toBoolean(postMeta[metaKey])}
