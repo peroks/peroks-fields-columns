@@ -4,7 +4,7 @@ Tags: custom fields, post meta, admin columns, settings, block editor
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.0.0
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,5 +58,5 @@ The meta key must be registered with `show_in_rest`, and you must be allowed to 
 
 == Changelog ==
 
-= 1.0.0 =
-* Initial release.
+= 2.0.0 =
+* Initial release as a public plugin.

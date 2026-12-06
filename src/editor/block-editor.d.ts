@@ -1,13 +1,10 @@
 /**
- * Types missing in `@wordpress/block-editor`'s own types.
+ * Types for what the plugin uses of `@wordpress/block-editor`, which ships none.
  */
-
-/**
- * External dependencies
- */
-import type { ComponentType, KeyboardEventHandler, ReactElement, ReactNode } from 'react';
 
 declare module '@wordpress/block-editor' {
+	import type { ComponentType, KeyboardEventHandler, ReactElement, ReactNode } from 'react';
+
 	export type MediaReplaceFlowProps = {
 		/** The URL of the current media. */
 		mediaURL?: string;
@@ -44,4 +41,7 @@ declare module '@wordpress/block-editor' {
 	};
 
 	export const MediaReplaceFlow: ComponentType<MediaReplaceFlowProps>;
+
+	/** Gets block editor settings by path, i.e. `color.palette.theme`. */
+	export function useSettings(...paths: string[]): unknown[];
 }

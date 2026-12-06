@@ -1,11 +1,11 @@
 {
-	"name": "peroks/fields-columns",
+	"name": "peroks/peroks-fields-columns",
 	"description": "Admin fields and list table columns from registered meta and settings.",
 	"license": "GPL-2.0-or-later",
 	"type": "wordpress-plugin",
 	"authors": [
 		{
-			"name": "peroks",
+			"name": "Peroks",
 			"homepage": "https://github.com/peroks"
 		}
 	],
@@ -35,7 +35,7 @@
 	"scripts": {
 		"i18n:po": [
 			"npm run build",
-			"wp i18n make-pot . languages/peroks-fields-columns.pot --exclude=src,dev --skip-block-json",
+			"wp i18n make-pot . languages/peroks-fields-columns.pot --exclude=src,dev,dist --skip-block-json",
 			"wp i18n update-po languages/peroks-fields-columns.pot"
 		],
 		"lint": [

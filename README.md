@@ -446,15 +446,15 @@ a section are placed in a default "Settings" panel.
 
 The same field type looks and behaves the same in both, with these differences, each for a reason:
 
-| Field type or property              | Difference                                                                                   | Reason                                                                                                |
-| :---------------------------------- | :------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------- |
-| `richtext`                          | Classic admin only.                                                                          | The block editor has no rich text control outside blocks: use blocks or the post content.             |
-| `image`                             | Classic admin only. In the block editor use `media` with `accept: image/*`.                  | `image` is the `media` control for images only.                                                       |
-| `post-selector`                     | The classic admin also takes any other `wp_dropdown_pages()` argument in its attributes.     | The block editor builds its own tree from REST records instead of calling `wp_dropdown_pages()`.      |
-| `focalpoint` without a `bind`       | A focal point for the featured image in the block editor. Classic admin has nothing to show. | Only a post has a featured image.                                                                     |
-| `color-palette`, `gradient-palette` | The classic admin has a Clear button for gradients too, and native tooltips.                 | The palette is core's own markup and stylesheet without React, which isn't loaded in classic admin.   |
-| `dropdown`                          | A menu of buttons in the block editor and a native `<select>` in the classic admin.          | Intended: both can become browser-supported customizable selects when browsers support them.          |
-| `date`, `datetime`                  | `attributes` `startOfWeek`, `is12Hour` and `dateOrder` only in the block editor.             | The classic admin uses the browser's native inputs, which follow the browser's and the user's locale. |
+| Field type or property              | Difference                                                                                        | Reason                                                                                                |
+| :---------------------------------- | :------------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------- |
+| `richtext`                          | Classic admin only.                                                                               | The block editor has no rich text control outside blocks: use blocks or the post content.             |
+| `image`                             | Classic admin only. In the block editor use `media` with `accept: image/*`.                       | `image` is the `media` control for images only.                                                       |
+| `post-selector`                     | The classic admin also takes any other `wp_dropdown_pages()` argument in its attributes.          | The block editor builds its own tree from REST records instead of calling `wp_dropdown_pages()`.      |
+| `focalpoint` without a `bind`       | A focal point for the featured image in the block editor. Classic admin has nothing to show.      | Only a post has a featured image.                                                                     |
+| `color-palette`, `gradient-palette` | The classic admin has a Clear button for gradients too, and native tooltips.                      | The palette is core's own markup and stylesheet without React, which isn't loaded in classic admin.   |
+| `dropdown`                          | A menu of buttons in the block editor and a native `<select>` in the classic admin.               | Intended: both can become browser-supported customizable selects when browsers support them.          |
+| `date`, `datetime`                  | `attributes` `startOfWeek`, `is12Hour` and `dateOrder` (WordPress 6.7+) only in the block editor. | The classic admin uses the browser's native inputs, which follow the browser's and the user's locale. |
 
 A `color` field stores `#rrggbb`, or `#rrggbbaa` below full opacity. Its picker has an opacity slider in both, and
 `'attributes' => [ 'enableAlpha' => false ]` removes it. A field with WordPress's `sanitize_hex_color()` as its
@@ -1385,7 +1385,7 @@ For demo fields and columns, symlink `dev/demo-fields.php` into the site's `mu-p
 
 ## Releases
 
-Pushing a version tag, i.e. `1.0.0`, builds the plugin and commits it to the WordPress.org Subversion repository
+Pushing a version tag, i.e. `2.0.0`, builds the plugin and commits it to the WordPress.org Subversion repository
 (`.github/workflows/release.yml`). `.distignore` lists what stays out of a release.
 
 ## Architecture

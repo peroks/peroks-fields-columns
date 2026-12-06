@@ -1,4 +1,4 @@
-# Copyright (C) 2026 peroks
+# Copyright (C) 2026 Peroks
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-05T21:58:33+00:00\n"
-"Project-Id-Version: Fields and Columns 1.0.0\n"
+"POT-Creation-Date: 2026-12-05T23:46:19+00:00\n"
+"Project-Id-Version: Fields and Columns 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/peroks-fields-columns\n"
 "X-Domain: peroks-fields-columns\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -31,7 +31,7 @@ msgstr ""
 
 #. Author of the plugin
 #: peroks-fields-columns.php:9
-msgid "peroks"
+msgid "Peroks"
 msgstr ""
 
 #. Author URI of the plugin

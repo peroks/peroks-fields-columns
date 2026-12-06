@@ -4,12 +4,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: nb_NO\n"
 "Language-Team: Norsk bokmål\n"
-"Last-Translator: peroks\n"
+"Last-Translator: Peroks\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-05T21:58:34+00:00\n"
+"PO-Revision-Date: 2026-12-05T23:46:20+00:00\n"
 "POT-Creation-Date: 2026-11-07T15:12:54+00:00\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"Project-Id-Version: Fields and Columns 1.14.2\n"
+"Project-Id-Version: Fields and Columns 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/peroks-fields-columns\n"
 "X-Domain: peroks-fields-columns\n"
 "X-Generator: WP-CLI 2.12.0\n"
@@ -31,7 +31,7 @@ msgstr ""
 
 #. Author of the plugin
 #: peroks-fields-columns.php:9
-msgid "peroks"
+msgid "Peroks"
 msgstr ""
 
 #. Author URI of the plugin
