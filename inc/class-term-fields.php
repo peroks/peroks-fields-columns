@@ -478,6 +478,7 @@ class Term_Fields extends Base_Sections {
 					$meta_key  => [
 						'key'     => $meta_key,
 						'compare' => 'NOT EXISTS',
+						'type'    => Utils::get_column_sort_type( $meta_args ),
 					],
 
 					// Needed to include terms with the meta key.
