@@ -1180,9 +1180,18 @@ register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
 
 ### Rendering column content
 
-By default, the column content displays the meta value or the registered default value, escaped as plain text. You can
-customize the column content by providing a `render` callback function inside the `column` array. The callback receives
-the raw meta value as the first argument and returns the cell's HTML, so it must escape what it outputs.
+By default, the column content displays the meta value or the registered default value, escaped as plain text, as a
+reader wants to see it for the field type of the meta key:
+
+- **radio, dropdown, multibox:** the labels of the options, not their values.
+- **checkbox, toggle:** Yes or No.
+- **date, datetime, time:** the date and time format of the site.
+- **post-selector, post-picker, media:** the title of the post or attachment.
+- **password:** dots, the value is never shown.
+
+Anything else is shown as it is stored. You can customize the column content by providing a `render` callback function
+inside the `column` array. The callback receives the raw meta value as the first argument and returns the cell's HTML,
+so it must escape what it outputs.
 
 ```php
 register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [

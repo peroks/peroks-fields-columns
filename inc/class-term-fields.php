@@ -374,16 +374,11 @@ class Term_Fields extends Base_Sections {
 			}
 
 			// Get the term meta value or the registered default value.
-			$value  = get_term_meta( $term_id, $column_name, $args['single'] ?? true );
-			$value  = Convert::to_string( $value, Utils::get_field_separator( $args, ',' ) );
-			$render = $args['column']['render'] ?? null;
+			$value = get_term_meta( $term_id, $column_name, $args['single'] ?? true );
+			$value = Convert::to_string( $value, Utils::get_field_separator( $args, ',' ) );
+			$html  = Utils::get_column_html( $value, $term_id, $column_name, $args );
 
-			// A render callback returns HTML and escapes it itself, the plain value is escaped here.
-			$value = is_callable( $render )
-				? call_user_func( $render, $value, $term_id, $column_name, $args )
-				: esc_html( $value );
-
-			return join( ' ', array_filter( [ $output, $value ] ) );
+			return join( ' ', array_filter( [ $output, $html ] ) );
 		}, 10, 3 );
 	}
 

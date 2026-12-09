@@ -486,6 +486,95 @@ class Utils {
 	}
 
 	/**
+	 * Gets the HTML of a column cell: what the render callback of the column returns, or else the value as its field
+	 * type shows it, escaped.
+	 *
+	 * @param string $value       The meta value as a string, or the registered default value.
+	 * @param int    $id          The post, term or user ID.
+	 * @param string $column_name The column key, usually the meta key.
+	 * @param array  $meta_args   The registered meta args.
+	 *
+	 * @return string The HTML of the cell.
+	 */
+	public static function get_column_html( string $value, int $id, string $column_name, array $meta_args ): string {
+		$render = $meta_args['column']['render'] ?? null;
+
+		// A render callback returns HTML and escapes it itself.
+		if ( is_callable( $render ) ) {
+			return (string) call_user_func( $render, $value, $id, $column_name, $meta_args );
+		}
+
+		return esc_html( static::get_column_text( $value, $meta_args ) );
+	}
+
+	/**
+	 * Gets the text of a column cell: the value as a reader wants it. A choice shows its label, a checkbox yes or no,
+	 * a date the date format of the site and a post or an attachment its title. A password is never shown.
+	 *
+	 * @param string $value     The meta value as a string, or the registered default value.
+	 * @param array  $meta_args The registered meta args.
+	 *
+	 * @return string The text, not escaped.
+	 */
+	protected static function get_column_text( string $value, array $meta_args ): string {
+		$field_type = static::get_field_type( $meta_args );
+
+		// An unchecked checkbox has no value.
+		if ( '' === $value && ! in_array( $field_type, [ 'checkbox', 'toggle' ], true ) ) {
+			return $value;
+		}
+
+		$text = match ( $field_type ) {
+			'password'                      => str_repeat( '•', 8 ),
+			'radio', 'dropdown', 'multibox' => static::get_option_labels( $value, $meta_args ),
+			'checkbox', 'toggle'            => rest_sanitize_boolean( $value ) ? __( 'Yes', 'peroks-fields-columns' ) : __( 'No', 'peroks-fields-columns' ),
+			'date'                          => mysql2date( get_option( 'date_format' ), $value ),
+			'datetime'                      => mysql2date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $value ),
+			'time'                          => mysql2date( get_option( 'time_format' ), "1970-01-01 {$value}" ),
+			'post-selector', 'post-picker', 'media' => static::get_post_title( $value ),
+			default                         => '',
+		};
+
+		// A value that can't be shown any better is shown as it is. A label of 0 is a label.
+		return in_array( $text, [ false, '' ], true ) ? $value : $text;
+	}
+
+	/**
+	 * Gets the title of the post or attachment that a value refers to, if the current user can read it. The post picker
+	 * of the field shows no title of a post the user cannot read either.
+	 *
+	 * @param string $value The stored post ID.
+	 *
+	 * @return string The title, empty if the value is no post ID or the user cannot read the post.
+	 */
+	protected static function get_post_title( string $value ): string {
+		$post_id  = ctype_digit( $value ) ? (int) $value : 0;
+		$can_read = $post_id && current_user_can( 'read_post', $post_id );
+
+		return $can_read ? get_the_title( $post_id ) : '';
+	}
+
+	/**
+	 * Gets the labels of the options that a stored choice has, a list of them for checkboxes.
+	 *
+	 * @param string $value     The stored value of one option, or of several joined with the separator of the field.
+	 * @param array  $meta_args The registered meta args.
+	 *
+	 * @return string The labels joined with commas, empty if the value is no option.
+	 */
+	protected static function get_option_labels( string $value, array $meta_args ): string {
+		$labels = array_column( static::get_field_options( $meta_args ), 'label', 'value' );
+		$values = explode( static::get_field_separator( $meta_args, ',' ), $value );
+
+		$label = function ( string $item ) use ( $labels ): string {
+			$value = trim( $item );
+			return (string) ( $labels[ $value ] ?? $value );
+		};
+
+		return join( ', ', array_map( $label, $values ) );
+	}
+
+	/**
 	 * Gets the type to sort a column by its meta value, so that numbers sort as numbers, i.e. 2 before 10.
 	 *
 	 * @param array $meta_args The meta args.

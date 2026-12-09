@@ -248,16 +248,11 @@ class User_Fields extends Base_Sections {
 			}
 
 			// Get the user meta value or the registered default value.
-			$value  = get_user_meta( $user_id, $column_name, $args['single'] ?? true );
-			$value  = Convert::to_string( $value, Utils::get_field_separator( $args, ',' ) );
-			$render = $args['column']['render'] ?? null;
+			$value = get_user_meta( $user_id, $column_name, $args['single'] ?? true );
+			$value = Convert::to_string( $value, Utils::get_field_separator( $args, ',' ) );
+			$html  = Utils::get_column_html( $value, $user_id, $column_name, $args );
 
-			// A render callback returns HTML and escapes it itself, the plain value is escaped here.
-			$value = is_callable( $render )
-				? call_user_func( $render, $value, $user_id, $column_name, $args )
-				: esc_html( $value );
-
-			return join( ' ', array_filter( [ $output, $value ] ) );
+			return join( ' ', array_filter( [ $output, $html ] ) );
 		}, 10, 3 );
 	}
 
