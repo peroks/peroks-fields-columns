@@ -486,6 +486,21 @@ class Utils {
 	}
 
 	/**
+	 * Gets the type to sort a column by its meta value, so that numbers sort as numbers, i.e. 2 before 10.
+	 *
+	 * @param array $meta_args The meta args.
+	 *
+	 * @return string The type of the meta query clause: `NUMERIC` for an integer, `DECIMAL` for a number, else `CHAR`.
+	 */
+	public static function get_column_sort_type( array $meta_args ): string {
+		return match ( $meta_args['type'] ?? '' ) {
+			'integer' => 'NUMERIC',
+			'number'  => 'DECIMAL(40,10)',
+			default   => 'CHAR',
+		};
+	}
+
+	/**
 	 * Gets the column position within the existing columns.
 	 *
 	 * @param array $columns The existing columns.

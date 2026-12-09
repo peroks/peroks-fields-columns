@@ -463,6 +463,7 @@ class Post_Fields extends Base_Sections {
 					$meta_key  => [
 						'key'     => $meta_key,
 						'compare' => 'NOT EXISTS',
+						'type'    => Utils::get_column_sort_type( $meta_args ),
 					],
 
 					// Needed to include posts with the meta key.
