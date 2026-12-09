@@ -531,12 +531,27 @@ class Utils {
 			'date'                          => mysql2date( get_option( 'date_format' ), $value ),
 			'datetime'                      => mysql2date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $value ),
 			'time'                          => mysql2date( get_option( 'time_format' ), "1970-01-01 {$value}" ),
-			'post-selector', 'post-picker', 'media' => ctype_digit( $value ) ? get_the_title( (int) $value ) : '',
+			'post-selector', 'post-picker', 'media' => static::get_post_title( $value ),
 			default                         => '',
 		};
 
-		// A value that can't be shown any better is shown as it is.
-		return $text ?: $value;
+		// A value that can't be shown any better is shown as it is. A label of 0 is a label.
+		return in_array( $text, [ false, '' ], true ) ? $value : $text;
+	}
+
+	/**
+	 * Gets the title of the post or attachment that a value refers to, if the current user can read it. The post picker
+	 * of the field shows no title of a post the user cannot read either.
+	 *
+	 * @param string $value The stored post ID.
+	 *
+	 * @return string The title, empty if the value is no post ID or the user cannot read the post.
+	 */
+	protected static function get_post_title( string $value ): string {
+		$post_id  = ctype_digit( $value ) ? (int) $value : 0;
+		$can_read = $post_id && current_user_can( 'read_post', $post_id );
+
+		return $can_read ? get_the_title( $post_id ) : '';
 	}
 
 	/**
