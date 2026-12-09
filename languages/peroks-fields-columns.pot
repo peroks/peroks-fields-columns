@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-06T12:55:17+00:00\n"
+"POT-Creation-Date: 2026-12-09T01:40:13+00:00\n"
 "Project-Id-Version: Fields and Columns 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/peroks-fields-columns\n"
 "X-Domain: peroks-fields-columns\n"
@@ -161,9 +161,9 @@ msgid "Focal point"
 msgstr ""
 
 #. Translators: %s: column name.
-#: inc/class-post-fields.php:411
-#: inc/class-term-fields.php:429
-#: inc/class-user-fields.php:303
+#: inc/class-post-fields.php:405
+#: inc/class-term-fields.php:424
+#: inc/class-user-fields.php:298
 #, php-format
 msgid "Table ordered by %s."
 msgstr ""
@@ -260,6 +260,14 @@ msgstr ""
 #: build/editor/gradient-palette-field/index.js:1
 msgctxt "Indicates this palette is created by the user."
 msgid "Custom"
+msgstr ""
+
+#: inc/class-utils.php:530
+msgid "Yes"
+msgstr ""
+
+#: inc/class-utils.php:530
+msgid "No"
 msgstr ""
 
 #: build/classic/color-field-control/index.js:1

@@ -355,17 +355,11 @@ class Post_Fields extends Base_Sections {
 			}
 
 			// Get the post meta value or the registered default value.
-			$value  = get_post_meta( $post_id, $column_name, $args['single'] ?? true );
-			$value  = Convert::to_string( $value, Utils::get_field_separator( $args, ',' ) );
-			$render = $args['column']['render'] ?? null;
+			$value = get_post_meta( $post_id, $column_name, $args['single'] ?? true );
+			$value = Convert::to_string( $value, Utils::get_field_separator( $args, ',' ) );
 
-			// A render callback returns HTML and escapes it itself, the plain value is escaped here.
-			$value = is_callable( $render )
-				? call_user_func( $render, $value, $post_id, $column_name, $args )
-				: esc_html( $value );
-
-			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above, or by the render callback.
-			echo $value;
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the helper, or by the render callback.
+			echo Utils::get_column_html( $value, $post_id, $column_name, $args );
 		}, 10, 3 );
 	}
 
