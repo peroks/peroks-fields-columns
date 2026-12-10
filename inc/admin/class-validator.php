@@ -33,19 +33,21 @@ class Validator {
 	 */
 	public function normalize( array $input, string $id, array $others ): array|WP_Error {
 		$problems    = [];
-		$object_type = (string) ( $input['object'] ?? '' );
-		$key         = trim( (string) ( $input['key'] ?? '' ) );
+		$object_type = strval( $input['object'] ?? '' );
+		$key         = trim( strval( $input['key'] ?? '' ) );
 		$subtypes    = array_values( array_unique( array_map( 'strval', (array) ( $input['subtypes'] ?? [] ) ) ) );
 		$meta        = $this->normalize_meta( $input['meta'] ?? null, $object_type, $problems );
 		$field       = $this->normalize_field( $input['field'] ?? null, $object_type, $meta, $problems );
 		$column      = $this->normalize_column( $input['column'] ?? null, $problems );
-		$label       = sanitize_text_field( (string) ( $input['label'] ?? '' ) );
+		$label       = sanitize_text_field( strval( $input['label'] ?? '' ) );
 
 		if ( ! in_array( $object_type, Definitions::OBJECTS, true ) ) {
 			$problems[] = __( 'Choose post, term or user meta.', 'peroks-fields-columns' );
 		}
 
-		if ( ! $field && ! $column ) {
+		$is_defined = $field || $column;
+
+		if ( ! $is_defined ) {
 			$problems[] = __( 'Add a field, a column or both.', 'peroks-fields-columns' );
 		}
 
@@ -78,7 +80,7 @@ class Validator {
 			'subtypes'       => $subtypes,
 			'key'            => $key,
 			'label'          => $label,
-			'description'    => sanitize_text_field( (string) ( $input['description'] ?? '' ) ),
+			'description'    => sanitize_text_field( strval( $input['description'] ?? '' ) ),
 			'meta'           => $meta,
 			'field'          => $field,
 			'column'         => $column,
@@ -201,8 +203,9 @@ class Validator {
 		}
 
 		foreach ( $others as $other ) {
-			$is_same  = $other['object'] === $object_type && $other['key'] === $key && $other['id'] !== $id;
-			$overlaps = ! $subtypes || ! $other['subtypes'] || array_intersect( $subtypes, $other['subtypes'] );
+			$is_same   = $other['object'] === $object_type && $other['key'] === $key && $other['id'] !== $id;
+			$is_scoped = $subtypes && $other['subtypes'];
+			$overlaps  = ! $is_scoped || array_intersect( $subtypes, $other['subtypes'] );
 
 			if ( $is_same && $overlaps ) {
 				$problems[] = __( 'There is already a definition for this meta key.', 'peroks-fields-columns' );
@@ -247,7 +250,7 @@ class Validator {
 			$args = get_registered_meta_keys( $object_type, $subtype )[ $key ] ?? null;
 
 			if ( is_array( $args ) && ! Registry::instance()->is_own( $object_type, $subtype, $key ) ) {
-				$types[] = (string) ( $args['type'] ?? 'string' );
+				$types[] = strval( $args['type'] ?? 'string' );
 			}
 		}
 		return array_values( array_unique( $types ) );
@@ -267,7 +270,7 @@ class Validator {
 			return null;
 		}
 
-		$type         = (string) ( $meta['type'] ?? '' );
+		$type         = strval( $meta['type'] ?? '' );
 		$is_post      = 'post' === $object_type;
 		$show_in_rest = rest_sanitize_boolean( $meta['show_in_rest'] ?? $is_post );
 
@@ -311,7 +314,7 @@ class Validator {
 			return null;
 		}
 
-		$name       = (string) ( $field['type'] ?? '' );
+		$name       = strval( $field['type'] ?? '' );
 		$field_type = Field_Types::get( $name );
 
 		if ( is_null( $field_type ) ) {
@@ -331,7 +334,7 @@ class Validator {
 
 		return [
 			'type'       => $name,
-			'priority'   => (int) ( $field['priority'] ?? 10 ),
+			'priority'   => intval( $field['priority'] ?? 10 ),
 			'attributes' => $this->normalize_attributes( (array) ( $field['attributes'] ?? [] ), $field_type, $problems ),
 			'options'    => $this->normalize_options( (array) ( $field['options'] ?? [] ), $field_type, $meta, $problems ),
 		];
@@ -396,8 +399,8 @@ class Validator {
 		$result = [];
 
 		foreach ( $options as $option ) {
-			$value = sanitize_text_field( (string) ( $option['value'] ?? '' ) );
-			$label = sanitize_text_field( (string) ( $option['label'] ?? '' ) );
+			$value = sanitize_text_field( strval( $option['value'] ?? '' ) );
+			$label = sanitize_text_field( strval( $option['label'] ?? '' ) );
 
 			if ( '' === $value || '' === $label ) {
 				continue;
@@ -454,9 +457,11 @@ class Validator {
 			}
 		}
 
+		$has_position = is_int( $position ) || is_string( $position );
+
 		return [
-			'name'       => sanitize_text_field( (string) ( $column['name'] ?? '' ) ),
-			'position'   => is_int( $position ) || is_string( $position ) ? $position : null,
+			'name'       => sanitize_text_field( strval( $column['name'] ?? '' ) ),
+			'position'   => $has_position ? $position : null,
 			'hidden'     => rest_sanitize_boolean( $column['hidden'] ?? false ),
 			'sortable'   => rest_sanitize_boolean( $column['sortable'] ?? false ),
 			'searchable' => rest_sanitize_boolean( $column['searchable'] ?? false ),

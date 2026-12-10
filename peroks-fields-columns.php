@@ -86,19 +86,19 @@ class Plugin {
 			__NAMESPACE__ . '\\Term_Fields'    => static::path( 'inc/class-term-fields.php' ),
 
 			// The definitions, their schemas and the registration of meta.
-			__NAMESPACE__ . '\\Catalog'        => static::path( 'inc/class-catalog.php' ),
-			__NAMESPACE__ . '\\Definitions'    => static::path( 'inc/class-definitions.php' ),
-			__NAMESPACE__ . '\\Field_Types'    => static::path( 'inc/class-field-types.php' ),
-			__NAMESPACE__ . '\\Sanitizers'     => static::path( 'inc/class-sanitizers.php' ),
-			__NAMESPACE__ . '\\Validator'      => static::path( 'inc/class-validator.php' ),
-			__NAMESPACE__ . '\\Registry'       => static::path( 'inc/class-registry.php' ),
+			__NAMESPACE__ . '\\Catalog'        => static::path( 'inc/admin/class-catalog.php' ),
+			__NAMESPACE__ . '\\Definitions'    => static::path( 'inc/admin/class-definitions.php' ),
+			__NAMESPACE__ . '\\Field_Types'    => static::path( 'inc/admin/class-field-types.php' ),
+			__NAMESPACE__ . '\\Sanitizers'     => static::path( 'inc/admin/class-sanitizers.php' ),
+			__NAMESPACE__ . '\\Validator'      => static::path( 'inc/admin/class-validator.php' ),
+			__NAMESPACE__ . '\\Registry'       => static::path( 'inc/admin/class-registry.php' ),
 
 			// The abilities used by the admin screen and the settings they read and write.
-			__NAMESPACE__ . '\\Abilities'      => static::path( 'inc/class-abilities.php' ),
-			__NAMESPACE__ . '\\Settings'       => static::path( 'inc/class-settings.php' ),
+			__NAMESPACE__ . '\\Abilities'      => static::path( 'inc/admin/class-abilities.php' ),
+			__NAMESPACE__ . '\\Settings'       => static::path( 'inc/admin/class-settings.php' ),
 
 			// The admin screen.
-			__NAMESPACE__ . '\\Admin'          => static::path( 'inc/class-admin.php' ),
+			__NAMESPACE__ . '\\Admin'          => static::path( 'inc/admin/class-admin.php' ),
 		];
 
 		spl_autoload_register( function ( $name ) use ( $classes ) {

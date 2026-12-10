@@ -1489,8 +1489,8 @@ Pushing a version tag, i.e. `2.0.0`, builds the plugin and commits it to the Wor
 
 ```
 peroks-fields-columns.php   Entry point: autoloader, class runner
-inc/                        PHP classes: setup, fields and columns per object type, rendering, schemas, conversion,
-                            the admin screen's definitions, validation, registration and abilities
+inc/                        PHP classes: setup, fields and columns per object type, rendering, schemas, conversion
+inc/admin/                  PHP classes of the admin screen: definitions, validation, registration and abilities
 src/admin/                  The admin screen (React), calls the abilities through the REST API
 src/editor/                 Block editor post meta panel (React), a script per field type
 src/classic/                Classic admin scripts (vanilla JS) enhancing the PHP rendered controls

@@ -27,7 +27,7 @@ class Catalog {
 	 * @return array The `items` list of registered meta keys.
 	 */
 	public function get_registered( array $input ): array {
-		$object_types = array_filter( [ (string) ( $input['object'] ?? '' ) ] ) ?: Definitions::OBJECTS;
+		$object_types = array_filter( [ strval( $input['object'] ?? '' ) ] ) ?: Definitions::OBJECTS;
 		$subtypes     = array_map( 'strval', (array) ( $input['subtypes'] ?? [] ) );
 		$items        = [];
 
@@ -44,7 +44,7 @@ class Catalog {
 					$items[ $id ] ??= [
 						'object'       => $object_type,
 						'key'          => $key,
-						'type'         => (string) ( $args['type'] ?? 'string' ),
+						'type'         => strval( $args['type'] ?? 'string' ),
 						'label'        => $this->get_registered_text( $object_type, $key, 'label', $args ),
 						'description'  => $this->get_registered_text( $object_type, $key, 'description', $args ),
 						'show_in_rest' => ! empty( $args['show_in_rest'] ),
@@ -110,7 +110,12 @@ class Catalog {
 			return $choices;
 		};
 
-		$post_type_is_internal = fn( $type ): bool => ! $type->show_in_rest || ! post_type_supports( $type->name, 'editor' ) || ( $type->_builtin && ! $type->public );
+		$post_type_is_internal = function ( $type ): bool {
+			$has_editor = $type->show_in_rest && post_type_supports( $type->name, 'editor' );
+			$is_hidden  = $type->_builtin && ! $type->public;
+
+			return ! $has_editor || $is_hidden;
+		};
 		$taxonomy_is_internal  = fn( $taxonomy ): bool => $taxonomy->_builtin && ! $taxonomy->public;
 
 		return [

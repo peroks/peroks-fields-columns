@@ -58,19 +58,39 @@ function scopeText(definition: Definition, formData: FormData | null): [string, 
 	return [objectLabel, all];
 }
 
+/** The column options of a definition as words, i.e. `sortable` and `searchable`. */
+function columnFlags(item: Definition): string[] {
+	const flags: string[] = [];
+
+	if (item.column?.sortable) {
+		flags.push(__('sortable', 'peroks-fields-columns'));
+	}
+
+	if (item.column?.searchable) {
+		flags.push(__('searchable', 'peroks-fields-columns'));
+	}
+
+	if (item.column?.hidden) {
+		flags.push(__('hidden', 'peroks-fields-columns'));
+	}
+	return flags;
+}
+
 /** A column header that sorts the table, marked up like core's sortable headers. */
 function SortHeader(props: SortHeaderProps) {
 	const { id, label, sort, onSort, primary } = props;
 	const isSorted = sort.by === id;
-	const classes = ['manage-column', 'sortable', isSorted ? `sorted ${sort.dir}` : 'asc', primary && 'column-primary'];
 	const ariaSort = { asc: 'ascending', desc: 'descending' } as const;
+	let className = 'manage-column sortable';
+
+	className += isSorted ? ` sorted ${sort.dir}` : ' asc';
+
+	if (primary) {
+		className += ' column-primary';
+	}
 
 	return (
-		<th
-			scope="col"
-			className={classes.filter(Boolean).join(' ')}
-			aria-sort={isSorted ? ariaSort[sort.dir] : undefined}
-		>
+		<th scope="col" className={className} aria-sort={isSorted ? ariaSort[sort.dir] : undefined}>
 			{/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
 			<a
 				href="#"
@@ -400,13 +420,7 @@ export function ListScreen(props: ListScreenProps) {
 							{visible.map((item) => {
 								const editRoute: Route = { view: 'edit', id: item.id };
 								const [objectName, subtypeNames] = scopeText(item, formData);
-								const flags = item.column
-									? [
-											item.column.sortable && __('sortable', 'peroks-fields-columns'),
-											item.column.searchable && __('searchable', 'peroks-fields-columns'),
-											item.column.hidden && __('hidden', 'peroks-fields-columns'),
-										].filter(Boolean)
-									: [];
+								const flags = columnFlags(item);
 
 								return (
 									<tr

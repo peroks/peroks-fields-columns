@@ -13,7 +13,7 @@ settings, and from definitions made on its admin screen (Settings > Fields and C
   definition to the args of a meta key through the `register_meta_args` filter and registers new meta on `init` at
   priority 25, after meta registered by code. It adds neither hook when there are no definitions. A definition only
   holds data: sanitize and auth callbacks come from `Sanitizers`.
-- The admin screen (`Admin`) runs through abilities (`inc/class-abilities.php`), which only map their input to
+- The admin screen (`Admin`) runs through abilities (`inc/admin/class-abilities.php`), which only map their input to
   `Definitions`, `Catalog` and `Settings`. The React app (`src/admin`) calls them through core's `/wp-abilities/v1` REST
   routes.
 - `build/` is generated, never edit it.

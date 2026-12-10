@@ -50,9 +50,8 @@ class Admin {
 	 * This is a public hook callback.
 	 */
 	public function add_menu_page(): void {
-		$title      = __( 'Fields and Columns', 'peroks-fields-columns' );
-		$capability = (string) apply_filters( 'peroks_fields_columns/capability', 'manage_options' );
-		$hook       = add_options_page( $title, $title, $capability, static::PAGE, [ $this, 'render_page' ] );
+		$title = __( 'Fields and Columns', 'peroks-fields-columns' );
+		$hook  = add_options_page( $title, $title, Definitions::get_capability(), static::PAGE, [ $this, 'render_page' ] );
 
 		$this->hook = (string) $hook;
 	}

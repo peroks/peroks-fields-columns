@@ -78,13 +78,21 @@ class Definitions {
 	protected array $upgraded = [];
 
 	/**
+	 * Gets the capability needed to manage the definitions.
+	 *
+	 * @return string The capability, `manage_options` by default.
+	 */
+	public static function get_capability(): string {
+		return (string) apply_filters( 'peroks_fields_columns/capability', 'manage_options' );
+	}
+
+	/**
 	 * Checks if the current user can manage the definitions. It is the permission of every ability.
 	 *
 	 * @return bool True if the user can manage the definitions.
 	 */
 	public function can_manage(): bool {
-		$capability = (string) apply_filters( 'peroks_fields_columns/capability', 'manage_options' );
-		return current_user_can( $capability );
+		return current_user_can( static::get_capability() );
 	}
 
 	/**
@@ -200,7 +208,7 @@ class Definitions {
 	 * @return array|WP_Error The definition or an error if it doesn't exist.
 	 */
 	public function get_item( array $input ): array|WP_Error {
-		$definition = $this->find_by_id( (string) ( $input['id'] ?? '' ) );
+		$definition = $this->find_by_id( strval( $input['id'] ?? '' ) );
 
 		if ( is_null( $definition ) ) {
 			return $this->not_found();
@@ -263,7 +271,7 @@ class Definitions {
 	 * @return array|WP_Error The number of `created` definitions and the `skipped` ones with their `message`.
 	 */
 	public function import_items( array $input ): array|WP_Error {
-		$format_version = (int) ( $input['format_version'] ?? 0 );
+		$format_version = absint( $input['format_version'] ?? 0 );
 
 		if ( static::EXPORT_FORMAT !== ( $input['format'] ?? '' ) || $format_version < 1 ) {
 			$message = __( 'This is not an export from Fields and Columns.', 'peroks-fields-columns' );
@@ -307,7 +315,7 @@ class Definitions {
 	 * @return array|WP_Error The updated definition or an error describing what is wrong.
 	 */
 	public function update_item( array $input ): array|WP_Error {
-		$id     = (string) ( $input['id'] ?? '' );
+		$id     = strval( $input['id'] ?? '' );
 		$stored = $this->find_by_id( $id );
 
 		if ( is_null( $stored ) ) {
@@ -315,8 +323,8 @@ class Definitions {
 		}
 
 		// The object type, the meta key and whether the meta key is new are chosen when the definition is created.
-		$object_type = (string) ( $input['object'] ?? '' );
-		$key         = trim( (string) ( $input['key'] ?? '' ) );
+		$object_type = strval( $input['object'] ?? '' );
+		$key         = trim( strval( $input['key'] ?? '' ) );
 		$is_new_meta = is_array( $input['meta'] ?? null );
 		$was_new     = is_array( $stored['meta'] );
 		$is_fixed    = $object_type === $stored['object'] && $key === $stored['key'] && $is_new_meta === $was_new;
@@ -346,7 +354,7 @@ class Definitions {
 	 * @return array|WP_Error The deleted ID or an error if the definition doesn't exist.
 	 */
 	public function delete_item( array $input ): array|WP_Error {
-		$id = (string) ( $input['id'] ?? '' );
+		$id = strval( $input['id'] ?? '' );
 
 		if ( is_null( $this->find_by_id( $id ) ) ) {
 			return $this->not_found();

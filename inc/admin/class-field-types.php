@@ -33,7 +33,7 @@ class Field_Types {
 				'attributes' => $placeholder,
 			],
 			'textarea'         => [
-				'label'      => __( 'Text area', 'peroks-fields-columns' ),
+				'label'      => __( 'Textarea', 'peroks-fields-columns' ),
 				'types'      => [ 'string' ],
 				'attributes' => $placeholder + [ 'rows' => 'number' ],
 			],
@@ -66,7 +66,7 @@ class Field_Types {
 				],
 			],
 			'color'            => [
-				'label'      => __( 'Color', 'peroks-fields-columns' ),
+				'label'      => __( 'Color picker', 'peroks-fields-columns' ),
 				'types'      => [ 'string' ],
 				'attributes' => [ 'enableAlpha' => 'boolean' ],
 			],
@@ -99,7 +99,7 @@ class Field_Types {
 				'types' => [ 'boolean', 'integer', 'string' ],
 			],
 			'multibox'         => [
-				'label'   => __( 'Checkboxes', 'peroks-fields-columns' ),
+				'label'   => __( 'Multibox', 'peroks-fields-columns' ),
 				'types'   => [ 'array' ],
 				'options' => true,
 			],

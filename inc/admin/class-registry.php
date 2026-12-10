@@ -63,7 +63,7 @@ class Registry {
 	 * @return array The meta args.
 	 */
 	public function filter_meta_args( array $args, array $defaults, string $object_type, string $meta_key ): array {
-		$definition = Definitions::instance()->find( $object_type, (string) ( $args['object_subtype'] ?? '' ), $meta_key );
+		$definition = Definitions::instance()->find( $object_type, strval( $args['object_subtype'] ?? '' ), $meta_key );
 
 		if ( is_null( $definition ) ) {
 			return $args;

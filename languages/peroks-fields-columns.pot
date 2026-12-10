@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T21:32:28+00:00\n"
+"POT-Creation-Date: 2026-12-10T21:44:15+00:00\n"
 "Project-Id-Version: Fields and Columns 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/peroks-fields-columns\n"
 "X-Domain: peroks-fields-columns\n"
@@ -16,8 +16,8 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: peroks-fields-columns.php:3
-#: inc/class-abilities.php:48
-#: inc/class-admin.php:53
+#: inc/admin/class-abilities.php:48
+#: inc/admin/class-admin.php:53
 #: build/admin/index.js:8
 msgid "Fields and Columns"
 msgstr ""
@@ -42,112 +42,372 @@ msgstr ""
 msgid "https://github.com/peroks"
 msgstr ""
 
-#: inc/class-abilities.php:49
+#: inc/admin/class-abilities.php:49
 msgid "Define the fields and columns of meta keys."
 msgstr ""
 
-#: inc/class-abilities.php:69
+#: inc/admin/class-abilities.php:69
 msgid "List definitions"
 msgstr ""
 
-#: inc/class-abilities.php:70
+#: inc/admin/class-abilities.php:70
 msgid "Lists the defined fields and columns in table order."
 msgstr ""
 
-#: inc/class-abilities.php:76
+#: inc/admin/class-abilities.php:76
 msgid "Get a definition"
 msgstr ""
 
-#: inc/class-abilities.php:77
+#: inc/admin/class-abilities.php:77
 msgid "Gets one defined field or column by its ID."
 msgstr ""
 
-#: inc/class-abilities.php:84
+#: inc/admin/class-abilities.php:84
 msgid "Create a definition"
 msgstr ""
 
-#: inc/class-abilities.php:85
+#: inc/admin/class-abilities.php:85
 msgid "Adds a field and/or a column to a registered meta key, or defines a new meta key."
 msgstr ""
 
-#: inc/class-abilities.php:91
+#: inc/admin/class-abilities.php:91
 msgid "Update a definition"
 msgstr ""
 
-#: inc/class-abilities.php:92
+#: inc/admin/class-abilities.php:92
 msgid "Changes a defined field or column."
 msgstr ""
 
-#: inc/class-abilities.php:99
+#: inc/admin/class-abilities.php:99
 msgid "Delete a definition"
 msgstr ""
 
-#: inc/class-abilities.php:100
+#: inc/admin/class-abilities.php:100
 msgid "Deletes a defined field or column. Stored meta values are kept."
 msgstr ""
 
-#: inc/class-abilities.php:110
+#: inc/admin/class-abilities.php:110
 msgid "List registered meta keys"
 msgstr ""
 
-#: inc/class-abilities.php:111
+#: inc/admin/class-abilities.php:111
 msgid "Lists the meta keys registered by code, for one object type or for all."
 msgstr ""
 
-#: inc/class-abilities.php:118
+#: inc/admin/class-abilities.php:118
 msgid "Get the form data"
 msgstr ""
 
-#: inc/class-abilities.php:119
+#: inc/admin/class-abilities.php:119
 msgid "Gets the field types, post types and taxonomies the definition form needs."
 msgstr ""
 
-#: inc/class-abilities.php:125
+#: inc/admin/class-abilities.php:125
 msgid "Export the definitions"
 msgstr ""
 
-#: inc/class-abilities.php:126
+#: inc/admin/class-abilities.php:126
 msgid "Gets all defined fields and columns as an export that can be imported on another site."
 msgstr ""
 
-#: inc/class-abilities.php:132
+#: inc/admin/class-abilities.php:132
 msgid "Import definitions"
 msgstr ""
 
-#: inc/class-abilities.php:133
+#: inc/admin/class-abilities.php:133
 msgid "Adds the definitions of an export. Definitions with problems are skipped and reported."
 msgstr ""
 
-#: inc/class-abilities.php:139
+#: inc/admin/class-abilities.php:139
 msgid "Get the settings"
 msgstr ""
 
-#: inc/class-abilities.php:140
+#: inc/admin/class-abilities.php:140
 msgid "Gets the general settings."
 msgstr ""
 
-#: inc/class-abilities.php:146
+#: inc/admin/class-abilities.php:146
 msgid "Update the settings"
 msgstr ""
 
-#: inc/class-abilities.php:147
+#: inc/admin/class-abilities.php:147
 msgid "Changes the general settings. A setting that is left out keeps its value."
 msgstr ""
 
-#: inc/class-abilities.php:192
+#: inc/admin/class-abilities.php:191
 msgid "The plugin version that saved the definition. The plugin sets it, whatever the input says."
 msgstr ""
 
-#: inc/class-abilities.php:215
+#: inc/admin/class-abilities.php:214
 msgid "Whether the value is available in the REST API. Post meta has it by default, term and user meta does not."
 msgstr ""
 
-#: inc/class-abilities.php:416
+#: inc/admin/class-abilities.php:415
 msgid "Whether the definitions and settings are deleted when the plugin is deleted."
 msgstr ""
 
-#: inc/class-abilities.php:440
+#: inc/admin/class-abilities.php:439
 msgid "The version of the plugin that made the export. It is only information."
+msgstr ""
+
+#: inc/admin/class-definitions.php:277
+msgid "This is not an export from Fields and Columns."
+msgstr ""
+
+#: inc/admin/class-definitions.php:282
+msgid "This export is from a newer version of Fields and Columns. Update the plugin to import it."
+msgstr ""
+
+#: inc/admin/class-definitions.php:333
+msgid "The object type and the meta key cannot be changed after the definition is created."
+msgstr ""
+
+#: inc/admin/class-definitions.php:391
+msgid "The definition does not exist."
+msgstr ""
+
+#: inc/admin/class-field-types.php:31
+#: inc/class-post-fields.php:78
+#: inc/class-render.php:115
+msgid "Text"
+msgstr ""
+
+#: inc/admin/class-field-types.php:36
+#: inc/class-post-fields.php:154
+#: inc/class-render.php:206
+msgid "Textarea"
+msgstr ""
+
+#: inc/admin/class-field-types.php:41
+#: inc/class-post-fields.php:86
+#: inc/class-render.php:123
+msgid "Email"
+msgstr ""
+
+#: inc/admin/class-field-types.php:46
+#: inc/class-post-fields.php:90
+#: inc/class-render.php:127
+msgid "URL"
+msgstr ""
+
+#: inc/admin/class-field-types.php:51
+#: inc/class-post-fields.php:82
+#: inc/class-render.php:119
+msgid "Telephone"
+msgstr ""
+
+#: inc/admin/class-field-types.php:56
+#: inc/class-post-fields.php:94
+#: inc/class-render.php:131
+msgid "Password"
+msgstr ""
+
+#: inc/admin/class-field-types.php:60
+#: inc/class-post-fields.php:98
+#: inc/class-render.php:136
+msgid "Number"
+msgstr ""
+
+#: inc/admin/class-field-types.php:69
+#: inc/class-post-fields.php:102
+#: inc/class-render.php:140
+msgid "Color picker"
+msgstr ""
+
+#: inc/admin/class-field-types.php:74
+#: inc/class-post-fields.php:106
+#: inc/class-render.php:145
+msgid "Color palette"
+msgstr ""
+
+#: inc/admin/class-field-types.php:78
+#: inc/class-post-fields.php:110
+#: inc/class-render.php:150
+msgid "Gradient palette"
+msgstr ""
+
+#: inc/admin/class-field-types.php:82
+#: inc/class-post-fields.php:118
+#: inc/class-render.php:160
+msgid "Date"
+msgstr ""
+
+#: inc/admin/class-field-types.php:86
+#: inc/class-post-fields.php:114
+#: inc/class-render.php:155
+msgid "Date and time"
+msgstr ""
+
+#: inc/admin/class-field-types.php:90
+#: inc/class-post-fields.php:122
+#: inc/class-render.php:165
+msgid "Time"
+msgstr ""
+
+#: inc/admin/class-field-types.php:94
+#: inc/class-post-fields.php:130
+#: inc/class-render.php:170
+msgid "Checkbox"
+msgstr ""
+
+#: inc/admin/class-field-types.php:98
+#: inc/class-post-fields.php:126
+#: inc/class-render.php:175
+msgid "Toggle"
+msgstr ""
+
+#: inc/admin/class-field-types.php:102
+#: inc/class-post-fields.php:134
+#: inc/class-render.php:180
+msgid "Multibox"
+msgstr ""
+
+#: inc/admin/class-field-types.php:107
+#: inc/class-post-fields.php:138
+#: inc/class-render.php:186
+msgid "Radio buttons"
+msgstr ""
+
+#: inc/admin/class-field-types.php:112
+#: inc/class-post-fields.php:142
+#: inc/class-render.php:192
+msgid "Dropdown"
+msgstr ""
+
+#: inc/admin/class-field-types.php:117
+#: inc/class-post-fields.php:158
+#: inc/class-render.php:215
+msgid "List"
+msgstr ""
+
+#: inc/admin/class-field-types.php:121
+#: inc/class-post-fields.php:150
+#: inc/class-render.php:197
+msgid "Post selector"
+msgstr ""
+
+#: inc/admin/class-field-types.php:126
+#: inc/class-post-fields.php:146
+#: inc/class-render.php:201
+msgid "Post picker"
+msgstr ""
+
+#: inc/admin/class-field-types.php:131
+#: inc/class-post-fields.php:162
+#: inc/class-render.php:220
+msgid "Media"
+msgstr ""
+
+#: inc/admin/class-field-types.php:136
+#: inc/class-render.php:210
+msgid "Rich text"
+msgstr ""
+
+#: inc/admin/class-validator.php:45
+msgid "Choose post, term or user meta."
+msgstr ""
+
+#: inc/admin/class-validator.php:51
+msgid "Add a field, a column or both."
+msgstr ""
+
+#: inc/admin/class-validator.php:61
+msgid "The default value"
+msgstr ""
+
+#: inc/admin/class-validator.php:114
+msgid "The default value is not valid for this field type."
+msgstr ""
+
+#. translators: %s: a post type or taxonomy name.
+#: inc/admin/class-validator.php:138
+#: inc/admin/class-validator.php:378
+#, php-format
+msgid "\"%s\" does not exist."
+msgstr ""
+
+#: inc/admin/class-validator.php:162
+msgid "The meta key is required."
+msgstr ""
+
+#: inc/admin/class-validator.php:170
+msgid "Use lowercase letters, digits, hyphens and underscores in the meta key, and do not start with an underscore."
+msgstr ""
+
+#: inc/admin/class-validator.php:175
+msgid "The meta key can have 255 characters at most."
+msgstr ""
+
+#: inc/admin/class-validator.php:179
+msgid "This meta key is used by WordPress and cannot be defined here."
+msgstr ""
+
+#: inc/admin/class-validator.php:183
+msgid "This meta key is already registered by code. Choose it from the registered meta keys instead."
+msgstr ""
+
+#: inc/admin/class-validator.php:187
+msgid "The label is required."
+msgstr ""
+
+#: inc/admin/class-validator.php:193
+msgid "This meta key is not registered."
+msgstr ""
+
+#. translators: 1: a field type name, 2: a meta type like string or integer.
+#: inc/admin/class-validator.php:201
+#, php-format
+msgid "The field type \"%1$s\" cannot store the registered meta type \"%2$s\"."
+msgstr ""
+
+#: inc/admin/class-validator.php:211
+msgid "There is already a definition for this meta key."
+msgstr ""
+
+#: inc/admin/class-validator.php:278
+msgid "Choose a meta type."
+msgstr ""
+
+#: inc/admin/class-validator.php:321
+msgid "Choose a field type."
+msgstr ""
+
+#. translators: %s: a field type name.
+#: inc/admin/class-validator.php:327
+#, php-format
+msgid "The field type \"%s\" cannot be used for this object type."
+msgstr ""
+
+#. translators: 1: a field type name, 2: a meta type like string or integer.
+#: inc/admin/class-validator.php:332
+#, php-format
+msgid "The field type \"%1$s\" cannot store the meta type \"%2$s\"."
+msgstr ""
+
+#. translators: %s: an attribute name like min.
+#: inc/admin/class-validator.php:370
+#, php-format
+msgid "The value of \"%s\" is not valid."
+msgstr ""
+
+#. translators: %s: an option value.
+#: inc/admin/class-validator.php:411
+#, php-format
+msgid "The option value \"%s\" must be a whole number."
+msgstr ""
+
+#. translators: %s: an option value.
+#: inc/admin/class-validator.php:416
+#, php-format
+msgid "The option value \"%s\" is used twice."
+msgstr ""
+
+#: inc/admin/class-validator.php:426
+msgid "Add at least one option with a value and a label."
+msgstr ""
+
+#: inc/admin/class-validator.php:456
+msgid "Use a number, \"before <column>\" or \"after <column>\" as the column position."
 msgstr ""
 
 #: inc/class-base-sections.php:90
@@ -155,168 +415,6 @@ msgstr ""
 #: inc/class-setting-pages.php:207
 #: build/admin/index.js:8
 msgid "Settings"
-msgstr ""
-
-#: inc/class-definitions.php:269
-msgid "This is not an export from Fields and Columns."
-msgstr ""
-
-#: inc/class-definitions.php:274
-msgid "This export is from a newer version of Fields and Columns. Update the plugin to import it."
-msgstr ""
-
-#: inc/class-definitions.php:325
-msgid "The object type and the meta key cannot be changed after the definition is created."
-msgstr ""
-
-#: inc/class-definitions.php:383
-msgid "The definition does not exist."
-msgstr ""
-
-#: inc/class-field-types.php:31
-#: inc/class-post-fields.php:78
-#: inc/class-render.php:115
-msgid "Text"
-msgstr ""
-
-#: inc/class-field-types.php:36
-msgid "Text area"
-msgstr ""
-
-#: inc/class-field-types.php:41
-#: inc/class-post-fields.php:86
-#: inc/class-render.php:123
-msgid "Email"
-msgstr ""
-
-#: inc/class-field-types.php:46
-#: inc/class-post-fields.php:90
-#: inc/class-render.php:127
-msgid "URL"
-msgstr ""
-
-#: inc/class-field-types.php:51
-#: inc/class-post-fields.php:82
-#: inc/class-render.php:119
-msgid "Telephone"
-msgstr ""
-
-#: inc/class-field-types.php:56
-#: inc/class-post-fields.php:94
-#: inc/class-render.php:131
-msgid "Password"
-msgstr ""
-
-#: inc/class-field-types.php:60
-#: inc/class-post-fields.php:98
-#: inc/class-render.php:136
-msgid "Number"
-msgstr ""
-
-#: inc/class-field-types.php:69
-msgid "Color"
-msgstr ""
-
-#: inc/class-field-types.php:74
-#: inc/class-post-fields.php:106
-#: inc/class-render.php:145
-msgid "Color palette"
-msgstr ""
-
-#: inc/class-field-types.php:78
-#: inc/class-post-fields.php:110
-#: inc/class-render.php:150
-msgid "Gradient palette"
-msgstr ""
-
-#: inc/class-field-types.php:82
-#: inc/class-post-fields.php:118
-#: inc/class-render.php:160
-msgid "Date"
-msgstr ""
-
-#: inc/class-field-types.php:86
-#: inc/class-post-fields.php:114
-#: inc/class-render.php:155
-msgid "Date and time"
-msgstr ""
-
-#: inc/class-field-types.php:90
-#: inc/class-post-fields.php:122
-#: inc/class-render.php:165
-msgid "Time"
-msgstr ""
-
-#: inc/class-field-types.php:94
-#: inc/class-post-fields.php:130
-#: inc/class-render.php:170
-msgid "Checkbox"
-msgstr ""
-
-#: inc/class-field-types.php:98
-#: inc/class-post-fields.php:126
-#: inc/class-render.php:175
-msgid "Toggle"
-msgstr ""
-
-#: inc/class-field-types.php:102
-msgid "Checkboxes"
-msgstr ""
-
-#: inc/class-field-types.php:107
-#: inc/class-post-fields.php:138
-#: inc/class-render.php:186
-msgid "Radio buttons"
-msgstr ""
-
-#: inc/class-field-types.php:112
-#: inc/class-post-fields.php:142
-#: inc/class-render.php:192
-msgid "Dropdown"
-msgstr ""
-
-#: inc/class-field-types.php:117
-#: inc/class-post-fields.php:158
-#: inc/class-render.php:215
-msgid "List"
-msgstr ""
-
-#: inc/class-field-types.php:121
-#: inc/class-post-fields.php:150
-#: inc/class-render.php:197
-msgid "Post selector"
-msgstr ""
-
-#: inc/class-field-types.php:126
-#: inc/class-post-fields.php:146
-#: inc/class-render.php:201
-msgid "Post picker"
-msgstr ""
-
-#: inc/class-field-types.php:131
-#: inc/class-post-fields.php:162
-#: inc/class-render.php:220
-msgid "Media"
-msgstr ""
-
-#: inc/class-field-types.php:136
-#: inc/class-render.php:210
-msgid "Rich text"
-msgstr ""
-
-#: inc/class-post-fields.php:102
-#: inc/class-render.php:140
-msgid "Color picker"
-msgstr ""
-
-#: inc/class-post-fields.php:134
-#: inc/class-render.php:180
-msgid "Multibox"
-msgstr ""
-
-#: inc/class-post-fields.php:154
-#: inc/class-render.php:206
-msgid "Textarea"
 msgstr ""
 
 #: inc/class-post-fields.php:167
@@ -433,113 +531,6 @@ msgstr ""
 #: inc/class-utils.php:530
 #: build/admin/index.js:1
 msgid "No"
-msgstr ""
-
-#: inc/class-validator.php:45
-msgid "Choose post, term or user meta."
-msgstr ""
-
-#: inc/class-validator.php:49
-msgid "Add a field, a column or both."
-msgstr ""
-
-#: inc/class-validator.php:59
-msgid "The default value"
-msgstr ""
-
-#: inc/class-validator.php:112
-msgid "The default value is not valid for this field type."
-msgstr ""
-
-#. translators: %s: a post type or taxonomy name.
-#: inc/class-validator.php:136
-#: inc/class-validator.php:375
-#, php-format
-msgid "\"%s\" does not exist."
-msgstr ""
-
-#: inc/class-validator.php:160
-msgid "The meta key is required."
-msgstr ""
-
-#: inc/class-validator.php:168
-msgid "Use lowercase letters, digits, hyphens and underscores in the meta key, and do not start with an underscore."
-msgstr ""
-
-#: inc/class-validator.php:173
-msgid "The meta key can have 255 characters at most."
-msgstr ""
-
-#: inc/class-validator.php:177
-msgid "This meta key is used by WordPress and cannot be defined here."
-msgstr ""
-
-#: inc/class-validator.php:181
-msgid "This meta key is already registered by code. Choose it from the registered meta keys instead."
-msgstr ""
-
-#: inc/class-validator.php:185
-msgid "The label is required."
-msgstr ""
-
-#: inc/class-validator.php:191
-msgid "This meta key is not registered."
-msgstr ""
-
-#. translators: 1: a field type name, 2: a meta type like string or integer.
-#: inc/class-validator.php:199
-#, php-format
-msgid "The field type \"%1$s\" cannot store the registered meta type \"%2$s\"."
-msgstr ""
-
-#: inc/class-validator.php:208
-msgid "There is already a definition for this meta key."
-msgstr ""
-
-#: inc/class-validator.php:275
-msgid "Choose a meta type."
-msgstr ""
-
-#: inc/class-validator.php:318
-msgid "Choose a field type."
-msgstr ""
-
-#. translators: %s: a field type name.
-#: inc/class-validator.php:324
-#, php-format
-msgid "The field type \"%s\" cannot be used for this object type."
-msgstr ""
-
-#. translators: 1: a field type name, 2: a meta type like string or integer.
-#: inc/class-validator.php:329
-#, php-format
-msgid "The field type \"%1$s\" cannot store the meta type \"%2$s\"."
-msgstr ""
-
-#. translators: %s: an attribute name like min.
-#: inc/class-validator.php:367
-#, php-format
-msgid "The value of \"%s\" is not valid."
-msgstr ""
-
-#. translators: %s: an option value.
-#: inc/class-validator.php:408
-#, php-format
-msgid "The option value \"%s\" must be a whole number."
-msgstr ""
-
-#. translators: %s: an option value.
-#: inc/class-validator.php:413
-#, php-format
-msgid "The option value \"%s\" is used twice."
-msgstr ""
-
-#: inc/class-validator.php:423
-msgid "Add at least one option with a value and a label."
-msgstr ""
-
-#: inc/class-validator.php:453
-msgid "Use a number, \"before <column>\" or \"after <column>\" as the column position."
 msgstr ""
 
 #: build/admin/index.js:1

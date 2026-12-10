@@ -36,9 +36,9 @@
 	}
 
 	.peroks-fields-columns-admin-problems {
+		list-style: disc;
 		margin: 0;
 		padding-inline-start: 1.25rem;
-		list-style: disc;
 	}
 
 	.peroks-fields-columns-admin-option {
