@@ -74,9 +74,9 @@ export function MetaSection(props: MetaSectionProps) {
 	return (
 		<Section title={title}>
 			{draft.isNew && !draft.id && (
-				<Row label={__('Meta type', 'peroks-fields-columns')} htmlFor="pfca-object">
+				<Row label={__('Meta type', 'peroks-fields-columns')} htmlFor="peroks-fields-columns-object">
 					<select
-						id="pfca-object"
+						id="peroks-fields-columns-object"
 						value={draft.object}
 						onChange={(event) => setObject(event.target.value as ObjectType)}
 					>
@@ -89,9 +89,9 @@ export function MetaSection(props: MetaSectionProps) {
 				</Row>
 			)}
 
-			<Row label={__('Meta key', 'peroks-fields-columns')} htmlFor="pfca-key" required>
+			<Row label={__('Meta key', 'peroks-fields-columns')} htmlFor="peroks-fields-columns-key" required>
 				<input
-					id="pfca-key"
+					id="peroks-fields-columns-key"
 					aria-required="true"
 					type="text"
 					className="regular-text code"
@@ -118,9 +118,9 @@ export function MetaSection(props: MetaSectionProps) {
 
 			{draft.isNew && (
 				<>
-					<Row label={__('Label', 'peroks-fields-columns')} htmlFor="pfca-label" required>
+					<Row label={__('Label', 'peroks-fields-columns')} htmlFor="peroks-fields-columns-label" required>
 						<input
-							id="pfca-label"
+							id="peroks-fields-columns-label"
 							aria-required="true"
 							type="text"
 							className="regular-text"
@@ -131,9 +131,9 @@ export function MetaSection(props: MetaSectionProps) {
 							{__('Names the definition in the table, and the field.', 'peroks-fields-columns')}
 						</p>
 					</Row>
-					<Row label={__('Value type', 'peroks-fields-columns')} htmlFor="pfca-type">
+					<Row label={__('Value type', 'peroks-fields-columns')} htmlFor="peroks-fields-columns-type">
 						<select
-							id="pfca-type"
+							id="peroks-fields-columns-type"
 							value={draft.metaType}
 							onChange={(event) => update({ metaType: event.target.value as Draft['metaType'] })}
 						>
@@ -144,11 +144,11 @@ export function MetaSection(props: MetaSectionProps) {
 							))}
 						</select>
 					</Row>
-					<Row label={__('Default value', 'peroks-fields-columns')} htmlFor="pfca-default">
+					<Row label={__('Default value', 'peroks-fields-columns')} htmlFor="peroks-fields-columns-default">
 						{'array' === draft.metaType && <span className="description">—</span>}
 						{'boolean' === draft.metaType && (
 							<select
-								id="pfca-default"
+								id="peroks-fields-columns-default"
 								value={draft.defaultValue}
 								onChange={(event) => update({ defaultValue: event.target.value })}
 							>
@@ -159,7 +159,7 @@ export function MetaSection(props: MetaSectionProps) {
 						)}
 						{'array' !== draft.metaType && 'boolean' !== draft.metaType && (
 							<input
-								id="pfca-default"
+								id="peroks-fields-columns-default"
 								type="text"
 								className="regular-text"
 								value={draft.defaultValue}
@@ -167,9 +167,9 @@ export function MetaSection(props: MetaSectionProps) {
 							/>
 						)}
 					</Row>
-					<Row label={__('Description', 'peroks-fields-columns')} htmlFor="pfca-description">
+					<Row label={__('Description', 'peroks-fields-columns')} htmlFor="peroks-fields-columns-description">
 						<input
-							id="pfca-description"
+							id="peroks-fields-columns-description"
 							type="text"
 							className="large-text"
 							value={draft.description}
@@ -178,7 +178,7 @@ export function MetaSection(props: MetaSectionProps) {
 					</Row>
 					<Row label={__('REST API', 'peroks-fields-columns')}>
 						<Check
-							id="pfca-show-in-rest"
+							id="peroks-fields-columns-show-in-rest"
 							checked={draft.showInRest}
 							onChange={(checked) => update({ showInRest: checked })}
 						>
@@ -201,18 +201,18 @@ export function MetaSection(props: MetaSectionProps) {
 
 			{!draft.isNew && (
 				<>
-					<Row label={__('Value type', 'peroks-fields-columns')} htmlFor="pfca-type">
+					<Row label={__('Value type', 'peroks-fields-columns')} htmlFor="peroks-fields-columns-type">
 						<input
-							id="pfca-type"
+							id="peroks-fields-columns-type"
 							type="text"
 							className="regular-text"
 							value={registration?.type ?? ''}
 							disabled
 						/>
 					</Row>
-					<Row label={__('Label', 'peroks-fields-columns')} htmlFor="pfca-label">
+					<Row label={__('Label', 'peroks-fields-columns')} htmlFor="peroks-fields-columns-label">
 						<input
-							id="pfca-label"
+							id="peroks-fields-columns-label"
 							type="text"
 							className="regular-text"
 							value={hasRegisteredLabel ? registration.label : draft.label}
@@ -228,9 +228,9 @@ export function MetaSection(props: MetaSectionProps) {
 							</p>
 						)}
 					</Row>
-					<Row label={__('Description', 'peroks-fields-columns')} htmlFor="pfca-description">
+					<Row label={__('Description', 'peroks-fields-columns')} htmlFor="peroks-fields-columns-description">
 						<input
-							id="pfca-description"
+							id="peroks-fields-columns-description"
 							type="text"
 							className="large-text"
 							value={hasRegisteredDescription ? registration.description : draft.description}
@@ -248,7 +248,7 @@ export function MetaSection(props: MetaSectionProps) {
 							? __('Post types', 'peroks-fields-columns')
 							: __('Taxonomies', 'peroks-fields-columns')
 					}
-					htmlFor={draft.isNew ? undefined : 'pfca-subtypes'}
+					htmlFor={draft.isNew ? undefined : 'peroks-fields-columns-subtypes'}
 				>
 					{draft.isNew ? (
 						<fieldset>
@@ -262,7 +262,7 @@ export function MetaSection(props: MetaSectionProps) {
 								.map((choice) => (
 									<Check
 										key={choice.value}
-										id={`pfca-subtype-${choice.value}`}
+										id={`peroks-fields-columns-subtype-${choice.value}`}
 										checked={draft.subtypes.includes(choice.value)}
 										onChange={() => toggleSubtype(choice.value)}
 									>
@@ -277,7 +277,7 @@ export function MetaSection(props: MetaSectionProps) {
 						</fieldset>
 					) : (
 						<input
-							id="pfca-subtypes"
+							id="peroks-fields-columns-subtypes"
 							type="text"
 							className="regular-text"
 							disabled

@@ -43,7 +43,7 @@ export function FieldSection(props: FieldSectionProps) {
 		<Section title={__('Field settings', 'peroks-fields-columns')}>
 			<Row label={__('Show field', 'peroks-fields-columns')}>
 				<Check
-					id="pfca-has-field"
+					id="peroks-fields-columns-has-field"
 					checked={draft.hasField}
 					disabled={isRestOff}
 					onChange={(checked) => update({ hasField: checked })}
@@ -70,9 +70,13 @@ export function FieldSection(props: FieldSectionProps) {
 
 			{draft.hasField && (
 				<>
-					<Row label={__('Field type', 'peroks-fields-columns')} htmlFor="pfca-field-type" required>
+					<Row
+						label={__('Field type', 'peroks-fields-columns')}
+						htmlFor="peroks-fields-columns-field-type"
+						required
+					>
 						<select
-							id="pfca-field-type"
+							id="peroks-fields-columns-field-type"
 							value={draft.fieldType}
 							onChange={(event) => update({ fieldType: event.target.value, attributes: {} })}
 						>
@@ -88,9 +92,9 @@ export function FieldSection(props: FieldSectionProps) {
 							</p>
 						)}
 					</Row>
-					<Row label={__('Priority', 'peroks-fields-columns')} htmlFor="pfca-priority">
+					<Row label={__('Priority', 'peroks-fields-columns')} htmlFor="peroks-fields-columns-priority">
 						<input
-							id="pfca-priority"
+							id="peroks-fields-columns-priority"
 							type="number"
 							className="small-text"
 							value={draft.priority}
@@ -103,10 +107,10 @@ export function FieldSection(props: FieldSectionProps) {
 						const value = draft.attributes[name];
 
 						return (
-							<Row key={name} label={attributeLabel(name)} htmlFor={`pfca-attr-${name}`}>
+							<Row key={name} label={attributeLabel(name)} htmlFor={`peroks-fields-columns-attr-${name}`}>
 								{'boolean' === type && (
 									<input
-										id={`pfca-attr-${name}`}
+										id={`peroks-fields-columns-attr-${name}`}
 										type="checkbox"
 										checked={!!value}
 										onChange={(event) => setAttribute(name, event.target.checked)}
@@ -114,7 +118,7 @@ export function FieldSection(props: FieldSectionProps) {
 								)}
 								{'boolean' !== type && 'post_type' === name && (
 									<select
-										id={`pfca-attr-${name}`}
+										id={`peroks-fields-columns-attr-${name}`}
 										value={String(value ?? '')}
 										onChange={(event) => setAttribute(name, event.target.value)}
 									>
@@ -128,7 +132,7 @@ export function FieldSection(props: FieldSectionProps) {
 								)}
 								{'boolean' !== type && 'post_type' !== name && (
 									<input
-										id={`pfca-attr-${name}`}
+										id={`peroks-fields-columns-attr-${name}`}
 										type={'number' === type ? 'number' : 'text'}
 										className="regular-text"
 										value={String(value ?? '')}

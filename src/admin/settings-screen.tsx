@@ -52,7 +52,7 @@ export function SettingsScreen(props: SettingsScreenProps) {
 			<Section title={__('Uninstall', 'peroks-fields-columns')}>
 				<Row label={__('Delete data', 'peroks-fields-columns')}>
 					<Check
-						id="pfca-uninstall"
+						id="peroks-fields-columns-uninstall"
 						checked={settings.uninstall}
 						onChange={(checked) => setSettings({ ...settings, uninstall: checked })}
 					>

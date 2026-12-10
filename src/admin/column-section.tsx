@@ -17,7 +17,7 @@ export function ColumnSection(props: ColumnSectionProps) {
 		<Section title={__('Column settings', 'peroks-fields-columns')}>
 			<Row label={__('Show column', 'peroks-fields-columns')}>
 				<Check
-					id="pfca-has-column"
+					id="peroks-fields-columns-has-column"
 					checked={draft.hasColumn}
 					onChange={(checked) => update({ hasColumn: checked })}
 				>
@@ -27,9 +27,9 @@ export function ColumnSection(props: ColumnSectionProps) {
 
 			{draft.hasColumn && (
 				<>
-					<Row label={__('Column name', 'peroks-fields-columns')} htmlFor="pfca-column-name">
+					<Row label={__('Column name', 'peroks-fields-columns')} htmlFor="peroks-fields-columns-column-name">
 						<input
-							id="pfca-column-name"
+							id="peroks-fields-columns-column-name"
 							type="text"
 							className="regular-text"
 							placeholder={draft.label}
@@ -37,9 +37,12 @@ export function ColumnSection(props: ColumnSectionProps) {
 							onChange={(event) => update({ columnName: event.target.value })}
 						/>
 					</Row>
-					<Row label={__('Position', 'peroks-fields-columns')} htmlFor="pfca-column-position">
+					<Row
+						label={__('Position', 'peroks-fields-columns')}
+						htmlFor="peroks-fields-columns-column-position"
+					>
 						<input
-							id="pfca-column-position"
+							id="peroks-fields-columns-column-position"
 							type="text"
 							className="regular-text"
 							value={draft.columnPosition}
@@ -58,21 +61,21 @@ export function ColumnSection(props: ColumnSectionProps) {
 								{__('Column options', 'peroks-fields-columns')}
 							</legend>
 							<Check
-								id="pfca-sortable"
+								id="peroks-fields-columns-sortable"
 								checked={draft.sortable}
 								onChange={(checked) => update({ sortable: checked })}
 							>
 								{__('Sortable', 'peroks-fields-columns')}
 							</Check>
 							<Check
-								id="pfca-searchable"
+								id="peroks-fields-columns-searchable"
 								checked={draft.searchable}
 								onChange={(checked) => update({ searchable: checked })}
 							>
 								{__('Searchable', 'peroks-fields-columns')}
 							</Check>
 							<Check
-								id="pfca-hidden"
+								id="peroks-fields-columns-hidden"
 								checked={draft.hidden}
 								onChange={(checked) => update({ hidden: checked })}
 							>

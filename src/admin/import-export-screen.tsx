@@ -103,9 +103,9 @@ export function ImportExportScreen(props: ImportExportScreenProps) {
 	return (
 		<>
 			<Section title={__('Export', 'peroks-fields-columns')}>
-				<Row label={__('Definitions', 'peroks-fields-columns')} htmlFor="pfca-export">
+				<Row label={__('Definitions', 'peroks-fields-columns')} htmlFor="peroks-fields-columns-export">
 					<textarea
-						id="pfca-export"
+						id="peroks-fields-columns-export"
 						className="large-text code"
 						rows={10}
 						readOnly
@@ -129,9 +129,9 @@ export function ImportExportScreen(props: ImportExportScreenProps) {
 			</Section>
 
 			<Section title={__('Import', 'peroks-fields-columns')}>
-				<Row label={__('Paste', 'peroks-fields-columns')} htmlFor="pfca-import-text">
+				<Row label={__('Paste', 'peroks-fields-columns')} htmlFor="peroks-fields-columns-import-text">
 					<textarea
-						id="pfca-import-text"
+						id="peroks-fields-columns-import-text"
 						className="large-text code"
 						rows={10}
 						value={pasted}
@@ -154,9 +154,9 @@ export function ImportExportScreen(props: ImportExportScreenProps) {
 						)}
 					</p>
 				</Row>
-				<Row label={__('File', 'peroks-fields-columns')} htmlFor="pfca-import">
+				<Row label={__('File', 'peroks-fields-columns')} htmlFor="peroks-fields-columns-import">
 					<input
-						id="pfca-import"
+						id="peroks-fields-columns-import"
 						type="file"
 						accept=".json,application/json"
 						disabled={busy}
