@@ -46,7 +46,7 @@ export function Check(props: CheckProps) {
 	const { id, checked, disabled, onChange, children } = props;
 
 	return (
-		<label htmlFor={id} className="peroks-fields-columns-admin-choice">
+		<label htmlFor={id} className="peroks-fields-columns-choice">
 			<input
 				id={id}
 				type="checkbox"

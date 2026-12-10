@@ -110,7 +110,7 @@ export function MetaSection(props: MetaSectionProps) {
 					</p>
 				)}
 				{registered && !draft.isNew && !registration && (
-					<p className="peroks-fields-columns-admin-warning">
+					<p className="peroks-fields-columns-warning">
 						{__('This meta key is not registered at the moment.', 'peroks-fields-columns')}
 					</p>
 				)}

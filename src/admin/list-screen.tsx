@@ -273,7 +273,7 @@ export function ListScreen(props: ListScreenProps) {
 
 	return (
 		<>
-			<div className="peroks-fields-columns-admin-actions">
+			<div className="peroks-fields-columns-actions">
 				<Button variant="primary" onClick={add}>
 					{__('Add new', 'peroks-fields-columns')}
 				</Button>
@@ -304,7 +304,7 @@ export function ListScreen(props: ListScreenProps) {
 				</select>
 			</div>
 
-			{error && <p className="peroks-fields-columns-admin-error">{error}</p>}
+			{error && <p className="peroks-fields-columns-error">{error}</p>}
 			{!items && !error && <Spinner />}
 
 			{items && (
@@ -326,11 +326,11 @@ export function ListScreen(props: ListScreenProps) {
 
 					<div className="tablenav top">
 						<div className="alignleft actions bulkactions">
-							<label className="screen-reader-text" htmlFor="peroks-fields-columns-admin-bulk">
+							<label className="screen-reader-text" htmlFor="peroks-fields-columns-bulk">
 								{__('Bulk actions', 'peroks-fields-columns')}
 							</label>
 							<select
-								id="peroks-fields-columns-admin-bulk"
+								id="peroks-fields-columns-bulk"
 								value={bulkAction}
 								onChange={(event) => setBulkAction(event.target.value)}
 							>
@@ -347,12 +347,12 @@ export function ListScreen(props: ListScreenProps) {
 							</button>
 						</div>
 						<div className="alignright">
-							<label className="screen-reader-text" htmlFor="peroks-fields-columns-admin-search">
+							<label className="screen-reader-text" htmlFor="peroks-fields-columns-search">
 								{__('Search fields and columns', 'peroks-fields-columns')}
 							</label>
 							<input
 								type="search"
-								id="peroks-fields-columns-admin-search"
+								id="peroks-fields-columns-search"
 								placeholder={__('Search', 'peroks-fields-columns')}
 								value={search}
 								onChange={(event) => setSearch(event.target.value)}
@@ -488,7 +488,7 @@ export function ListScreen(props: ListScreenProps) {
 										<td data-colname={__('Meta', 'peroks-fields-columns')}>
 											{objectName}
 											<br />
-											<span className="peroks-fields-columns-admin-muted">{subtypeNames}</span>
+											<span className="peroks-fields-columns-muted">{subtypeNames}</span>
 										</td>
 										<td data-colname={__('Field', 'peroks-fields-columns')}>
 											{fieldLabel(item) || '—'}
@@ -496,7 +496,7 @@ export function ListScreen(props: ListScreenProps) {
 										<td data-colname={__('Column', 'peroks-fields-columns')}>
 											{item.column ? __('Yes', 'peroks-fields-columns') : '—'}
 											{flags.length > 0 && (
-												<span className="peroks-fields-columns-admin-muted">
+												<span className="peroks-fields-columns-muted">
 													{' '}
 													({flags.join(', ')})
 												</span>

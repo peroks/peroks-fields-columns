@@ -59,7 +59,7 @@ export function FieldSection(props: FieldSectionProps) {
 					</p>
 				)}
 				{!draft.id && registration?.has_field && draft.hasField && (
-					<p className="peroks-fields-columns-admin-warning">
+					<p className="peroks-fields-columns-warning">
 						{__(
 							'This registration already defines a field in code. The field here replaces it.',
 							'peroks-fields-columns'
@@ -83,7 +83,7 @@ export function FieldSection(props: FieldSectionProps) {
 							))}
 						</select>
 						{!fieldTypes.length && (
-							<p className="peroks-fields-columns-admin-warning">
+							<p className="peroks-fields-columns-warning">
 								{__('No field type can store the type of this meta key.', 'peroks-fields-columns')}
 							</p>
 						)}
@@ -142,7 +142,7 @@ export function FieldSection(props: FieldSectionProps) {
 					{fieldType?.options && (
 						<Row label={__('Options', 'peroks-fields-columns')} required>
 							{draft.options.map((option, index) => (
-								<p key={index} className="peroks-fields-columns-admin-option">
+								<p key={index} className="peroks-fields-columns-option">
 									<input
 										type="text"
 										aria-label={__('Value', 'peroks-fields-columns')}

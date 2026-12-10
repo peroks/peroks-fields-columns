@@ -26,7 +26,7 @@ export function SettingsScreen(props: SettingsScreenProps) {
 	}, []);
 
 	if (error) {
-		return <p className="peroks-fields-columns-admin-error">{error}</p>;
+		return <p className="peroks-fields-columns-error">{error}</p>;
 	}
 
 	if (!settings) {

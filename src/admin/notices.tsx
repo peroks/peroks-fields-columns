@@ -22,7 +22,7 @@ export function Notices(props: NoticesProps) {
 						{1 === lines.length ? (
 							lines[0]
 						) : (
-							<ul className="peroks-fields-columns-admin-problems">
+							<ul className="peroks-fields-columns-problems">
 								{lines.map((line) => (
 									<li key={line}>{line}</li>
 								))}

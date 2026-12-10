@@ -119,7 +119,7 @@ export function EditScreen(props: EditScreenProps) {
 	}, [isRestOff, hasField]);
 
 	if (loadError || formError) {
-		return <p className="peroks-fields-columns-admin-error">{loadError || formError}</p>;
+		return <p className="peroks-fields-columns-error">{loadError || formError}</p>;
 	}
 
 	if (!draft || !formData) {
@@ -199,7 +199,7 @@ export function EditScreen(props: EditScreenProps) {
 
 	return (
 		<form onSubmit={save}>
-			<Button variant="link" onClick={leave} className="peroks-fields-columns-admin-back">
+			<Button variant="link" onClick={leave} className="peroks-fields-columns-back">
 				{__('← All fields and columns', 'peroks-fields-columns')}
 			</Button>
 			<h1>{title}</h1>
