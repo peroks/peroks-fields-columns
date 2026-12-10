@@ -4,8 +4,7 @@ WordPress plugin generating admin fields and list table columns from a `field` o
 settings. Namespace `Peroks\Fields_Columns`, text domain `peroks-fields-columns`, prefix `peroks_fields_columns`. PHP
 8.2+, WordPress 6.6+. See README.md for the public API and the architecture.
 
-- Service classes use the `Singleton` trait, are listed in `Plugin::autoload()` and started in `Plugin::run()` (both in
-  `class-plugin.php`; the plugin file only loads and starts it).
+- Service classes use the `Singleton` trait, are listed in `Plugin::autoload()` and started in `Plugin::run()`.
 - `inc/class-render.php` holds the classic field controls, `inc/class-post-fields.php` the block editor field types.
 - `build/` is generated, never edit it.
 - Check with `npm run lint`, `npm run build` and `composer lint`.

@@ -1456,8 +1456,7 @@ Pushing a version tag, i.e. `2.0.0`, builds the plugin and commits it to the Wor
 ## Architecture
 
 ```
-peroks-fields-columns.php   Plugin header, loads and starts the Plugin class
-class-plugin.php            The Plugin singleton: autoloader, class runner, path and URL helpers
+peroks-fields-columns.php   Entry point: autoloader, class runner
 inc/                        PHP classes: setup, fields and columns per object type, rendering, schemas, conversion
 src/editor/                 Block editor post meta panel (React), a script per field type
 src/classic/                Classic admin scripts (vanilla JS) enhancing the PHP rendered controls
