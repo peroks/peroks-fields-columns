@@ -20,7 +20,7 @@ namespace Peroks\Fields_Columns;
 
 defined( 'ABSPATH' ) || exit;
 
-// Only the first loaded copy of this class is used.
+// Guard against declaring the class twice.
 if ( class_exists( Plugin::class, false ) ) {
 	return;
 }

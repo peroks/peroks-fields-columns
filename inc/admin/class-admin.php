@@ -42,6 +42,9 @@ class Admin {
 
 		// Loads the app on its own page only.
 		add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_assets' ] );
+
+		// Links to the page from the plugin's row on the Plugins screen.
+		add_filter( 'plugin_action_links_' . plugin_basename( Plugin::FILE ), [ $this, 'plugin_action_links' ] );
 	}
 
 	/**
@@ -85,5 +88,25 @@ class Admin {
 			wp_enqueue_script( $handle, $script_url, $asset['dependencies'], $asset['version'], [ 'strategy' => 'defer' ] );
 			wp_set_script_translations( $handle, 'peroks-fields-columns' );
 		}
+	}
+
+	/**
+	 * Adds a "Settings" link to the plugin's row on the Plugins screen, for users who can manage the definitions.
+	 *
+	 * This is a public hook callback.
+	 *
+	 * @param string[] $actions The action links of the plugin.
+	 *
+	 * @return string[] The action links.
+	 */
+	public function plugin_action_links( array $actions ): array {
+		if ( current_user_can( Definitions::get_capability() ) ) {
+			array_unshift( $actions, sprintf( '<a href="%s">%s</a>',
+				esc_url( admin_url( 'options-general.php?page=' . static::PAGE ) ),
+				esc_html__( 'Settings', 'peroks-fields-columns' ),
+			) );
+		}
+
+		return $actions;
 	}
 }

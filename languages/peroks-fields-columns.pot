@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T23:00:07+00:00\n"
+"POT-Creation-Date: 2026-12-10T23:42:53+00:00\n"
 "Project-Id-Version: Fields and Columns 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/peroks-fields-columns\n"
 "X-Domain: peroks-fields-columns\n"
@@ -17,7 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: peroks-fields-columns.php:3
 #: inc/admin/class-abilities.php:48
-#: inc/admin/class-admin.php:53
+#: inc/admin/class-admin.php:56
 #: build/admin/index.js:8
 msgid "Fields and Columns"
 msgstr ""
@@ -148,6 +148,14 @@ msgstr ""
 
 #: inc/admin/class-abilities.php:439
 msgid "The version of the plugin that made the export. It is only information."
+msgstr ""
+
+#: inc/admin/class-admin.php:75
+#: inc/class-base-sections.php:90
+#: inc/class-setting-fields.php:55
+#: inc/class-setting-pages.php:207
+#: build/admin/index.js:8
+msgid "Settings"
 msgstr ""
 
 #: inc/admin/class-definitions.php:277
@@ -408,13 +416,6 @@ msgstr ""
 
 #: inc/admin/class-validator.php:456
 msgid "Use a number, \"before <column>\" or \"after <column>\" as the column position."
-msgstr ""
-
-#: inc/class-base-sections.php:90
-#: inc/class-setting-fields.php:55
-#: inc/class-setting-pages.php:207
-#: build/admin/index.js:8
-msgid "Settings"
 msgstr ""
 
 #: inc/class-post-fields.php:167
