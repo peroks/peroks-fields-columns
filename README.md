@@ -1088,8 +1088,8 @@ a field registered elsewhere, use the core
 [`register_meta_args`](https://developer.wordpress.org/reference/hooks/register_meta_args/) filter for meta fields (the
 meta key is its 4th argument) or the
 [`register_setting_args`](https://developer.wordpress.org/reference/hooks/register_setting_args/) filter for setting
-fields (the option name is its 4th argument). Add the filter before the field is registered. A meta field's `field` arg
-is only kept on admin requests, so check `isset( $args['field'] )` first:
+fields (the option name is its 4th argument). Add the filter before the field is registered. Check
+`isset( $args['field'] )` first, as meta without a field has none:
 
 ```php
 add_filter( 'register_meta_args', function ( array $args, array $defaults, string $object_type, string $meta_key ): array {
