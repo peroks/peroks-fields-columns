@@ -8,7 +8,7 @@ Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Displays post, term and user meta as admin fields and/or table columns, with or without coding.
+Manage and display post, term and user meta as admin fields or table columns, with or without coding.
 
 == Description ==
 

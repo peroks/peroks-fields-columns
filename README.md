@@ -3,7 +3,7 @@
 [![WordPress 6.9+](https://img.shields.io/badge/WordPress-6.9%2B-21759b.svg)](https://wordpress.org/)
 [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777bb4.svg)](https://www.php.net/)
 
-Displays post, term and user meta as admin fields and/or table columns, with or without coding.
+Manage and display post, term and user meta as admin fields or table columns, with or without coding.
 
 Without coding, define them on **Settings > Fields and Columns**, see [Admin screen](#admin-screen). With code, add a
 `field` or `column` property when **registering** meta or settings with the native WordPress functions. Setting pages

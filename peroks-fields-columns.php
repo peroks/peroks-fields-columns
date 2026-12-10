@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Fields and Columns
- * Description:       Displays post, term and user meta as admin fields and/or table columns, with or without coding.
+ * Description:       Manage and display post, term and user meta as admin fields or table columns, with or without coding.
  * Plugin URI:        https://github.com/peroks/peroks-fields-columns
  * Version:           2.0.0
  * Requires at least: 6.9
