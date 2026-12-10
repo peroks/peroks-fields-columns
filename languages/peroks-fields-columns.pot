@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T21:27:07+00:00\n"
+"POT-Creation-Date: 2026-12-10T21:32:28+00:00\n"
 "Project-Id-Version: Fields and Columns 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/peroks-fields-columns\n"
 "X-Domain: peroks-fields-columns\n"
@@ -16,7 +16,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: peroks-fields-columns.php:3
-#: inc/class-abilities.php:47
+#: inc/class-abilities.php:48
 #: inc/class-admin.php:53
 #: build/admin/index.js:8
 msgid "Fields and Columns"
@@ -42,96 +42,112 @@ msgstr ""
 msgid "https://github.com/peroks"
 msgstr ""
 
-#: inc/class-abilities.php:48
+#: inc/class-abilities.php:49
 msgid "Define the fields and columns of meta keys."
 msgstr ""
 
-#: inc/class-abilities.php:68
+#: inc/class-abilities.php:69
 msgid "List definitions"
 msgstr ""
 
-#: inc/class-abilities.php:69
+#: inc/class-abilities.php:70
 msgid "Lists the defined fields and columns in table order."
 msgstr ""
 
-#: inc/class-abilities.php:75
+#: inc/class-abilities.php:76
 msgid "Get a definition"
 msgstr ""
 
-#: inc/class-abilities.php:76
+#: inc/class-abilities.php:77
 msgid "Gets one defined field or column by its ID."
 msgstr ""
 
-#: inc/class-abilities.php:83
+#: inc/class-abilities.php:84
 msgid "Create a definition"
 msgstr ""
 
-#: inc/class-abilities.php:84
+#: inc/class-abilities.php:85
 msgid "Adds a field and/or a column to a registered meta key, or defines a new meta key."
 msgstr ""
 
-#: inc/class-abilities.php:90
+#: inc/class-abilities.php:91
 msgid "Update a definition"
 msgstr ""
 
-#: inc/class-abilities.php:91
+#: inc/class-abilities.php:92
 msgid "Changes a defined field or column."
 msgstr ""
 
-#: inc/class-abilities.php:98
+#: inc/class-abilities.php:99
 msgid "Delete a definition"
 msgstr ""
 
-#: inc/class-abilities.php:99
+#: inc/class-abilities.php:100
 msgid "Deletes a defined field or column. Stored meta values are kept."
 msgstr ""
 
-#: inc/class-abilities.php:109
+#: inc/class-abilities.php:110
 msgid "List registered meta keys"
 msgstr ""
 
-#: inc/class-abilities.php:110
+#: inc/class-abilities.php:111
 msgid "Lists the meta keys registered by code, for one object type or for all."
 msgstr ""
 
-#: inc/class-abilities.php:117
+#: inc/class-abilities.php:118
 msgid "Get the form data"
 msgstr ""
 
-#: inc/class-abilities.php:118
+#: inc/class-abilities.php:119
 msgid "Gets the field types, post types and taxonomies the definition form needs."
 msgstr ""
 
-#: inc/class-abilities.php:124
+#: inc/class-abilities.php:125
 msgid "Export the definitions"
 msgstr ""
 
-#: inc/class-abilities.php:125
+#: inc/class-abilities.php:126
 msgid "Gets all defined fields and columns as an export that can be imported on another site."
 msgstr ""
 
-#: inc/class-abilities.php:131
+#: inc/class-abilities.php:132
 msgid "Import definitions"
 msgstr ""
 
-#: inc/class-abilities.php:132
+#: inc/class-abilities.php:133
 msgid "Adds the definitions of an export. Definitions with problems are skipped and reported."
 msgstr ""
 
-#: inc/class-abilities.php:138
+#: inc/class-abilities.php:139
 msgid "Get the settings"
 msgstr ""
 
-#: inc/class-abilities.php:139
+#: inc/class-abilities.php:140
 msgid "Gets the general settings."
 msgstr ""
 
-#: inc/class-abilities.php:145
+#: inc/class-abilities.php:146
 msgid "Update the settings"
 msgstr ""
 
-#: inc/class-abilities.php:146
+#: inc/class-abilities.php:147
 msgid "Changes the general settings. A setting that is left out keeps its value."
+msgstr ""
+
+#: inc/class-abilities.php:192
+msgid "The plugin version that saved the definition. The plugin sets it, whatever the input says."
+msgstr ""
+
+#: inc/class-abilities.php:215
+msgid "Whether the value is available in the REST API. Post meta has it by default, term and user meta does not."
+msgstr ""
+
+#: inc/class-abilities.php:416
+msgid "Whether the definitions and settings are deleted when the plugin is deleted."
+msgstr ""
+
+#: inc/class-abilities.php:440
+msgid "The version of the plugin that made the export. It is only information."
 msgstr ""
 
 #: inc/class-base-sections.php:90
@@ -385,22 +401,6 @@ msgstr ""
 #: inc/class-render.php:1362
 #: build/editor/focalpoint-field/index.js:1
 msgid "Select media to set a focal point."
-msgstr ""
-
-#: inc/class-schemas.php:32
-msgid "The plugin version that saved the definition. The plugin sets it, whatever the input says."
-msgstr ""
-
-#: inc/class-schemas.php:55
-msgid "Whether the value is available in the REST API. Post meta has it by default, term and user meta does not."
-msgstr ""
-
-#: inc/class-schemas.php:256
-msgid "Whether the definitions and settings are deleted when the plugin is deleted."
-msgstr ""
-
-#: inc/class-schemas.php:280
-msgid "The version of the plugin that made the export. It is only information."
 msgstr ""
 
 #: inc/class-utils.php:432

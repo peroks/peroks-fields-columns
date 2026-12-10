@@ -90,7 +90,6 @@ class Plugin {
 			__NAMESPACE__ . '\\Definitions'    => static::path( 'inc/class-definitions.php' ),
 			__NAMESPACE__ . '\\Field_Types'    => static::path( 'inc/class-field-types.php' ),
 			__NAMESPACE__ . '\\Sanitizers'     => static::path( 'inc/class-sanitizers.php' ),
-			__NAMESPACE__ . '\\Schemas'        => static::path( 'inc/class-schemas.php' ),
 			__NAMESPACE__ . '\\Validator'      => static::path( 'inc/class-validator.php' ),
 			__NAMESPACE__ . '\\Registry'       => static::path( 'inc/class-registry.php' ),
 
