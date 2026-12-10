@@ -76,12 +76,13 @@ class Admin {
 		$asset_path = Plugin::path( 'build/admin/index.asset.php' );
 
 		if ( $hook === $this->hook && file_exists( $asset_path ) ) {
-			$handle = 'peroks-fields-columns';
-			$asset  = require $asset_path;
+			$handle     = 'peroks-fields-columns-admin';
+			$style_url  = Plugin::url( 'build/admin/style-index.css' );
+			$script_url = Plugin::url( 'build/admin/index.js' );
+			$asset      = require $asset_path;
 
-			wp_enqueue_style( $handle, Plugin::url( 'build/admin/style-index.css' ), [ 'wp-components' ], $asset['version'] );
-			wp_style_add_data( $handle, 'rtl', 'replace' );
-			wp_enqueue_script( $handle, Plugin::url( 'build/admin/index.js' ), $asset['dependencies'], $asset['version'], [ 'strategy' => 'defer' ] );
+			wp_enqueue_style( $handle, $style_url, [ 'wp-components' ], $asset['version'] );
+			wp_enqueue_script( $handle, $script_url, $asset['dependencies'], $asset['version'], [ 'strategy' => 'defer' ] );
 			wp_set_script_translations( $handle, 'peroks-fields-columns' );
 		}
 	}
