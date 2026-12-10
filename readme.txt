@@ -89,10 +89,12 @@ A post, term or user meta field is only shown to a user who may edit it. For a m
 
 == Screenshots ==
 
-1. Post fields in the block editor: text, media with a focal point, checkboxes and a color palette.
-2. A settings page in the classic admin: text, email, password, color, date, time, radio, number and toggle fields.
-3. A category edit screen in the classic admin: rich text, media with a focal point, a color palette and checkboxes.
-4. Sortable columns in the post list table.
+1. Settings > Fields and Columns: the fields and columns defined for post, term and user meta.
+2. Editing a definition: the meta key, the field type and the column in the list table.
+3. Post fields in the block editor: text, media with a focal point, checkboxes and a color palette.
+4. A settings page in the classic admin: text, email, password, color, date, time, radio, number and toggle fields.
+5. A category edit screen in the classic admin: rich text, media with a focal point, a color palette and checkboxes.
+6. Sortable columns in the post list table.
 
 == Changelog ==
 
