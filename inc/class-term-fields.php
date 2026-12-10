@@ -316,7 +316,7 @@ class Term_Fields extends Base_Sections {
 		if ( 'edit-tags' === $this->screen->base ) {
 			foreach ( static::group_by_section( $this->fields ) as $section_key => $section_args ) {
 				add_action( "{$this->screen->taxonomy}_add_form_fields", function () use ( $section_key, $section_args ): void {
-					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where the markup is built, see Render.
 					echo static::render_add_term_section_fields( (string) $section_key, $section_args );
 				}, $section_args['priority'] ?? 10 );
 			}
@@ -344,7 +344,7 @@ class Term_Fields extends Base_Sections {
 		if ( 'term' === $this->screen->base ) {
 			foreach ( static::group_by_section( $this->fields ) as $section_key => $section_args ) {
 				add_action( "{$this->screen->taxonomy}_edit_form_fields", function ( WP_Term $term ) use ( $section_key, $section_args ): void {
-					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where the markup is built, see Render.
 					echo static::render_edit_term_section_fields( (string) $section_key, $section_args, $term->term_id );
 				}, $section_args['priority'] ?? 10 );
 			}
@@ -359,7 +359,7 @@ class Term_Fields extends Base_Sections {
 		add_filter( "manage_{$this->screen->id}_columns", function ( array $column_names ) {
 			foreach ( $this->columns as $meta_key => $meta_args ) {
 				$name   = Utils::get_column_name( $meta_args );
-				$column = [ $meta_key => $name ];
+				$column = [ $meta_key => esc_html( $name ) ];
 				Utils::insert_column( $column_names, $column, $meta_args );
 			}
 			return $column_names;
@@ -421,7 +421,7 @@ class Term_Fields extends Base_Sections {
 					false,
 					$column_name,
 					// Translators: %s: column name.
-					sprintf( __( 'Table ordered by %s.', 'peroks-fields-columns' ), $column_name ),
+					sprintf( __( 'Table ordered by %s.', 'peroks-fields-columns' ), esc_html( $column_name ) ),
 				];
 			}
 			return $sortable;
@@ -558,7 +558,8 @@ class Term_Fields extends Base_Sections {
 		$is_field = fn( array $args, int|string $key ): bool => static::can_edit_field( (string) $key, $args, $term_id );
 		$fields   = array_filter( $this->fields, $is_field, ARRAY_FILTER_USE_BOTH );
 
-		// Get submitted values and filter to only registered meta keys.
+		// Get submitted values and filter to only the fields above. The hooks that call this verify the nonce, see
+		// init_fields().
 		$values = filter_input_array( INPUT_POST );
 		$values = is_array( $values ) ? array_intersect_key( $values, $fields ) : [];
 
