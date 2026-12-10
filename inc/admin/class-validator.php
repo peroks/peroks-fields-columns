@@ -172,7 +172,7 @@ class Validator {
 
 			// The meta key column of the meta tables holds 255 characters, and a longer key is cut short or refused.
 			if ( strlen( $key ) > 255 ) {
-				$problems[] = __( 'The meta key can have 255 characters at most.', 'peroks-fields-columns' );
+				$problems[] = __( 'The meta key can have at most 255 characters.', 'peroks-fields-columns' );
 			}
 
 			if ( 'user' === $object_type && $this->is_core_user_key( $key ) ) {
@@ -197,8 +197,8 @@ class Validator {
 			$rejected   = array_diff( $types, $field_type['types'] ?? $types );
 
 			if ( $rejected ) {
-				/* translators: 1: a field type name, 2: a meta type like string or integer. */
-				$problems[] = sprintf( __( 'The field type "%1$s" cannot store the registered meta type "%2$s".', 'peroks-fields-columns' ), $field_type['label'], join( ', ', $rejected ) );
+				/* translators: 1: a field type name, 2: a value type like string or integer. */
+				$problems[] = sprintf( __( 'The field type "%1$s" cannot store the registered value type "%2$s".', 'peroks-fields-columns' ), $field_type['label'], join( ', ', $rejected ) );
 			}
 		}
 
@@ -275,7 +275,7 @@ class Validator {
 		$show_in_rest = rest_sanitize_boolean( $meta['show_in_rest'] ?? $is_post );
 
 		if ( ! in_array( $type, Definitions::META_TYPES, true ) ) {
-			$problems[] = __( 'Choose a meta type.', 'peroks-fields-columns' );
+			$problems[] = __( 'Choose a value type.', 'peroks-fields-columns' );
 			return [
 				'type'         => 'string',
 				'default'      => null,
@@ -324,12 +324,12 @@ class Validator {
 
 		if ( ! Field_Types::supports_object( $field_type, $object_type ) ) {
 			/* translators: %s: a field type name. */
-			$problems[] = sprintf( __( 'The field type "%s" cannot be used for this object type.', 'peroks-fields-columns' ), $field_type['label'] );
+			$problems[] = sprintf( __( 'The field type "%s" cannot be used for this kind of meta.', 'peroks-fields-columns' ), $field_type['label'] );
 		}
 
 		if ( $meta && ! in_array( $meta['type'], $field_type['types'], true ) ) {
-			/* translators: 1: a field type name, 2: a meta type like string or integer. */
-			$problems[] = sprintf( __( 'The field type "%1$s" cannot store the meta type "%2$s".', 'peroks-fields-columns' ), $field_type['label'], $meta['type'] );
+			/* translators: 1: a field type name, 2: a value type like string or integer. */
+			$problems[] = sprintf( __( 'The field type "%1$s" cannot store the value type "%2$s".', 'peroks-fields-columns' ), $field_type['label'], $meta['type'] );
 		}
 
 		return [

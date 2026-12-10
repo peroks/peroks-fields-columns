@@ -3,12 +3,11 @@
 [![WordPress 6.9+](https://img.shields.io/badge/WordPress-6.9%2B-21759b.svg)](https://wordpress.org/)
 [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777bb4.svg)](https://www.php.net/)
 
-This plugin generates admin page **fields** and admin table **columns** from registered **post meta**, **term meta**,
-**user meta** and **settings** in WordPress. All you need to do is to add a `field` or `column` property when
-**registering** meta or settings with the native WordPress functions.
+Displays post, term and user meta as admin fields and/or table columns, with or without coding.
 
-You can also add them from the admin without code: **Settings > Fields and Columns** defines fields and columns for
-post, term and user meta. See [Admin screen](#admin-screen).
+Without coding, define them on **Settings > Fields and Columns**, see [Admin screen](#admin-screen). With code, add a
+`field` or `column` property when **registering** meta or settings with the native WordPress functions. Setting pages
+and setting fields are made in code.
 
 See [CHANGELOG.md](CHANGELOG.md) for release history.
 

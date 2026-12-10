@@ -211,7 +211,7 @@ class Abilities {
 						'default'      => [ 'type' => [ 'string', 'number', 'boolean', 'null' ] ],
 						'show_in_rest' => [
 							'type'        => 'boolean',
-							'description' => __( 'Whether the value is available in the REST API. Post meta has it by default, term and user meta does not.', 'peroks-fields-columns' ),
+							'description' => __( 'Whether the value is available in the REST API. Post meta has it by default, term and user meta do not.', 'peroks-fields-columns' ),
 						],
 					],
 				],

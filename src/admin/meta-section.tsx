@@ -104,7 +104,7 @@ export function MetaSection(props: MetaSectionProps) {
 						{draft.id
 							? __('The key cannot be changed after it is created.', 'peroks-fields-columns')
 							: __(
-									'Lowercase letters, digits, hyphens and underscores. Do not start with an underscore, WordPress hides such keys. It cannot be changed after it is created.',
+									'Lowercase letters, digits, hyphens and underscores. Do not start with an underscore: WordPress hides such keys. It cannot be changed after it is created.',
 									'peroks-fields-columns'
 								)}
 					</p>
@@ -128,7 +128,7 @@ export function MetaSection(props: MetaSectionProps) {
 							onChange={(event) => update({ label: event.target.value, labelTouched: true })}
 						/>
 						<p className="description">
-							{__('Names the definition in the table, and the field.', 'peroks-fields-columns')}
+							{__('Names the definition in the table and the field.', 'peroks-fields-columns')}
 						</p>
 					</Row>
 					<Row label={__('Value type', 'peroks-fields-columns')} htmlFor="peroks-fields-columns-type">

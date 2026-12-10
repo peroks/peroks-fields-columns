@@ -1,7 +1,7 @@
 # Fields and Columns
 
-WordPress plugin generating admin fields and list table columns from a `field` or `column` key on registered meta and
-settings, and from definitions made on its admin screen (Settings > Fields and Columns). Namespace
+WordPress plugin that displays post, term and user meta as admin fields and/or table columns, with or without coding:
+from a `field` or `column` key on registered meta and settings, or from definitions made on its admin screen. Namespace
 `Peroks\Fields_Columns`, text domain `peroks-fields-columns`, prefix `peroks_fields_columns`. PHP 8.2+, WordPress 6.9+
 (Abilities API). See README.md for the public API and the architecture.
 

@@ -88,7 +88,10 @@ export function FieldSection(props: FieldSectionProps) {
 						</select>
 						{!fieldTypes.length && (
 							<p className="peroks-fields-columns-warning">
-								{__('No field type can store the type of this meta key.', 'peroks-fields-columns')}
+								{__(
+									'No field type can store the value type of this meta key.',
+									'peroks-fields-columns'
+								)}
 							</p>
 						)}
 					</Row>

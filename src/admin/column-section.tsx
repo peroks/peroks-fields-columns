@@ -50,7 +50,7 @@ export function ColumnSection(props: ColumnSectionProps) {
 						/>
 						<p className="description">
 							{__(
-								'A number, "before date" or "after title". Empty puts it in the middle.',
+								'A number, "before date" or "after title". Empty puts it at the end.',
 								'peroks-fields-columns'
 							)}
 						</p>

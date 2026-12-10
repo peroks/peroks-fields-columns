@@ -8,11 +8,11 @@ Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Adds fields and table columns to post, term and user meta from the WordPress admin, without code, or from code.
+Displays post, term and user meta as admin fields and/or table columns, with or without coding.
 
 == Description ==
 
-This plugin adds **fields** and table **columns** to **post meta**, **term meta** and **user meta** without writing any code. Go to **Settings > Fields and Columns** and use **Add new**. A definition either
+Without coding, go to **Settings > Fields and Columns** and use **Add new**. A definition either
 
 * **uses a meta key that is already registered** by core, a plugin or your theme: the field and/or column is added, and the registration keeps its own type, sanitizing and permissions, or
 * **defines a new meta key**: the label, value type and default value are set here, and the plugin registers the key with a sanitize callback and a permission check that match the field type.
@@ -21,7 +21,7 @@ Fields and columns apply to the post types or taxonomies you choose, or to all o
 
 = For developers =
 
-The plugin also generates admin page **fields** and admin table **columns** from registered **post meta**, **term meta**, **user meta** and **settings** in WordPress. All you need to do is add a `field` or `column` property when **registering** meta or settings with the native WordPress functions.
+With code, all you need to do is add a `field` or `column` property when **registering** post, term or user meta or settings with the native WordPress functions.
 
 `
 register_post_meta( 'post', 'my_subtitle', [

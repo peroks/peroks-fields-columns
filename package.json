@@ -1,6 +1,6 @@
 {
 	"name": "@peroks/fields-columns",
-	"description": "Adds fields and table columns to post, term and user meta from the WordPress admin, without code, or from code.",
+	"description": "Displays post, term and user meta as admin fields and/or table columns, with or without coding.",
 	"license": "GPL-2.0-or-later",
 	"author": {
 		"name": "Peroks",

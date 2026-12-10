@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T21:44:15+00:00\n"
+"POT-Creation-Date: 2026-12-10T22:44:46+00:00\n"
 "Project-Id-Version: Fields and Columns 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/peroks-fields-columns\n"
 "X-Domain: peroks-fields-columns\n"
@@ -29,7 +29,7 @@ msgstr ""
 
 #. Description of the plugin
 #: peroks-fields-columns.php:4
-msgid "Adds fields and table columns to post, term and user meta from the WordPress admin, without code, or from code."
+msgid "Displays post, term and user meta as admin fields and/or table columns, with or without coding."
 msgstr ""
 
 #. Author of the plugin
@@ -139,7 +139,7 @@ msgid "The plugin version that saved the definition. The plugin sets it, whateve
 msgstr ""
 
 #: inc/admin/class-abilities.php:214
-msgid "Whether the value is available in the REST API. Post meta has it by default, term and user meta does not."
+msgid "Whether the value is available in the REST API. Post meta has it by default, term and user meta do not."
 msgstr ""
 
 #: inc/admin/class-abilities.php:415
@@ -335,7 +335,7 @@ msgid "Use lowercase letters, digits, hyphens and underscores in the meta key, a
 msgstr ""
 
 #: inc/admin/class-validator.php:175
-msgid "The meta key can have 255 characters at most."
+msgid "The meta key can have at most 255 characters."
 msgstr ""
 
 #: inc/admin/class-validator.php:179
@@ -354,10 +354,10 @@ msgstr ""
 msgid "This meta key is not registered."
 msgstr ""
 
-#. translators: 1: a field type name, 2: a meta type like string or integer.
+#. translators: 1: a field type name, 2: a value type like string or integer.
 #: inc/admin/class-validator.php:201
 #, php-format
-msgid "The field type \"%1$s\" cannot store the registered meta type \"%2$s\"."
+msgid "The field type \"%1$s\" cannot store the registered value type \"%2$s\"."
 msgstr ""
 
 #: inc/admin/class-validator.php:211
@@ -365,7 +365,7 @@ msgid "There is already a definition for this meta key."
 msgstr ""
 
 #: inc/admin/class-validator.php:278
-msgid "Choose a meta type."
+msgid "Choose a value type."
 msgstr ""
 
 #: inc/admin/class-validator.php:321
@@ -375,13 +375,13 @@ msgstr ""
 #. translators: %s: a field type name.
 #: inc/admin/class-validator.php:327
 #, php-format
-msgid "The field type \"%s\" cannot be used for this object type."
+msgid "The field type \"%s\" cannot be used for this kind of meta."
 msgstr ""
 
-#. translators: 1: a field type name, 2: a meta type like string or integer.
+#. translators: 1: a field type name, 2: a value type like string or integer.
 #: inc/admin/class-validator.php:332
 #, php-format
-msgid "The field type \"%1$s\" cannot store the meta type \"%2$s\"."
+msgid "The field type \"%1$s\" cannot store the value type \"%2$s\"."
 msgstr ""
 
 #. translators: %s: an attribute name like min.
@@ -562,7 +562,7 @@ msgid "Position"
 msgstr ""
 
 #: build/admin/index.js:1
-msgid "A number, \"before date\" or \"after title\". Empty puts it in the middle."
+msgid "A number, \"before date\" or \"after title\". Empty puts it at the end."
 msgstr ""
 
 #: build/admin/index.js:1
@@ -642,7 +642,7 @@ msgid "Field type"
 msgstr ""
 
 #: build/admin/index.js:1
-msgid "No field type can store the type of this meta key."
+msgid "No field type can store the value type of this meta key."
 msgstr ""
 
 #: build/admin/index.js:1
@@ -721,7 +721,7 @@ msgid "The key cannot be changed after it is created."
 msgstr ""
 
 #: build/admin/index.js:1
-msgid "Lowercase letters, digits, hyphens and underscores. Do not start with an underscore, WordPress hides such keys. It cannot be changed after it is created."
+msgid "Lowercase letters, digits, hyphens and underscores. Do not start with an underscore: WordPress hides such keys. It cannot be changed after it is created."
 msgstr ""
 
 #: build/admin/index.js:1
@@ -729,7 +729,7 @@ msgid "This meta key is not registered at the moment."
 msgstr ""
 
 #: build/admin/index.js:1
-msgid "Names the definition in the table, and the field."
+msgid "Names the definition in the table and the field."
 msgstr ""
 
 #: build/admin/index.js:1
