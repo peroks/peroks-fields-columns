@@ -20,8 +20,119 @@ namespace Peroks\Fields_Columns;
 
 defined( 'ABSPATH' ) || exit;
 
-// Require the plugin main class.
-require_once __DIR__ . '/class-plugin.php';
+// Only the first loaded copy of this class is used.
+if ( class_exists( Plugin::class, false ) ) {
+	return;
+}
+
+// Require the singleton trait.
+require_once __DIR__ . '/inc/trait-singleton.php';
+
+/**
+ * The plugin main class.
+ */
+class Plugin {
+	use Singleton;
+
+	/**
+	 * The full path to this file.
+	 *
+	 * @var string The plugin file.
+	 */
+	const FILE = __FILE__;
+
+	/**
+	 * The plugin prefix, Use lowercase and underscores as word separator.
+	 *
+	 * @var string The plugin prefix (underscore).
+	 */
+	const PREFIX = 'peroks_fields_columns';
+
+	/**
+	 * Constructor.
+	 */
+	protected function __construct() {
+		$this->autoload();
+		$this->run();
+	}
+
+	/**
+	 * Registers autoloading.
+	 */
+	protected function autoload(): void {
+		$classes = [
+			// Plugin setup.
+			__NAMESPACE__ . '\\Setup'          => static::path( 'inc/class-setup.php' ),
+
+			// Helpers and utilities.
+			__NAMESPACE__ . '\\Utils'          => static::path( 'inc/class-utils.php' ),
+			__NAMESPACE__ . '\\Convert'        => static::path( 'inc/class-convert.php' ),
+			__NAMESPACE__ . '\\Schema'         => static::path( 'inc/class-schema.php' ),
+
+			// Rendering built-in fields.
+			__NAMESPACE__ . '\\Render'         => static::path( 'inc/class-render.php' ),
+
+			// Abstract base classes for fields and sections.
+			__NAMESPACE__ . '\\Base_Fields'    => static::path( 'inc/class-base-fields.php' ),
+			__NAMESPACE__ . '\\Base_Sections'  => static::path( 'inc/class-base-sections.php' ),
+
+			// Helper class for creating simple setting pages.
+			__NAMESPACE__ . '\\Setting_Pages'  => static::path( 'inc/class-setting-pages.php' ),
+
+			// Setting, user, post and term fields.
+			__NAMESPACE__ . '\\Setting_Fields' => static::path( 'inc/class-setting-fields.php' ),
+			__NAMESPACE__ . '\\User_Fields'    => static::path( 'inc/class-user-fields.php' ),
+			__NAMESPACE__ . '\\Post_Fields'    => static::path( 'inc/class-post-fields.php' ),
+			__NAMESPACE__ . '\\Term_Fields'    => static::path( 'inc/class-term-fields.php' ),
+		];
+
+		spl_autoload_register( function ( $name ) use ( $classes ) {
+			if ( array_key_exists( $name, $classes ) ) {
+				require $classes[ $name ];
+			}
+		} );
+	}
+
+	/**
+	 * Loads and runs the plugin classes.
+	 * You must register your classes for autoloading (above) before you can run them here.
+	 */
+	protected function run(): void {
+		Setup::instance();
+
+		// Initialize fields and columns.
+		if ( is_admin() ) {
+			Setting_Fields::instance();
+			User_Fields::instance();
+			Post_Fields::instance();
+			Term_Fields::instance();
+		}
+	}
+
+	/**
+	 * Gets a full filesystem path from a local path.
+	 *
+	 * @param string $path The local path relative to this plugin's root directory.
+	 *
+	 * @return string The full filesystem path.
+	 */
+	public static function path( string $path = '' ): string {
+		$path = ltrim( trim( $path ), '/' );
+		return plugin_dir_path( self::FILE ) . $path;
+	}
+
+	/**
+	 * Gets the URL to the given local path.
+	 *
+	 * @param string $path The local path relative to this plugin's root directory.
+	 *
+	 * @return string The URL.
+	 */
+	public static function url( string $path = '' ): string {
+		$path = ltrim( trim( $path ), '/' );
+		return plugins_url( $path, self::FILE );
+	}
+}
 
 // Initialize the plugin and notify that it's fully loaded and ready.
 add_action( 'plugins_loaded', function () {
