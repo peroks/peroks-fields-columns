@@ -1,6 +1,6 @@
 {
 	"name": "@peroks/fields-columns",
-	"description": "Generates admin fields and table columns from registered post meta, term meta, user meta and settings.",
+	"description": "Adds fields and table columns to post, term and user meta from the WordPress admin, without code, or from code.",
 	"license": "GPL-2.0-or-later",
 	"author": {
 		"name": "Peroks",
@@ -33,6 +33,7 @@
 		"@wordpress/prettier-config": "~5.3",
 		"@wordpress/scripts": "~37.3",
 		"@wordpress/stylelint-config": "~27.3",
+		"@wordpress/url": "~4.51",
 		"autoprefixer": "~10.7",
 		"clsx": "~2.1",
 		"cssnano": "~6.1",

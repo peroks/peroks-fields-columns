@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T01:40:13+00:00\n"
+"POT-Creation-Date: 2026-12-10T21:27:07+00:00\n"
 "Project-Id-Version: Fields and Columns 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/peroks-fields-columns\n"
 "X-Domain: peroks-fields-columns\n"
@@ -16,6 +16,9 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: peroks-fields-columns.php:3
+#: inc/class-abilities.php:47
+#: inc/class-admin.php:53
+#: build/admin/index.js:8
 msgid "Fields and Columns"
 msgstr ""
 
@@ -26,7 +29,7 @@ msgstr ""
 
 #. Description of the plugin
 #: peroks-fields-columns.php:4
-msgid "Generates admin fields and table columns from registered post meta, term meta, user meta and settings."
+msgid "Adds fields and table columns to post, term and user meta from the WordPress admin, without code, or from code."
 msgstr ""
 
 #. Author of the plugin
@@ -39,40 +42,250 @@ msgstr ""
 msgid "https://github.com/peroks"
 msgstr ""
 
+#: inc/class-abilities.php:48
+msgid "Define the fields and columns of meta keys."
+msgstr ""
+
+#: inc/class-abilities.php:68
+msgid "List definitions"
+msgstr ""
+
+#: inc/class-abilities.php:69
+msgid "Lists the defined fields and columns in table order."
+msgstr ""
+
+#: inc/class-abilities.php:75
+msgid "Get a definition"
+msgstr ""
+
+#: inc/class-abilities.php:76
+msgid "Gets one defined field or column by its ID."
+msgstr ""
+
+#: inc/class-abilities.php:83
+msgid "Create a definition"
+msgstr ""
+
+#: inc/class-abilities.php:84
+msgid "Adds a field and/or a column to a registered meta key, or defines a new meta key."
+msgstr ""
+
+#: inc/class-abilities.php:90
+msgid "Update a definition"
+msgstr ""
+
+#: inc/class-abilities.php:91
+msgid "Changes a defined field or column."
+msgstr ""
+
+#: inc/class-abilities.php:98
+msgid "Delete a definition"
+msgstr ""
+
+#: inc/class-abilities.php:99
+msgid "Deletes a defined field or column. Stored meta values are kept."
+msgstr ""
+
+#: inc/class-abilities.php:109
+msgid "List registered meta keys"
+msgstr ""
+
+#: inc/class-abilities.php:110
+msgid "Lists the meta keys registered by code, for one object type or for all."
+msgstr ""
+
+#: inc/class-abilities.php:117
+msgid "Get the form data"
+msgstr ""
+
+#: inc/class-abilities.php:118
+msgid "Gets the field types, post types and taxonomies the definition form needs."
+msgstr ""
+
+#: inc/class-abilities.php:124
+msgid "Export the definitions"
+msgstr ""
+
+#: inc/class-abilities.php:125
+msgid "Gets all defined fields and columns as an export that can be imported on another site."
+msgstr ""
+
+#: inc/class-abilities.php:131
+msgid "Import definitions"
+msgstr ""
+
+#: inc/class-abilities.php:132
+msgid "Adds the definitions of an export. Definitions with problems are skipped and reported."
+msgstr ""
+
+#: inc/class-abilities.php:138
+msgid "Get the settings"
+msgstr ""
+
+#: inc/class-abilities.php:139
+msgid "Gets the general settings."
+msgstr ""
+
+#: inc/class-abilities.php:145
+msgid "Update the settings"
+msgstr ""
+
+#: inc/class-abilities.php:146
+msgid "Changes the general settings. A setting that is left out keeps its value."
+msgstr ""
+
 #: inc/class-base-sections.php:90
 #: inc/class-setting-fields.php:55
 #: inc/class-setting-pages.php:207
+#: build/admin/index.js:8
 msgid "Settings"
 msgstr ""
 
+#: inc/class-definitions.php:269
+msgid "This is not an export from Fields and Columns."
+msgstr ""
+
+#: inc/class-definitions.php:274
+msgid "This export is from a newer version of Fields and Columns. Update the plugin to import it."
+msgstr ""
+
+#: inc/class-definitions.php:325
+msgid "The object type and the meta key cannot be changed after the definition is created."
+msgstr ""
+
+#: inc/class-definitions.php:383
+msgid "The definition does not exist."
+msgstr ""
+
+#: inc/class-field-types.php:31
 #: inc/class-post-fields.php:78
 #: inc/class-render.php:115
 msgid "Text"
 msgstr ""
 
-#: inc/class-post-fields.php:82
-#: inc/class-render.php:119
-msgid "Telephone"
+#: inc/class-field-types.php:36
+msgid "Text area"
 msgstr ""
 
+#: inc/class-field-types.php:41
 #: inc/class-post-fields.php:86
 #: inc/class-render.php:123
 msgid "Email"
 msgstr ""
 
+#: inc/class-field-types.php:46
 #: inc/class-post-fields.php:90
 #: inc/class-render.php:127
 msgid "URL"
 msgstr ""
 
+#: inc/class-field-types.php:51
+#: inc/class-post-fields.php:82
+#: inc/class-render.php:119
+msgid "Telephone"
+msgstr ""
+
+#: inc/class-field-types.php:56
 #: inc/class-post-fields.php:94
 #: inc/class-render.php:131
 msgid "Password"
 msgstr ""
 
+#: inc/class-field-types.php:60
 #: inc/class-post-fields.php:98
 #: inc/class-render.php:136
 msgid "Number"
+msgstr ""
+
+#: inc/class-field-types.php:69
+msgid "Color"
+msgstr ""
+
+#: inc/class-field-types.php:74
+#: inc/class-post-fields.php:106
+#: inc/class-render.php:145
+msgid "Color palette"
+msgstr ""
+
+#: inc/class-field-types.php:78
+#: inc/class-post-fields.php:110
+#: inc/class-render.php:150
+msgid "Gradient palette"
+msgstr ""
+
+#: inc/class-field-types.php:82
+#: inc/class-post-fields.php:118
+#: inc/class-render.php:160
+msgid "Date"
+msgstr ""
+
+#: inc/class-field-types.php:86
+#: inc/class-post-fields.php:114
+#: inc/class-render.php:155
+msgid "Date and time"
+msgstr ""
+
+#: inc/class-field-types.php:90
+#: inc/class-post-fields.php:122
+#: inc/class-render.php:165
+msgid "Time"
+msgstr ""
+
+#: inc/class-field-types.php:94
+#: inc/class-post-fields.php:130
+#: inc/class-render.php:170
+msgid "Checkbox"
+msgstr ""
+
+#: inc/class-field-types.php:98
+#: inc/class-post-fields.php:126
+#: inc/class-render.php:175
+msgid "Toggle"
+msgstr ""
+
+#: inc/class-field-types.php:102
+msgid "Checkboxes"
+msgstr ""
+
+#: inc/class-field-types.php:107
+#: inc/class-post-fields.php:138
+#: inc/class-render.php:186
+msgid "Radio buttons"
+msgstr ""
+
+#: inc/class-field-types.php:112
+#: inc/class-post-fields.php:142
+#: inc/class-render.php:192
+msgid "Dropdown"
+msgstr ""
+
+#: inc/class-field-types.php:117
+#: inc/class-post-fields.php:158
+#: inc/class-render.php:215
+msgid "List"
+msgstr ""
+
+#: inc/class-field-types.php:121
+#: inc/class-post-fields.php:150
+#: inc/class-render.php:197
+msgid "Post selector"
+msgstr ""
+
+#: inc/class-field-types.php:126
+#: inc/class-post-fields.php:146
+#: inc/class-render.php:201
+msgid "Post picker"
+msgstr ""
+
+#: inc/class-field-types.php:131
+#: inc/class-post-fields.php:162
+#: inc/class-render.php:220
+msgid "Media"
+msgstr ""
+
+#: inc/class-field-types.php:136
+#: inc/class-render.php:210
+msgid "Rich text"
 msgstr ""
 
 #: inc/class-post-fields.php:102
@@ -80,79 +293,14 @@ msgstr ""
 msgid "Color picker"
 msgstr ""
 
-#: inc/class-post-fields.php:106
-#: inc/class-render.php:145
-msgid "Color palette"
-msgstr ""
-
-#: inc/class-post-fields.php:110
-#: inc/class-render.php:150
-msgid "Gradient palette"
-msgstr ""
-
-#: inc/class-post-fields.php:114
-#: inc/class-render.php:155
-msgid "Date and time"
-msgstr ""
-
-#: inc/class-post-fields.php:118
-#: inc/class-render.php:160
-msgid "Date"
-msgstr ""
-
-#: inc/class-post-fields.php:122
-#: inc/class-render.php:165
-msgid "Time"
-msgstr ""
-
-#: inc/class-post-fields.php:126
-#: inc/class-render.php:175
-msgid "Toggle"
-msgstr ""
-
-#: inc/class-post-fields.php:130
-#: inc/class-render.php:170
-msgid "Checkbox"
-msgstr ""
-
 #: inc/class-post-fields.php:134
 #: inc/class-render.php:180
 msgid "Multibox"
 msgstr ""
 
-#: inc/class-post-fields.php:138
-#: inc/class-render.php:186
-msgid "Radio buttons"
-msgstr ""
-
-#: inc/class-post-fields.php:142
-#: inc/class-render.php:192
-msgid "Dropdown"
-msgstr ""
-
-#: inc/class-post-fields.php:146
-#: inc/class-render.php:201
-msgid "Post picker"
-msgstr ""
-
-#: inc/class-post-fields.php:150
-#: inc/class-render.php:197
-msgid "Post selector"
-msgstr ""
-
 #: inc/class-post-fields.php:154
 #: inc/class-render.php:206
 msgid "Textarea"
-msgstr ""
-
-#: inc/class-post-fields.php:158
-#: inc/class-render.php:215
-msgid "List"
-msgstr ""
-
-#: inc/class-post-fields.php:162
-#: inc/class-render.php:220
-msgid "Media"
 msgstr ""
 
 #: inc/class-post-fields.php:167
@@ -166,10 +314,6 @@ msgstr ""
 #: inc/class-user-fields.php:298
 #, php-format
 msgid "Table ordered by %s."
-msgstr ""
-
-#: inc/class-render.php:210
-msgid "Rich text"
 msgstr ""
 
 #: inc/class-render.php:407
@@ -207,6 +351,7 @@ msgid "Paste or type URL"
 msgstr ""
 
 #: inc/class-render.php:1250
+#: build/admin/index.js:5
 msgid "Apply"
 msgstr ""
 
@@ -232,6 +377,7 @@ msgid "Replace"
 msgstr ""
 
 #: inc/class-render.php:1298
+#: build/admin/index.js:1
 #: build/editor/media-field/index.js:1
 msgid "Remove"
 msgstr ""
@@ -239,6 +385,22 @@ msgstr ""
 #: inc/class-render.php:1362
 #: build/editor/focalpoint-field/index.js:1
 msgid "Select media to set a focal point."
+msgstr ""
+
+#: inc/class-schemas.php:32
+msgid "The plugin version that saved the definition. The plugin sets it, whatever the input says."
+msgstr ""
+
+#: inc/class-schemas.php:55
+msgid "Whether the value is available in the REST API. Post meta has it by default, term and user meta does not."
+msgstr ""
+
+#: inc/class-schemas.php:256
+msgid "Whether the definitions and settings are deleted when the plugin is deleted."
+msgstr ""
+
+#: inc/class-schemas.php:280
+msgid "The version of the plugin that made the export. It is only information."
 msgstr ""
 
 #: inc/class-utils.php:432
@@ -263,11 +425,642 @@ msgid "Custom"
 msgstr ""
 
 #: inc/class-utils.php:530
+#: build/admin/index.js:1
+#: build/admin/index.js:7
 msgid "Yes"
 msgstr ""
 
 #: inc/class-utils.php:530
+#: build/admin/index.js:1
 msgid "No"
+msgstr ""
+
+#: inc/class-validator.php:45
+msgid "Choose post, term or user meta."
+msgstr ""
+
+#: inc/class-validator.php:49
+msgid "Add a field, a column or both."
+msgstr ""
+
+#: inc/class-validator.php:59
+msgid "The default value"
+msgstr ""
+
+#: inc/class-validator.php:112
+msgid "The default value is not valid for this field type."
+msgstr ""
+
+#. translators: %s: a post type or taxonomy name.
+#: inc/class-validator.php:136
+#: inc/class-validator.php:375
+#, php-format
+msgid "\"%s\" does not exist."
+msgstr ""
+
+#: inc/class-validator.php:160
+msgid "The meta key is required."
+msgstr ""
+
+#: inc/class-validator.php:168
+msgid "Use lowercase letters, digits, hyphens and underscores in the meta key, and do not start with an underscore."
+msgstr ""
+
+#: inc/class-validator.php:173
+msgid "The meta key can have 255 characters at most."
+msgstr ""
+
+#: inc/class-validator.php:177
+msgid "This meta key is used by WordPress and cannot be defined here."
+msgstr ""
+
+#: inc/class-validator.php:181
+msgid "This meta key is already registered by code. Choose it from the registered meta keys instead."
+msgstr ""
+
+#: inc/class-validator.php:185
+msgid "The label is required."
+msgstr ""
+
+#: inc/class-validator.php:191
+msgid "This meta key is not registered."
+msgstr ""
+
+#. translators: 1: a field type name, 2: a meta type like string or integer.
+#: inc/class-validator.php:199
+#, php-format
+msgid "The field type \"%1$s\" cannot store the registered meta type \"%2$s\"."
+msgstr ""
+
+#: inc/class-validator.php:208
+msgid "There is already a definition for this meta key."
+msgstr ""
+
+#: inc/class-validator.php:275
+msgid "Choose a meta type."
+msgstr ""
+
+#: inc/class-validator.php:318
+msgid "Choose a field type."
+msgstr ""
+
+#. translators: %s: a field type name.
+#: inc/class-validator.php:324
+#, php-format
+msgid "The field type \"%s\" cannot be used for this object type."
+msgstr ""
+
+#. translators: 1: a field type name, 2: a meta type like string or integer.
+#: inc/class-validator.php:329
+#, php-format
+msgid "The field type \"%1$s\" cannot store the meta type \"%2$s\"."
+msgstr ""
+
+#. translators: %s: an attribute name like min.
+#: inc/class-validator.php:367
+#, php-format
+msgid "The value of \"%s\" is not valid."
+msgstr ""
+
+#. translators: %s: an option value.
+#: inc/class-validator.php:408
+#, php-format
+msgid "The option value \"%s\" must be a whole number."
+msgstr ""
+
+#. translators: %s: an option value.
+#: inc/class-validator.php:413
+#, php-format
+msgid "The option value \"%s\" is used twice."
+msgstr ""
+
+#: inc/class-validator.php:423
+msgid "Add at least one option with a value and a label."
+msgstr ""
+
+#: inc/class-validator.php:453
+msgid "Use a number, \"before <column>\" or \"after <column>\" as the column position."
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Unknown error"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "(required)"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Column settings"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Show column"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Show a column in the list table"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Column name"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Position"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "A number, \"before date\" or \"after title\". Empty puts it in the middle."
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Options"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Column options"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Sortable"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Searchable"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Hidden by default"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Accepted file types"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Alpha channel"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Maximum"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Minimum"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Placeholder"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Post type"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Rows"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Step"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Field settings"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Show field"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Show a field on the edit screen"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "The block editor needs the meta key in the REST API to show a field."
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "This registration already defines a field in code. The field here replaces it."
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Field type"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "No field type can store the type of this meta key."
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Priority"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Lower numbers come first."
+msgstr ""
+
+#: build/admin/index.js:1
+#: build/editor/dropdown-field/index.js:1
+msgid "Default"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Value"
+msgstr ""
+
+#: build/admin/index.js:1
+#: build/admin/index.js:5
+msgid "Label"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Add option"
+msgstr ""
+
+#: build/admin/index.js:1
+#: build/admin/index.js:4
+msgid "Post meta"
+msgstr ""
+
+#: build/admin/index.js:1
+#: build/admin/index.js:4
+msgid "Term meta"
+msgstr ""
+
+#: build/admin/index.js:1
+#: build/admin/index.js:4
+msgid "User meta"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Post meta settings"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Term meta settings"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "User meta settings"
+msgstr ""
+
+#: build/admin/index.js:1
+#: build/admin/index.js:4
+msgid "All post types"
+msgstr ""
+
+#: build/admin/index.js:1
+#: build/admin/index.js:4
+msgid "All taxonomies"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Meta type"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Meta key"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "The key cannot be changed after it is created."
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Lowercase letters, digits, hyphens and underscores. Do not start with an underscore, WordPress hides such keys. It cannot be changed after it is created."
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "This meta key is not registered at the moment."
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Names the definition in the table, and the field."
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Value type"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Default value"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "None"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Description"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "REST API"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Show in the REST API"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Needed by the block editor. Anyone who can read the post can read the value."
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Anyone who can read the term or user can read the value."
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "The registration has no label, so the field would have none."
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Post types"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Taxonomies"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Leave all unchecked for every post type."
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Leave all unchecked for every taxonomy."
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Edit field and column"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Add field and column"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Saved."
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Created."
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Leave without saving? Your changes will be lost."
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "← All fields and columns"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Save changes"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "Create"
+msgstr ""
+
+#: build/admin/index.js:1
+#: build/admin/index.js:4
+msgid "Delete this definition? Meta values that are already stored are kept."
+msgstr ""
+
+#: build/admin/index.js:1
+#: build/admin/index.js:5
+msgid "Deleted."
+msgstr ""
+
+#. translators: %s: the meta key of the definition.
+#: build/admin/index.js:2
+#, js-format
+msgid "Delete %s"
+msgstr ""
+
+#. translators: %d: the number of imported definitions.
+#: build/admin/index.js:3
+#, js-format
+msgid "%d definition imported."
+msgid_plural "%d definitions imported."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: a meta key, 2: why it was skipped.
+#: build/admin/index.js:4
+#, js-format
+msgid "Skipped \"%1$s\": %2$s"
+msgstr ""
+
+#: build/admin/index.js:4
+msgid "Not valid JSON."
+msgstr ""
+
+#: build/admin/index.js:4
+msgid "Export"
+msgstr ""
+
+#: build/admin/index.js:4
+msgid "Definitions"
+msgstr ""
+
+#: build/admin/index.js:4
+msgid "Copied to the clipboard."
+msgstr ""
+
+#: build/admin/index.js:4
+msgid "Could not copy. Select the text and copy it yourself."
+msgstr ""
+
+#: build/admin/index.js:4
+msgid "Copy"
+msgstr ""
+
+#: build/admin/index.js:4
+msgid "Download as a file"
+msgstr ""
+
+#: build/admin/index.js:4
+msgid "There are no definitions to export."
+msgstr ""
+
+#: build/admin/index.js:4
+msgid "All fields and columns defined here, as JSON."
+msgstr ""
+
+#: build/admin/index.js:4
+msgid "Import"
+msgstr ""
+
+#: build/admin/index.js:4
+msgid "Paste"
+msgstr ""
+
+#: build/admin/index.js:4
+msgid "Adds the definitions of an export. Those with problems, such as a meta key that is already defined, are skipped and listed."
+msgstr ""
+
+#: build/admin/index.js:4
+msgid "File"
+msgstr ""
+
+#. translators: %d: the number of definitions.
+#: build/admin/index.js:5
+#, js-format
+msgid "Delete %d definitions? Meta values that are already stored are kept."
+msgstr ""
+
+#: build/admin/index.js:5
+msgid "Add new"
+msgstr ""
+
+#: build/admin/index.js:5
+msgid "Meta key for the new definition"
+msgstr ""
+
+#: build/admin/index.js:5
+msgid "Create new meta key"
+msgstr ""
+
+#: build/admin/index.js:5
+msgid "field in code"
+msgstr ""
+
+#: build/admin/index.js:5
+msgid "All"
+msgstr ""
+
+#: build/admin/index.js:5
+msgid "Bulk actions"
+msgstr ""
+
+#: build/admin/index.js:5
+#: build/admin/index.js:7
+msgid "Delete"
+msgstr ""
+
+#: build/admin/index.js:5
+msgid "Search fields and columns"
+msgstr ""
+
+#: build/admin/index.js:5
+#: build/editor/post-picker-field/index.js:1
+msgid "Search"
+msgstr ""
+
+#: build/admin/index.js:5
+msgid "Select all"
+msgstr ""
+
+#: build/admin/index.js:5
+#: build/admin/index.js:7
+msgid "Key"
+msgstr ""
+
+#: build/admin/index.js:5
+#: build/admin/index.js:7
+msgid "Meta"
+msgstr ""
+
+#: build/admin/index.js:5
+#: build/admin/index.js:7
+msgid "Field"
+msgstr ""
+
+#: build/admin/index.js:5
+#: build/admin/index.js:7
+msgid "Column"
+msgstr ""
+
+#: build/admin/index.js:5
+msgid "No definitions match."
+msgstr ""
+
+#: build/admin/index.js:5
+msgid "No fields or columns yet. Use Add new to define the first one."
+msgstr ""
+
+#: build/admin/index.js:5
+msgid "sortable"
+msgstr ""
+
+#: build/admin/index.js:5
+msgid "searchable"
+msgstr ""
+
+#: build/admin/index.js:5
+msgid "hidden"
+msgstr ""
+
+#. translators: %s: the label of a definition.
+#: build/admin/index.js:6
+#, js-format
+msgid "Select %s"
+msgstr ""
+
+#: build/admin/index.js:6
+msgid "Edit"
+msgstr ""
+
+#. translators: %s: the label of the definition that is copied.
+#: build/admin/index.js:7
+#, js-format
+msgid "%s (copy)"
+msgstr ""
+
+#: build/admin/index.js:7
+msgid "Duplicate"
+msgstr ""
+
+#: build/admin/index.js:7
+msgid "Show more details"
+msgstr ""
+
+#. translators: %s: the number of definitions.
+#: build/admin/index.js:8
+#, js-format
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/index.js:8
+msgid "Settings saved."
+msgstr ""
+
+#: build/admin/index.js:8
+msgid "Uninstall"
+msgstr ""
+
+#: build/admin/index.js:8
+msgid "Delete data"
+msgstr ""
+
+#: build/admin/index.js:8
+msgid "Delete the definitions and settings when the plugin is deleted"
+msgstr ""
+
+#: build/admin/index.js:8
+msgid "Meta values that are already stored are kept."
+msgstr ""
+
+#: build/admin/index.js:8
+msgid "Save settings"
+msgstr ""
+
+#: build/admin/index.js:8
+msgid "Fields and columns"
+msgstr ""
+
+#: build/admin/index.js:8
+msgid "Import / export"
+msgstr ""
+
+#: build/admin/index.js:8
+msgid "Sections"
 msgstr ""
 
 #: build/classic/color-field-control/index.js:1
@@ -296,14 +1089,6 @@ msgstr ""
 msgid "Hide password"
 msgstr ""
 
-#: build/editor/dropdown-field/index.js:1
-msgid "Default"
-msgstr ""
-
 #: build/editor/focalpoint-field/index.js:1
 msgid "Select a featured image to set a focal point."
-msgstr ""
-
-#: build/editor/post-picker-field/index.js:1
-msgid "Search"
 msgstr ""

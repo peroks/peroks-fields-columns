@@ -1,16 +1,20 @@
 # Fields and Columns
 
-[![WordPress 6.6+](https://img.shields.io/badge/WordPress-6.6%2B-21759b.svg)](https://wordpress.org/)
+[![WordPress 6.9+](https://img.shields.io/badge/WordPress-6.9%2B-21759b.svg)](https://wordpress.org/)
 [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777bb4.svg)](https://www.php.net/)
 
 This plugin generates admin page **fields** and admin table **columns** from registered **post meta**, **term meta**,
 **user meta** and **settings** in WordPress. All you need to do is to add a `field` or `column` property when
 **registering** meta or settings with the native WordPress functions.
 
+You can also add them from the admin without code: **Settings > Fields and Columns** defines fields and columns for
+post, term and user meta. See [Admin screen](#admin-screen).
+
 See [CHANGELOG.md](CHANGELOG.md) for release history.
 
 ## Contents
 
+- [Admin screen](#admin-screen)
 - [Reason Why](#reason-why)
 - [Fields](#fields)
 - [Columns](#columns)
@@ -19,6 +23,34 @@ See [CHANGELOG.md](CHANGELOG.md) for release history.
 - [Build](#build)
 - [Releases](#releases)
 - [Architecture](#architecture)
+
+## Admin screen
+
+Go to **Settings > Fields and Columns** and use **Add new**. The menu next to the button chooses what to add: a meta key
+that is already registered, or **Create new meta key**. A definition either
+
+- **uses a meta key that is already registered** (by core, a plugin or the theme): the field and/or column is added, and
+  the registration keeps its own type, sanitizing and permissions, or
+- **defines a new meta key**: the label, type and default are set here, and the plugin registers the key with a sanitize
+  callback and a permission check that match the field type.
+
+The screen handles post, term and user meta. Settings pages and setting fields are made in code, see
+[Setting pages](#setting-pages).
+
+- Fields and columns apply to the chosen post types or taxonomies, or to all of them.
+- Deleting a definition removes the field and column. Meta values that are already stored are kept.
+- A post meta key needs `show_in_rest` to show its field in the block editor. For a new meta key the form has a **Show
+  in the REST API** checkbox, on by default for post meta and off for term and user meta. Anyone who can read the object
+  can read a value that is in the REST API.
+- **Import / export** shows all definitions as JSON to copy or download, and adds them from pasted JSON or a file, for
+  example on another site. A definition that has problems, such as a meta key that is already defined, is skipped and
+  listed.
+- **Settings** sets whether the definitions and settings are deleted when the plugin is deleted. Stored meta values are
+  always kept.
+- Each definition stores the version of the plugin that saved it, so later versions can upgrade an older one.
+- Everything the screen does is also available as abilities in the `peroks-fields-columns` category (WordPress 6.9).
+- `peroks_fields_columns/capability` filters the capability needed to manage the definitions (`manage_options` by
+  default).
 
 ## Reason Why
 
@@ -1457,7 +1489,9 @@ Pushing a version tag, i.e. `2.0.0`, builds the plugin and commits it to the Wor
 
 ```
 peroks-fields-columns.php   Entry point: autoloader, class runner
-inc/                        PHP classes: setup, fields and columns per object type, rendering, schemas, conversion
+inc/                        PHP classes: setup, fields and columns per object type, rendering, schemas, conversion,
+                            the admin screen's definitions, validation, registration and abilities
+src/admin/                  The admin screen (React), calls the abilities through the REST API
 src/editor/                 Block editor post meta panel (React), a script per field type
 src/classic/                Classic admin scripts (vanilla JS) enhancing the PHP rendered controls
 src/shared/                 Framework-agnostic modules bundled into both
