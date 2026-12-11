@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-11T01:00:30+00:00\n"
+"POT-Creation-Date: 2026-12-11T02:29:36+00:00\n"
 "Project-Id-Version: Fields and Columns 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/peroks-fields-columns\n"
 "X-Domain: peroks-fields-columns\n"
@@ -399,22 +399,22 @@ msgid "The value of \"%s\" is not valid."
 msgstr ""
 
 #. translators: %s: an option value.
-#: inc/admin/class-validator.php:411
+#: inc/admin/class-validator.php:414
 #, php-format
 msgid "The option value \"%s\" must be a whole number."
 msgstr ""
 
 #. translators: %s: an option value.
-#: inc/admin/class-validator.php:416
+#: inc/admin/class-validator.php:419
 #, php-format
 msgid "The option value \"%s\" is used twice."
 msgstr ""
 
-#: inc/admin/class-validator.php:426
+#: inc/admin/class-validator.php:429
 msgid "Add at least one option with a value and a label."
 msgstr ""
 
-#: inc/admin/class-validator.php:456
+#: inc/admin/class-validator.php:459
 msgid "Use a number, \"before <column>\" or \"after <column>\" as the column position."
 msgstr ""
 
@@ -786,6 +786,10 @@ msgid "Leave all unchecked for every taxonomy."
 msgstr ""
 
 #: build/admin/index.js:1
+msgid "Leave without saving? Your changes will be lost."
+msgstr ""
+
+#: build/admin/index.js:1
 msgid "Edit field and column"
 msgstr ""
 
@@ -799,10 +803,6 @@ msgstr ""
 
 #: build/admin/index.js:1
 msgid "Created."
-msgstr ""
-
-#: build/admin/index.js:1
-msgid "Leave without saving? Your changes will be lost."
 msgstr ""
 
 #: build/admin/index.js:1
@@ -906,6 +906,15 @@ msgid "Delete %d definitions? Meta values that are already stored are kept."
 msgstr ""
 
 #: build/admin/index.js:5
+msgid "Bulk actions"
+msgstr ""
+
+#: build/admin/index.js:5
+#: build/admin/index.js:7
+msgid "Delete"
+msgstr ""
+
+#: build/admin/index.js:5
 msgid "Add new"
 msgstr ""
 
@@ -923,15 +932,6 @@ msgstr ""
 
 #: build/admin/index.js:5
 msgid "All"
-msgstr ""
-
-#: build/admin/index.js:5
-msgid "Bulk actions"
-msgstr ""
-
-#: build/admin/index.js:5
-#: build/admin/index.js:7
-msgid "Delete"
 msgstr ""
 
 #: build/admin/index.js:5

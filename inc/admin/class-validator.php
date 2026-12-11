@@ -399,8 +399,11 @@ class Validator {
 		$result = [];
 
 		foreach ( $options as $option ) {
-			$value = sanitize_text_field( strval( $option['value'] ?? '' ) );
-			$label = sanitize_text_field( strval( $option['label'] ?? '' ) );
+			$value   = $option['value'] ?? '';
+			$label   = $option['label'] ?? '';
+			$is_text = is_scalar( $value ) && is_scalar( $label );
+			$value   = $is_text ? sanitize_text_field( strval( $value ) ) : '';
+			$label   = $is_text ? sanitize_text_field( strval( $label ) ) : '';
 
 			if ( '' === $value || '' === $label ) {
 				continue;
