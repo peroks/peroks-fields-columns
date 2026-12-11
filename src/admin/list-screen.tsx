@@ -271,6 +271,32 @@ export function ListScreen(props: ListScreenProps) {
 
 	const filters: Filter[] = ['all', 'post', 'term', 'user'];
 
+	/** The bulk actions, shown above and below the table when it has rows, like core's list tables. */
+	const bulkActions = (position: 'top' | 'bottom') =>
+		visible.length > 0 && (
+			<div className="alignleft actions bulkactions">
+				<label className="screen-reader-text" htmlFor={`peroks-fields-columns-bulk-${position}`}>
+					{__('Bulk actions', 'peroks-fields-columns')}
+				</label>
+				<select
+					id={`peroks-fields-columns-bulk-${position}`}
+					value={bulkAction}
+					onChange={(event) => setBulkAction(event.target.value)}
+				>
+					<option value="">{__('Bulk actions', 'peroks-fields-columns')}</option>
+					<option value="delete">{__('Delete', 'peroks-fields-columns')}</option>
+				</select>{' '}
+				<button
+					type="button"
+					className="button action"
+					disabled={busy || !selected.length || 'delete' !== bulkAction}
+					onClick={() => remove(selected)}
+				>
+					{__('Apply', 'peroks-fields-columns')}
+				</button>
+			</div>
+		);
+
 	return (
 		<>
 			<div className="peroks-fields-columns-actions">
@@ -325,27 +351,7 @@ export function ListScreen(props: ListScreenProps) {
 					</ul>
 
 					<div className="tablenav top">
-						<div className="alignleft actions bulkactions">
-							<label className="screen-reader-text" htmlFor="peroks-fields-columns-bulk">
-								{__('Bulk actions', 'peroks-fields-columns')}
-							</label>
-							<select
-								id="peroks-fields-columns-bulk"
-								value={bulkAction}
-								onChange={(event) => setBulkAction(event.target.value)}
-							>
-								<option value="">{__('Bulk actions', 'peroks-fields-columns')}</option>
-								<option value="delete">{__('Delete', 'peroks-fields-columns')}</option>
-							</select>{' '}
-							<button
-								type="button"
-								className="button action"
-								disabled={busy || !selected.length || 'delete' !== bulkAction}
-								onClick={() => remove(selected)}
-							>
-								{__('Apply', 'peroks-fields-columns')}
-							</button>
-						</div>
+						{bulkActions('top')}
 						<div className="alignright">
 							<label className="screen-reader-text" htmlFor="peroks-fields-columns-search">
 								{__('Search fields and columns', 'peroks-fields-columns')}
@@ -508,6 +514,7 @@ export function ListScreen(props: ListScreenProps) {
 						</tbody>
 					</table>
 					<div className="tablenav bottom">
+						{bulkActions('bottom')}
 						<div className="tablenav-pages one-page">
 							<span className="displaying-num">
 								{sprintf(
