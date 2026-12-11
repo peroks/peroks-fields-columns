@@ -188,7 +188,9 @@ export function ListScreen(props: ListScreenProps) {
 			.sort((a, b) => values[sort.by](a).localeCompare(values[sort.by](b)) * ('asc' === sort.dir ? 1 : -1));
 	}, [items, labelOf, filter, search, sort, formData]);
 
-	const allSelected = visible.length > 0 && visible.every((item) => selected.includes(item.id));
+	// Only the rows that are shown are acted on: a selection made before the filter or search changed may hold hidden rows.
+	const selectedVisible = selected.filter((id) => visible.some((item) => item.id === id));
+	const allSelected = visible.length > 0 && selectedVisible.length === visible.length;
 
 	const toggleAll = () => setSelected(allSelected ? [] : visible.map((item) => item.id));
 	const toggleOne = (id: string) =>
@@ -289,8 +291,8 @@ export function ListScreen(props: ListScreenProps) {
 				<button
 					type="button"
 					className="button action"
-					disabled={busy || !selected.length || 'delete' !== bulkAction}
-					onClick={() => remove(selected)}
+					disabled={busy || !selectedVisible.length || 'delete' !== bulkAction}
+					onClick={() => remove(selectedVisible)}
 				>
 					{__('Apply', 'peroks-fields-columns')}
 				</button>
