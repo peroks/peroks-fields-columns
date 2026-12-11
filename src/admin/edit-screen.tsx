@@ -15,6 +15,7 @@ import { ColumnSection } from './column-section';
 import { emptyDraft, toDefinition, toDraft } from './draft';
 import { FieldSection } from './field-section';
 import { MetaSection } from './meta-section';
+import { setLeaveGuard } from './router';
 import { useFormData } from './use-form-data';
 
 /** The form to add or change one definition: its meta, its field and its column. */
@@ -56,6 +57,8 @@ export function EditScreen(props: EditScreenProps) {
 
 	const isDirty = !!draft && JSON.stringify(draft) !== initial;
 
+	const leaveMessage = __('Leave without saving? Your changes will be lost.', 'peroks-fields-columns');
+
 	// Warns before the page is left with unsaved changes.
 	useEffect(() => {
 		const onBeforeUnload = (event: BeforeUnloadEvent) => {
@@ -67,6 +70,13 @@ export function EditScreen(props: EditScreenProps) {
 		window.addEventListener('beforeunload', onBeforeUnload);
 		return () => window.removeEventListener('beforeunload', onBeforeUnload);
 	}, [isDirty]);
+
+	// The browser's Back and Forward buttons don't reload the page either, so they ask too.
+	useEffect(() => {
+		// eslint-disable-next-line no-alert
+		setLeaveGuard(isDirty ? () => window.confirm(leaveMessage) : null);
+		return () => setLeaveGuard(null);
+	}, [isDirty, leaveMessage]);
 
 	// Loads the meta keys registered by code for the object type of a definition that uses one.
 	const object = draft?.object;
@@ -185,10 +195,8 @@ export function EditScreen(props: EditScreenProps) {
 
 	// Leaving through the link doesn't reload the page, so the browser's own warning never fires.
 	const leave = () => {
-		const message = __('Leave without saving? Your changes will be lost.', 'peroks-fields-columns');
-
 		// eslint-disable-next-line no-alert
-		if (!isDirty || window.confirm(message)) {
+		if (!isDirty || window.confirm(leaveMessage)) {
 			navigate(listRoute);
 		}
 	};
