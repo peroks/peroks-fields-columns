@@ -3,9 +3,10 @@
 	<file>dev</file>
 	<file>inc</file>
 	<file>peroks-fields-columns.php</file>
+	<file>uninstall.php</file>
 	<arg name="extensions" value="php" />
 	<config name="testVersion" value="8.2-" />
-	<config name="minimum_wp_version" value="6.6" />
+	<config name="minimum_wp_version" value="6.9" />
 
 
 	<rule ref="WordPress-Extra">
@@ -14,6 +15,7 @@
 		<exclude name="Universal.Arrays.DisallowShortArraySyntax" />
 		<exclude name="Universal.Operators.DisallowShortTernary" />
 		<exclude name="WordPress.NamingConventions.ValidHookName" />
+		<exclude name="Universal.Operators.DisallowStandalonePostIncrementDecrement" />
 	</rule>
 
 	<!-- The main file is named like the plugin folder, as the plugin directory expects. -->

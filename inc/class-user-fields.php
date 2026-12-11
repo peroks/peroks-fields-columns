@@ -202,7 +202,7 @@ class User_Fields extends Base_Sections {
 		if ( 'profile' === $this->screen->base && current_user_can( 'read' ) ) {
 			foreach ( static::group_by_section( $this->fields ) as $section_key => $section_args ) {
 				add_action( 'show_user_profile', function ( WP_User $user ) use ( $section_key, $section_args ): void {
-					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where the markup is built, see Render.
 					echo static::render_section_fields( (string) $section_key, $section_args, $user->ID );
 				}, $section_args['priority'] ?? 10 );
 			}
@@ -215,7 +215,7 @@ class User_Fields extends Base_Sections {
 		if ( 'user-edit' === $this->screen->base && current_user_can( 'edit_users' ) ) {
 			foreach ( static::group_by_section( $this->fields ) as $section_key => $section_args ) {
 				add_action( 'edit_user_profile', function ( WP_User $user ) use ( $section_key, $section_args ): void {
-					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where the markup is built, see Render.
 					echo static::render_section_fields( (string) $section_key, $section_args, $user->ID );
 				}, $section_args['priority'] ?? 10 );
 			}
@@ -233,7 +233,7 @@ class User_Fields extends Base_Sections {
 		add_filter( 'manage_users_columns', function ( array $column_names ) {
 			foreach ( $this->columns as $meta_key => $meta_args ) {
 				$name   = Utils::get_column_name( $meta_args );
-				$column = [ $meta_key => $name ];
+				$column = [ $meta_key => esc_html( $name ) ];
 				Utils::insert_column( $column_names, $column, $meta_args );
 			}
 			return $column_names;
@@ -295,7 +295,7 @@ class User_Fields extends Base_Sections {
 					false,
 					$column_name,
 					// Translators: %s: column name.
-					sprintf( __( 'Table ordered by %s.', 'peroks-fields-columns' ), $column_name ),
+					sprintf( __( 'Table ordered by %s.', 'peroks-fields-columns' ), esc_html( $column_name ) ),
 				];
 			}
 			return $sortable;
@@ -443,7 +443,7 @@ class User_Fields extends Base_Sections {
 	public function store_values( int $user_id ): void {
 		check_admin_referer( 'update-user_' . $user_id );
 
-		// Get submitted values and filter to only registered meta keys.
+		// Get submitted values (the nonce is verified above) and filter to only registered meta keys.
 		$values = filter_input_array( INPUT_POST );
 		$values = is_array( $values ) ? array_intersect_key( $values, $this->fields ) : [];
 

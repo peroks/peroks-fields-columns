@@ -63,7 +63,7 @@ class Setting_Fields extends Base_Fields {
 			// already set by the hook priority.
 			$args = (array) apply_filters( 'peroks_fields_columns/section_args', $args, $section_key );
 
-			add_settings_section( $section_key, $args['label'] ?? '', function () use ( $args ) {
+			add_settings_section( $section_key, esc_html( $args['label'] ?? '' ), function () use ( $args ) {
 				if ( ! empty( $args['description'] ) ) {
 					printf( '<p class="peroks-fields-columns-field__description description">%s</p>',
 						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered with wp_kses().
@@ -148,11 +148,11 @@ class Setting_Fields extends Base_Fields {
 		$section = Utils::get_field_section( $args );
 		$label   = Utils::get_label( $args );
 		$control = function () use ( $key, $args ) {
-			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where the markup is built, see Render.
 			echo static::render_field( $key, $args );
 		};
 
-		add_settings_field( $key, $label, $control, $args['group'], $section, [
+		add_settings_field( $key, esc_html( $label ), $control, $args['group'], $section, [
 			'label_for' => Utils::get_field_control_id( $key ),
 			'class'     => Utils::get_field_class( Utils::get_field_type( $args ) ),
 		] );

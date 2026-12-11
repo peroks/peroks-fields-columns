@@ -1,0 +1,9 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "peroks-fields-columns/admin",
+	"title": "Fields and Columns admin app",
+	"description": "The admin screen. Not a real block: block.json only makes wp-scripts build the entry point.",
+	"textdomain": "peroks-fields-columns",
+	"editorScript": "file:index.tsx"
+}

@@ -1,17 +1,15 @@
 # Fields and Columns
 
-[![WordPress 6.6+](https://img.shields.io/badge/WordPress-6.6%2B-21759b.svg)](https://wordpress.org/)
+[![WordPress 6.9+](https://img.shields.io/badge/WordPress-6.9%2B-21759b.svg)](https://wordpress.org/)
 [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777bb4.svg)](https://www.php.net/)
 
-This plugin generates admin page **fields** and admin table **columns** from registered **post meta**, **term meta**,
-**user meta** and **settings** in WordPress. All you need to do is to add a `field` or `column` property when
-**registering** meta or settings with the native WordPress functions.
-
-See [CHANGELOG.md](CHANGELOG.md) for release history.
+Manage and display post, term and user meta as admin fields or table columns. See [CHANGELOG.md](CHANGELOG.md) for
+release history.
 
 ## Contents
 
-- [Reason Why](#reason-why)
+- [Getting started](#getting-started)
+- [Why Fields and Columns](#why-fields-and-columns)
 - [Fields](#fields)
 - [Columns](#columns)
 - [Setting pages](#setting-pages)
@@ -20,17 +18,59 @@ See [CHANGELOG.md](CHANGELOG.md) for release history.
 - [Releases](#releases)
 - [Architecture](#architecture)
 
-## Reason Why
+## Getting started
 
-`register_post_meta()`, `register_term_meta()`, `register_meta( 'user', ... )`, and `register_setting()` all register a
-meta key or option — but not the admin UI to edit it. Building that UI yourself isn't technically hard, but it's the
-same boring, repetitive boilerplate every time: a meta box for term meta, a settings field for options, a React panel
-for post meta in the block editor.
+Go to **Settings > Fields and Columns**. The table lists the fields and columns defined for post, term and user meta.
+You can search it, filter it by meta type, edit a definition, and delete one or several.
 
-Fields and Columns is a tried-and-true, maintained alternative to doing that yourself on every project — with 24 field
-types already built in. Add one `field` property to the same `args` array you already pass to those functions, and you
-get a rendered control for free — built straight from the label and description already in it, nonce-checked and escaped
-for you. Solved once, in one place, instead of re-solved (and re-debugged) per project.
+![The Fields and Columns admin screen: the fields and columns defined for post, term and user meta](.wordpress-org/screenshot-01.png)
+
+Use **Add new** to define a field, a column or both. The menu next to the button chooses what to add: a meta key that is
+already registered, or **Create new meta key**.
+
+A definition either
+
+- **uses a meta key that is already registered**: the field and/or column is added, and the registration keeps its own
+  type, sanitizing and permissions, or
+- **defines a new meta key**: the label, type and default are set here, and the plugin registers the key with a sanitize
+  callback and a permission check that match the field type.
+
+![Editing a definition: the meta key, the field type and the column in the list table](.wordpress-org/screenshot-02.png)
+
+- Fields and columns apply to the chosen post types or taxonomies, or to all of them.
+- A post meta key needs `show_in_rest` to show its field in the block editor. For a new meta key the form has a **Show
+  in the REST API** checkbox, on by default for post meta and off for term and user meta. Anyone who can read the object
+  can read a value that is in the REST API.
+- Deleting a definition removes the field and column. Meta values that are already stored are kept.
+- **Import / export** shows all definitions as JSON to copy or download, and adds them from pasted JSON or a file, for
+  example on another site. A definition that has problems, such as a meta key that is already defined, is skipped and
+  listed.
+- **Settings** sets whether the definitions and settings are deleted when the plugin is deleted. Stored meta values are
+  always kept.
+- Everything the screen does is also available as abilities in the `peroks-fields-columns` category (WordPress 6.9).
+- `peroks_fields_columns/capability` filters the capability needed to manage the definitions (`manage_options` by
+  default).
+- Each definition stores the version of the plugin that saved it, so later versions can upgrade an older one.
+
+## Why Fields and Columns
+
+WordPress lets core, themes and plugins register post, term and user meta, but gives that meta no editing screen and no
+list table column. This plugin adds them, on top of WordPress's own meta registration:
+
+- **It works with the meta you already have.** Choose a meta key that core, your theme or a plugin registers and add a
+  field and/or a column to it. The registration keeps its own type, sanitizing and permissions.
+- **It can also define new meta for you.** Set the key, label, value type and default value on the admin screen, and the
+  plugin registers the key with a sanitize callback and a permission check that match the field type.
+- **Your data stays in standard WordPress meta.** The plugin has no storage format of its own, so deactivating it leaves
+  every value in place.
+- **It can be automated.** Everything the admin screen does is also available as WordPress Abilities, with the same
+  permission check. The abilities may change in any release.
+- **It stays out of your public site.** It adds no scripts, styles or extra database queries there.
+- **For developers**, the same works with code: add one `field` property to the same `args` array you already pass to
+  `register_post_meta()`, `register_term_meta()`, `register_meta( 'user', ... )` or `register_setting()`, and you get a
+  rendered control for free — built straight from the label and description already in it, nonce-checked and escaped for
+  you, with 24 field types already built in. Solved once, in one place, instead of re-solved (and re-debugged) per
+  project.
 
 The same applies to admin table **Columns**: one `column` property on the same registration generates a corresponding
 column — optionally hidable, sortable, and searchable.
@@ -270,7 +310,7 @@ On the **backend** (term meta, user meta and settings), the following field type
 - focalpoint       - A focal point picker for the media of a bound media field
 ```
 
-![A category edit screen: rich text, media with a focal point, a color palette and checkboxes](.wordpress-org/screenshot-03.png)
+![A category edit screen: rich text, media with a focal point, a color palette and checkboxes](.wordpress-org/screenshot-05.png)
 
 ### Custom field types
 
@@ -425,7 +465,7 @@ The following field types are supported out of the box:
 - focalpoint       - A focal point picker for a bound media field, or else the post featured image
 ```
 
-![Post fields in the block editor: text, media with a focal point, checkboxes and a color palette](.wordpress-org/screenshot-01.png)
+![Post fields in the block editor: text, media with a focal point, checkboxes and a color palette](.wordpress-org/screenshot-03.png)
 
 You can use your own frontend post meta field types by hooking into both the backend
 `peroks_fields_columns/post/field_types` filter **and** the frontend `peroksFieldsColumns.editor.RenderField` filter.
@@ -1056,8 +1096,8 @@ a field registered elsewhere, use the core
 [`register_meta_args`](https://developer.wordpress.org/reference/hooks/register_meta_args/) filter for meta fields (the
 meta key is its 4th argument) or the
 [`register_setting_args`](https://developer.wordpress.org/reference/hooks/register_setting_args/) filter for setting
-fields (the option name is its 4th argument). Add the filter before the field is registered. A meta field's `field` arg
-is only kept on admin requests, so check `isset( $args['field'] )` first:
+fields (the option name is its 4th argument). Add the filter before the field is registered. Check
+`isset( $args['field'] )` first, as meta without a field has none:
 
 ```php
 add_filter( 'register_meta_args', function ( array $args, array $defaults, string $object_type, string $meta_key ): array {
@@ -1111,7 +1151,7 @@ columns in WordPress core, so setting columns are not supported.
 
 You can use fields and columns together on the same meta key, or just one of them.
 
-![Sortable columns in the post list table](.wordpress-org/screenshot-04.png)
+![Sortable columns in the post list table](.wordpress-org/screenshot-06.png)
 
 ### Minimal post meta column example
 
@@ -1348,7 +1388,7 @@ In order to display setting fields, you need a setting **page**. You can use the
 `add_menu_page()` functions for this, or the convenient `Setting_Pages::register_page()` method. The minimal example
 below will create a new admin submenu under "Settings" for a custom settings page.
 
-![A settings page: text, email, password, color, date, time, radio, number and toggle fields](.wordpress-org/screenshot-02.png)
+![A settings page: text, email, password, color, date, time, radio, number and toggle fields](.wordpress-org/screenshot-04.png)
 
 ### Minimal setting page example
 
@@ -1417,8 +1457,7 @@ Setting_Pages::register_page( 'peroks-fields-columns-settings', [
 
 Install **Fields and Columns** from the plugin screen in the WordPress admin and activate it.
 
-Plugins that depend on it should declare it with the `Requires Plugins: peroks-fields-columns` header, so WordPress
-doesn't activate them without it.
+Then open **Settings > Fields and Columns**.
 
 ### Multisite
 
@@ -1458,9 +1497,11 @@ Pushing a version tag, i.e. `2.0.0`, builds the plugin and commits it to the Wor
 ```
 peroks-fields-columns.php   Entry point: autoloader, class runner
 inc/                        PHP classes: setup, fields and columns per object type, rendering, schemas, conversion
+inc/admin/                  PHP classes of the admin screen: definitions, validation, registration and abilities
+src/admin/                  The admin screen (React), calls the abilities through the REST API
 src/editor/                 Block editor post meta panel (React), a script per field type
 src/classic/                Classic admin scripts (vanilla JS) enhancing the PHP rendered controls
-src/shared/                 Framework-agnostic modules bundled into both
+src/shared/                 Modules shared by both
 dev/                        Demo fields, not released
 build/                      wp-scripts output, never edit directly
 ```

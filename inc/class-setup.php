@@ -20,14 +20,10 @@ class Setup {
 	 * Constructor.
 	 */
 	protected function __construct() {
-
-		// Allow the registration of meta fields and columns.
-		// Only on admin requests: the custom 'field' and 'column' args are admin-only
-		// and must not interfere with WordPress's own meta arg validation on REST / frontend requests.
-		if ( is_admin() ) {
-			remove_filter( 'register_meta_args', '_wp_register_meta_args_allowed_list' );
-			add_filter( 'register_meta_args', [ $this, 'allow_custom_meta_args' ], 10, 2 );
-		}
+		// Allow the registration of meta fields and columns. On every request: the admin screen reads the registered
+		// meta over the REST API, and core's allow list would otherwise remove the 'field' and 'column' args.
+		remove_filter( 'register_meta_args', '_wp_register_meta_args_allowed_list' );
+		add_filter( 'register_meta_args', [ $this, 'allow_custom_meta_args' ], 10, 2 );
 	}
 
 	/**
@@ -39,9 +35,6 @@ class Setup {
 	 * @return array The possibly expanded list of allowed meta arguments.
 	 */
 	public function allow_custom_meta_args( array $args, array $defaults ): array {
-		// For compatibility with older WordPress versions, always allow label.
-		$defaults = wp_parse_args( $defaults, [ 'label' => null ] );
-
 		// If a valid meta field is found, allow it.
 		if ( Utils::has_field( $args ) ) {
 			$defaults = wp_parse_args( $defaults, [ 'field' => null ] );

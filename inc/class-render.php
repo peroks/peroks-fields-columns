@@ -880,7 +880,7 @@ class Render {
 		$can_read = static fn( array $pages ): array => array_filter( $pages, static fn( WP_Post $page ): bool => current_user_can( 'read_post', $page->ID ) );
 
 		add_filter( 'get_pages', $can_read );
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core escapes the output of wp_dropdown_pages().
 		$result = wp_dropdown_pages( $post_selector_args );
 		remove_filter( 'get_pages', $can_read );
 

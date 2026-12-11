@@ -1,6 +1,6 @@
 {
 	"name": "peroks/peroks-fields-columns",
-	"description": "Generates admin fields and table columns from registered post meta, term meta, user meta and settings.",
+	"description": "Manage and display post, term and user meta as admin fields or table columns.",
 	"license": "GPL-2.0-or-later",
 	"type": "wordpress-plugin",
 	"authors": [

@@ -1,10 +1,10 @@
 <?php
 /**
  * Plugin Name:       Fields and Columns
- * Description:       Generates admin fields and table columns from registered post meta, term meta, user meta and settings.
+ * Description:       Manage and display post, term and user meta as admin fields or table columns.
  * Plugin URI:        https://github.com/peroks/peroks-fields-columns
  * Version:           2.0.0
- * Requires at least: 6.6
+ * Requires at least: 6.9
  * Requires PHP:      8.2
  * Author:            Peroks
  * Author URI:        https://github.com/peroks
@@ -20,7 +20,7 @@ namespace Peroks\Fields_Columns;
 
 defined( 'ABSPATH' ) || exit;
 
-// Only the first loaded copy of this class is used.
+// Guard against declaring the class twice.
 if ( class_exists( Plugin::class, false ) ) {
 	return;
 }
@@ -84,6 +84,21 @@ class Plugin {
 			__NAMESPACE__ . '\\User_Fields'    => static::path( 'inc/class-user-fields.php' ),
 			__NAMESPACE__ . '\\Post_Fields'    => static::path( 'inc/class-post-fields.php' ),
 			__NAMESPACE__ . '\\Term_Fields'    => static::path( 'inc/class-term-fields.php' ),
+
+			// The definitions, their schemas and the registration of meta.
+			__NAMESPACE__ . '\\Catalog'        => static::path( 'inc/admin/class-catalog.php' ),
+			__NAMESPACE__ . '\\Definitions'    => static::path( 'inc/admin/class-definitions.php' ),
+			__NAMESPACE__ . '\\Field_Types'    => static::path( 'inc/admin/class-field-types.php' ),
+			__NAMESPACE__ . '\\Sanitizers'     => static::path( 'inc/admin/class-sanitizers.php' ),
+			__NAMESPACE__ . '\\Validator'      => static::path( 'inc/admin/class-validator.php' ),
+			__NAMESPACE__ . '\\Registry'       => static::path( 'inc/admin/class-registry.php' ),
+
+			// The abilities used by the admin screen and the settings they read and write.
+			__NAMESPACE__ . '\\Abilities'      => static::path( 'inc/admin/class-abilities.php' ),
+			__NAMESPACE__ . '\\Settings'       => static::path( 'inc/admin/class-settings.php' ),
+
+			// The admin screen.
+			__NAMESPACE__ . '\\Admin'          => static::path( 'inc/admin/class-admin.php' ),
 		];
 
 		spl_autoload_register( function ( $name ) use ( $classes ) {
@@ -99,6 +114,8 @@ class Plugin {
 	 */
 	protected function run(): void {
 		Setup::instance();
+		Registry::instance();
+		Abilities::instance();
 
 		// Initialize fields and columns.
 		if ( is_admin() ) {
@@ -106,7 +123,20 @@ class Plugin {
 			User_Fields::instance();
 			Post_Fields::instance();
 			Term_Fields::instance();
+			Admin::instance();
 		}
+	}
+
+	/**
+	 * Gets the plugin version from the plugin header.
+	 *
+	 * @return string The plugin version.
+	 */
+	public static function version(): string {
+		static $version;
+
+		$version ??= get_file_data( static::FILE, [ 'version' => 'Version' ] )['version'];
+		return $version;
 	}
 
 	/**

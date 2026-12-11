@@ -340,7 +340,7 @@ class Post_Fields extends Base_Sections {
 		add_filter( "manage_{$this->screen->id}_columns", function ( array $column_names ) {
 			foreach ( $this->columns as $meta_key => $meta_args ) {
 				$name   = Utils::get_column_name( $meta_args );
-				$column = [ $meta_key => $name ];
+				$column = [ $meta_key => esc_html( $name ) ];
 				Utils::insert_column( $column_names, $column, $meta_args );
 			}
 			return $column_names;
@@ -402,7 +402,7 @@ class Post_Fields extends Base_Sections {
 					false,
 					$column_name,
 					// Translators: %s: column name.
-					sprintf( __( 'Table ordered by %s.', 'peroks-fields-columns' ), $column_name ),
+					sprintf( __( 'Table ordered by %s.', 'peroks-fields-columns' ), esc_html( $column_name ) ),
 				];
 			}
 			return $sortable_columns;
