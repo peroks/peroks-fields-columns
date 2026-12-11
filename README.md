@@ -35,7 +35,7 @@ A definition either
 - **defines a new meta key**: the label, type and default are set here, and the plugin registers the key with a sanitize
   callback and a permission check that match the field type.
 
-![Editing a definition: the meta key, the field type and the column in the list table](.wordpress-org/screenshot-02.png)
+![Adding a definition for a new meta key: the key, the field type and the column in the list table](.wordpress-org/screenshot-02.png)
 
 - Fields and columns apply to the chosen post types or taxonomies, or to all of them.
 - A post meta key needs `show_in_rest` to show its field in the block editor. For a new meta key the form has a **Show
