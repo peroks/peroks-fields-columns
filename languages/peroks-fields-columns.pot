@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T23:42:53+00:00\n"
+"POT-Creation-Date: 2026-12-11T01:00:30+00:00\n"
 "Project-Id-Version: Fields and Columns 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/peroks-fields-columns\n"
 "X-Domain: peroks-fields-columns\n"
@@ -29,7 +29,7 @@ msgstr ""
 
 #. Description of the plugin
 #: peroks-fields-columns.php:4
-msgid "Manage and display post, term and user meta as admin fields or table columns, with or without coding."
+msgid "Manage and display post, term and user meta as admin fields or table columns."
 msgstr ""
 
 #. Author of the plugin
@@ -150,7 +150,7 @@ msgstr ""
 msgid "The version of the plugin that made the export. It is only information."
 msgstr ""
 
-#: inc/admin/class-admin.php:75
+#: inc/admin/class-admin.php:106
 #: inc/class-base-sections.php:90
 #: inc/class-setting-fields.php:55
 #: inc/class-setting-pages.php:207

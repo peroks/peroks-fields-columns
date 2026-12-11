@@ -1,9 +1,9 @@
 # Fields and Columns
 
-WordPress plugin to manage and display post, term and user meta as admin fields or table columns, with or without
-coding: from a `field` or `column` key on registered meta and settings, or from definitions made on its admin screen.
-Namespace `Peroks\Fields_Columns`, text domain `peroks-fields-columns`, prefix `peroks_fields_columns`. PHP 8.2+,
-WordPress 6.9+ (Abilities API). See README.md for the public API and the architecture.
+WordPress plugin to manage and display post, term and user meta as admin fields or table columns, from a `field` or
+`column` key on registered meta and settings, or from definitions made on its admin screen. Namespace
+`Peroks\Fields_Columns`, text domain `peroks-fields-columns`, prefix `peroks_fields_columns`. PHP 8.2+, WordPress 6.9+
+(Abilities API). See README.md for the public API and the architecture.
 
 - Service classes use the `Singleton` trait, are listed in `Plugin::autoload()` and started in `Plugin::run()`.
 - `inc/class-render.php` holds the classic field controls, `inc/class-post-fields.php` the block editor field types.

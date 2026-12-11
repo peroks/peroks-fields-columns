@@ -1,6 +1,6 @@
 {
 	"name": "@peroks/fields-columns",
-	"description": "Manage and display post, term and user meta as admin fields or table columns, with or without coding.",
+	"description": "Manage and display post, term and user meta as admin fields or table columns.",
 	"license": "GPL-2.0-or-later",
 	"author": {
 		"name": "Peroks",

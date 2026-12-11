@@ -8,16 +8,36 @@ Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Manage and display post, term and user meta as admin fields or table columns, with or without coding.
+Manage and display post, term and user meta as admin fields or table columns.
 
 == Description ==
 
-Without coding, go to **Settings > Fields and Columns** and use **Add new**. A definition either
+Go to **Settings > Fields and Columns** and use **Add new** to add a field, a column or both to post, term or user meta, with no coding. A definition either
 
-* **uses a meta key that is already registered** by core, a plugin or your theme: the field and/or column is added, and the registration keeps its own type, sanitizing and permissions, or
+* **uses a meta key that is already registered**: the field and/or column is added, and the registration keeps its own type, sanitizing and permissions, or
 * **defines a new meta key**: the label, value type and default value are set here, and the plugin registers the key with a sanitize callback and a permission check that match the field type.
 
 Fields and columns apply to the post types or taxonomies you choose, or to all of them. You can move the definitions to another site with the import and export tab.
+
+= Why Fields and Columns =
+
+WordPress lets core, themes and plugins register post, term and user meta, but gives that meta no editing screen and no list table column. This plugin adds them, on top of WordPress's own meta registration:
+
+* **It works with the meta you already have.** Choose a meta key that core, your theme or a plugin registers and add a field and/or a column to it. The registration keeps its own type, sanitizing and permissions.
+* **It can also define new meta for you.** Set the key, label, value type and default value on the admin screen, and the plugin registers the key with a sanitize callback and a permission check that match the field type.
+* **Your data stays in standard WordPress meta.** The plugin has no storage format of its own, so deactivating it leaves every value in place.
+* **It can be automated.** Everything the admin screen does is also available as WordPress Abilities, with the same permission check.
+* **It stays out of your public site.** It adds no scripts, styles or extra database queries there.
+
+= Where fields and columns appear =
+
+* Post meta: a panel in the block editor, and columns in the post list.
+* Term meta: the term screens, and columns in the term list tables.
+* User meta: the profile screens, and columns in the user list table.
+
+= Field types =
+
+Text, telephone, email, URL, password, number, color, color palette, gradient palette, date, date and time, time, checkbox, toggle, multibox, radio buttons, dropdown, post selector, post picker, textarea, list, media and focal point. Rich text fields are available on term, user and setting screens.
 
 = For developers =
 
@@ -36,16 +56,6 @@ register_post_meta( 'post', 'my_subtitle', [
 ] );
 `
 
-= Where fields and columns appear =
-
-* Post meta: a panel in the block editor, and columns in the post list.
-* Term and user meta: the term and profile screens, and their list tables.
-* Settings: setting pages, with a helper to create them.
-
-= Field types =
-
-Text, telephone, email, URL, password, number, color, color palette, gradient palette, date, date and time, time, checkbox, toggle, multibox, radio buttons, dropdown, post selector, post picker, textarea, list, media and focal point. Rich text fields are available on term, user and setting screens.
-
 You can add your own field types, and change the built-in ones, with PHP and JavaScript filters.
 
 = Source code =
@@ -59,9 +69,13 @@ The uncompressed JavaScript, TypeScript and CSS, the build tools and the full do
 
 == Frequently Asked Questions ==
 
-= Do I need to write code? =
+= Do I need to write code or install another plugin? =
 
-No. Add fields and columns to post, term and user meta on the Settings > Fields and Columns screen. Setting pages and setting fields are made in code, and so are fields and columns that you want to register together with your own meta.
+No. It works as soon as it is activated: add fields and columns to post, term and user meta on the Settings > Fields and Columns screen. Setting pages and setting fields are made in code, and so are fields and columns that you want to register together with your own meta.
+
+= What happens when I deactivate or delete the plugin? =
+
+Meta values are standard WordPress meta and always stay. When you deactivate the plugin, the fields and columns disappear and your definitions are kept, so they are back when you activate it again. When you delete the plugin, the definitions and settings are deleted only if **Delete data** is ticked on the Settings tab.
 
 = What happens when I delete a definition? =
 
@@ -99,5 +113,5 @@ A post, term or user meta field is only shown to a user who may edit it. For a m
 == Changelog ==
 
 = 2.0.0 =
-* Initial release as a public plugin.
+* Initial public release, numbered 2.0.0 because it follows a private 1.x plugin.
 * Settings > Fields and Columns: add fields and columns to post, term and user meta without code, with import and export of the definitions.

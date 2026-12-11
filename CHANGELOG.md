@@ -2,7 +2,7 @@
 
 ## 2.0.0
 
-- Initial release as a public plugin.
+- Initial public release, numbered 2.0.0 because it follows a private 1.x plugin.
 - Fields from registered post, term and user meta and settings, in the block editor and classic admin.
 - Columns in the post, term and user list tables.
 - Helper for simple setting pages.
