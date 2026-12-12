@@ -1151,6 +1151,9 @@ columns in WordPress core, so setting columns are not supported.
 
 You can use fields and columns together on the same meta key, or just one of them.
 
+**Warning:** all column values are displayed transparently, to everyone who can see the list table. Don't add a column
+to a meta key whose value must not be seen.
+
 ![Sortable columns in the post list table](.wordpress-org/screenshot-06.png)
 
 ### Minimal post meta column example
@@ -1220,18 +1223,11 @@ register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
 
 ### Rendering column content
 
-By default, the column content displays the meta value or the registered default value, escaped as plain text, as a
-reader wants to see it for the field type of the meta key:
-
-- **radio, dropdown, multibox:** the labels of the options, not their values.
-- **checkbox, toggle:** Yes or No.
-- **date, datetime, time:** the date and time format of the site.
-- **post-selector, post-picker, media:** the title of the post or attachment.
-- **password:** dots, the value is never shown.
-
-Anything else is shown as it is stored. You can customize the column content by providing a `render` callback function
-inside the `column` array. The callback receives the raw meta value as the first argument and returns the cell's HTML,
-so it must escape what it outputs.
+By default, the column content displays the meta value or the registered default value, escaped as plain text, with the
+items of an array joined with commas. You can customize the column content by providing a `render` callback function
+inside the `column` array. The callback receives the meta value as the first argument and returns the cell's HTML, so it
+must escape what it outputs. The value is what `get_post_meta()`, `get_term_meta()` or `get_user_meta()` returns, i.e.
+an array for a meta key that isn't `single`.
 
 ```php
 register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
@@ -1246,7 +1242,7 @@ register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
     'column'            => [
         'position'   => 'before date',
         'name'       => __( 'Something', 'peroks-fields-columns' ),
-        'render'     => fn( $value ) => esc_html( strrev( $value ) ),
+        'render'     => fn( $value ) => esc_html( strrev( (string) $value ) ),
     ],
 ] );
 ```
@@ -1258,14 +1254,14 @@ callback is:
 /**
  * Renders a column cell value.
  *
- * @param string $value The meta value or the registered default value, as a string.
+ * @param mixed  $value The meta value or the registered default value.
  * @param int    $id The post, term or user ID.
  * @param string $column_name The column key, usually the same as the meta key.
  * @param array  $meta_args The registered meta args.
  *
  * @return string The rendered column cell content.
  */
-function( string $value, int $id, string $column_name, array $meta_args ): string;
+function( mixed $value, int $id, string $column_name, array $meta_args ): string;
 ```
 
 **Please note:** Native PHP functions will **fail** if too many arguments are passed. So, this will not work:
@@ -1297,7 +1293,8 @@ register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
 ### Sortable columns
 
 You can make a column **sortable** by setting the `sortable` property inside the `column` array to `true`. This will
-allow users to sort the table by clicking the column header.
+allow users to sort the table by clicking the column header. A column of an `integer` or `number` meta key sorts by its
+value, i.e. 2 before 10, any other column sorts as text.
 
 ```php
 register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
@@ -1361,7 +1358,7 @@ register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
     'column'            => [
         'position'   => 'before date',
         'name'       => __( 'Something', 'peroks-fields-columns' ),
-        'render'     => fn( $value ) => esc_html( strrev( $value ) ),
+        'render'     => fn( $value ) => esc_html( strrev( (string) $value ) ),
         'hidden'     => true,
         'sortable'   => true,
         'searchable' => true,

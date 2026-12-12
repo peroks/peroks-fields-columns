@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-11T02:29:36+00:00\n"
+"POT-Creation-Date: 2026-12-12T10:28:20+00:00\n"
 "Project-Id-Version: Fields and Columns 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/peroks-fields-columns\n"
 "X-Domain: peroks-fields-columns\n"
@@ -175,133 +175,133 @@ msgid "The definition does not exist."
 msgstr ""
 
 #: inc/admin/class-field-types.php:31
-#: inc/class-post-fields.php:78
+#: inc/class-post-fields.php:93
 #: inc/class-render.php:115
 msgid "Text"
 msgstr ""
 
 #: inc/admin/class-field-types.php:36
-#: inc/class-post-fields.php:154
+#: inc/class-post-fields.php:169
 #: inc/class-render.php:206
 msgid "Textarea"
 msgstr ""
 
 #: inc/admin/class-field-types.php:41
-#: inc/class-post-fields.php:86
+#: inc/class-post-fields.php:101
 #: inc/class-render.php:123
 msgid "Email"
 msgstr ""
 
 #: inc/admin/class-field-types.php:46
-#: inc/class-post-fields.php:90
+#: inc/class-post-fields.php:105
 #: inc/class-render.php:127
 msgid "URL"
 msgstr ""
 
 #: inc/admin/class-field-types.php:51
-#: inc/class-post-fields.php:82
+#: inc/class-post-fields.php:97
 #: inc/class-render.php:119
 msgid "Telephone"
 msgstr ""
 
 #: inc/admin/class-field-types.php:56
-#: inc/class-post-fields.php:94
+#: inc/class-post-fields.php:109
 #: inc/class-render.php:131
 msgid "Password"
 msgstr ""
 
 #: inc/admin/class-field-types.php:60
-#: inc/class-post-fields.php:98
+#: inc/class-post-fields.php:113
 #: inc/class-render.php:136
 msgid "Number"
 msgstr ""
 
 #: inc/admin/class-field-types.php:69
-#: inc/class-post-fields.php:102
+#: inc/class-post-fields.php:117
 #: inc/class-render.php:140
 msgid "Color picker"
 msgstr ""
 
 #: inc/admin/class-field-types.php:74
-#: inc/class-post-fields.php:106
+#: inc/class-post-fields.php:121
 #: inc/class-render.php:145
 msgid "Color palette"
 msgstr ""
 
 #: inc/admin/class-field-types.php:78
-#: inc/class-post-fields.php:110
+#: inc/class-post-fields.php:125
 #: inc/class-render.php:150
 msgid "Gradient palette"
 msgstr ""
 
 #: inc/admin/class-field-types.php:82
-#: inc/class-post-fields.php:118
+#: inc/class-post-fields.php:133
 #: inc/class-render.php:160
 msgid "Date"
 msgstr ""
 
 #: inc/admin/class-field-types.php:86
-#: inc/class-post-fields.php:114
+#: inc/class-post-fields.php:129
 #: inc/class-render.php:155
 msgid "Date and time"
 msgstr ""
 
 #: inc/admin/class-field-types.php:90
-#: inc/class-post-fields.php:122
+#: inc/class-post-fields.php:137
 #: inc/class-render.php:165
 msgid "Time"
 msgstr ""
 
 #: inc/admin/class-field-types.php:94
-#: inc/class-post-fields.php:130
+#: inc/class-post-fields.php:145
 #: inc/class-render.php:170
 msgid "Checkbox"
 msgstr ""
 
 #: inc/admin/class-field-types.php:98
-#: inc/class-post-fields.php:126
+#: inc/class-post-fields.php:141
 #: inc/class-render.php:175
 msgid "Toggle"
 msgstr ""
 
 #: inc/admin/class-field-types.php:102
-#: inc/class-post-fields.php:134
+#: inc/class-post-fields.php:149
 #: inc/class-render.php:180
 msgid "Multibox"
 msgstr ""
 
 #: inc/admin/class-field-types.php:107
-#: inc/class-post-fields.php:138
+#: inc/class-post-fields.php:153
 #: inc/class-render.php:186
 msgid "Radio buttons"
 msgstr ""
 
 #: inc/admin/class-field-types.php:112
-#: inc/class-post-fields.php:142
+#: inc/class-post-fields.php:157
 #: inc/class-render.php:192
 msgid "Dropdown"
 msgstr ""
 
 #: inc/admin/class-field-types.php:117
-#: inc/class-post-fields.php:158
+#: inc/class-post-fields.php:173
 #: inc/class-render.php:215
 msgid "List"
 msgstr ""
 
 #: inc/admin/class-field-types.php:121
-#: inc/class-post-fields.php:150
+#: inc/class-post-fields.php:165
 #: inc/class-render.php:197
 msgid "Post selector"
 msgstr ""
 
 #: inc/admin/class-field-types.php:126
-#: inc/class-post-fields.php:146
+#: inc/class-post-fields.php:161
 #: inc/class-render.php:201
 msgid "Post picker"
 msgstr ""
 
 #: inc/admin/class-field-types.php:131
-#: inc/class-post-fields.php:162
+#: inc/class-post-fields.php:177
 #: inc/class-render.php:220
 msgid "Media"
 msgstr ""
@@ -418,15 +418,15 @@ msgstr ""
 msgid "Use a number, \"before <column>\" or \"after <column>\" as the column position."
 msgstr ""
 
-#: inc/class-post-fields.php:167
+#: inc/class-post-fields.php:182
 #: inc/class-render.php:226
 msgid "Focal point"
 msgstr ""
 
 #. Translators: %s: column name.
-#: inc/class-post-fields.php:405
-#: inc/class-term-fields.php:424
-#: inc/class-user-fields.php:298
+#: inc/class-post-fields.php:425
+#: inc/class-term-fields.php:429
+#: inc/class-user-fields.php:303
 #, php-format
 msgid "Table ordered by %s."
 msgstr ""
@@ -521,17 +521,6 @@ msgstr ""
 #: build/editor/gradient-palette-field/index.js:1
 msgctxt "Indicates this palette is created by the user."
 msgid "Custom"
-msgstr ""
-
-#: inc/class-utils.php:530
-#: build/admin/index.js:1
-#: build/admin/index.js:7
-msgid "Yes"
-msgstr ""
-
-#: inc/class-utils.php:530
-#: build/admin/index.js:1
-msgid "No"
 msgstr ""
 
 #: build/admin/index.js:1
@@ -743,6 +732,15 @@ msgstr ""
 
 #: build/admin/index.js:1
 msgid "None"
+msgstr ""
+
+#: build/admin/index.js:1
+#: build/admin/index.js:7
+msgid "Yes"
+msgstr ""
+
+#: build/admin/index.js:1
+msgid "No"
 msgstr ""
 
 #: build/admin/index.js:1
