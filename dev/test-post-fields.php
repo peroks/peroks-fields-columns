@@ -141,7 +141,7 @@ function peroks_fields_columns_test_register_post_meta(): void {
 		'column'            => [
 			'name'       => __( 'Telephone', 'peroks-fields-columns' ),
 			'position'   => 'before date',
-			'render'     => fn( $value ) => sprintf( '! %s !', esc_html( $value ) ),
+			'render'     => fn( $value ) => sprintf( '! %s !', esc_html( (string) $value ) ),
 			'hidden'     => true,
 			'searchable' => true,
 		],

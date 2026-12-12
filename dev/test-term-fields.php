@@ -144,7 +144,7 @@ function peroks_fields_columns_test_term_meta(): void {
 		'column'            => [
 			'position'   => 'before posts',
 			'name'       => __( 'Telephone', 'peroks-fields-columns' ),
-			'render'     => fn( $value ) => sprintf( '! %s !', esc_html( $value ) ),
+			'render'     => fn( $value ) => sprintf( '! %s !', esc_html( (string) $value ) ),
 			'hidden'     => true,
 			'searchable' => true,
 		],

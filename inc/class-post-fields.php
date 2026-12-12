@@ -44,8 +44,23 @@ class Post_Fields extends Base_Sections {
 	protected function __construct() {
 		parent::__construct();
 
+		// Trigger the 'current_screen' action when quick editing a post via AJAX.
+		add_action( 'admin_init', [ $this, 'set_ajax_screen' ] );
+
 		// Initialize the post meta fields and columns on the current screen.
 		add_action( 'current_screen', [ $this, 'init' ], 5 );
+	}
+
+	/**
+	 * Triggers the 'current_screen' action when quick editing a post via AJAX.
+	 *
+	 * Core doesn't set a screen in this AJAX request, which renders the post's list table row and needs the columns.
+	 */
+	public function set_ajax_screen(): void {
+		if ( wp_doing_ajax() && 'inline-save' === filter_input( INPUT_POST, 'action' ) ) {
+			// The screen ID the request's list table uses, see wp_ajax_inline_save().
+			WP_Screen::get( sanitize_key( (string) filter_input( INPUT_POST, 'screen' ) ) )->set_current_screen();
+		}
 	}
 
 	/**
@@ -355,11 +370,16 @@ class Post_Fields extends Base_Sections {
 			}
 
 			// Get the post meta value or the registered default value.
-			$value = get_post_meta( $post_id, $column_name, $args['single'] ?? true );
-			$value = Convert::to_string( $value, Utils::get_field_separator( $args, ',' ) );
+			$value  = get_post_meta( $post_id, $column_name, $args['single'] ?? true );
+			$render = $args['column']['render'] ?? null;
 
-			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the helper, or by the render callback.
-			echo Utils::get_column_html( $value, $post_id, $column_name, $args );
+			// A render callback returns HTML and escapes it itself, the plain value is escaped here.
+			$value = is_callable( $render )
+				? call_user_func( $render, $value, $post_id, $column_name, $args )
+				: esc_html( Convert::to_string( $value ) );
+
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above, or by the render callback.
+			echo $value;
 		}, 10, 3 );
 	}
 
