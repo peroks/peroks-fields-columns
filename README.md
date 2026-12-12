@@ -1151,6 +1151,9 @@ columns in WordPress core, so setting columns are not supported.
 
 You can use fields and columns together on the same meta key, or just one of them.
 
+**Warning:** all column values are displayed transparently, to everyone who can see the list table. Don't add a column
+to a meta key whose value must not be seen.
+
 ![Sortable columns in the post list table](.wordpress-org/screenshot-06.png)
 
 ### Minimal post meta column example
