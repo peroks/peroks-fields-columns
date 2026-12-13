@@ -56,7 +56,7 @@
 		"lint:js": "wp-scripts lint-js",
 		"lint:ts": "tsc --noEmit",
 		"lint-staged": "lint-staged",
-		"package": "bin/package.sh"
+		"package": "npm run build && bin/package.sh"
 	},
 	"lint-staged": {
 		"*.css": [

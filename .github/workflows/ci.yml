@@ -9,9 +9,8 @@ jobs:
     test:
         runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@v4
-
-            - uses: actions/setup-node@v4
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
               with:
                   node-version-file: .nvmrc
                   cache: npm
@@ -23,17 +22,17 @@ jobs:
                   coverage: none
 
             - run: composer install --no-interaction --no-progress
-            - run: npm ci
-
-            - run: npx wp-scripts lint-js
-            - run: npx wp-scripts lint-style --allow-empty-input
-            - run: npx tsc --noEmit
             - run: composer lint:check
+
+            - run: npm ci
+            - run: npm run lint:css
+            - run: npm run lint:js
+            - run: npm run lint:ts
 
             - run: npm run build
             - run: npm run package
 
-            - uses: actions/upload-artifact@v4
+            - uses: actions/upload-artifact@v7
               with:
                   name: peroks-fields-columns
                   path: dist/peroks-fields-columns.zip
