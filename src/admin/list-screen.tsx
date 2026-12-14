@@ -453,7 +453,7 @@ export function ListScreen(props: ListScreenProps) {
 								<tr className="no-items">
 									<td className="colspanchange" colSpan={6}>
 										{rows.length
-											? __('No definitions match.', 'peroks-fields-columns')
+											? __('No fields or columns match.', 'peroks-fields-columns')
 											: __(
 													'No fields or columns yet. Use Add new to define the first one.',
 													'peroks-fields-columns'

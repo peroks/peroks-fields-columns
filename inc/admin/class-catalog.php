@@ -63,12 +63,27 @@ class Catalog {
 						'label'        => $this->get_registered_text( $object_type, $key, 'label', $args ),
 						'description'  => $this->get_registered_text( $object_type, $key, 'description', $args ),
 						'show_in_rest' => ! empty( $args['show_in_rest'] ),
-						'field'        => $has_field ? $this->get_field_definition( $field_types, $args ) : null,
-						'column'       => $has_column ? $this->get_column_definition( $args ) : null,
+						'field'        => null,
+						'column'       => null,
 						'subtypes'     => [],
 					];
 
-					$items[ $id ]['subtypes'][] = $subtype;
+					// Code may register the field and the column for different post types or taxonomies.
+					if ( $has_field && ! $items[ $id ]['field'] ) {
+						$items[ $id ]['field'] = $this->get_field_definition( $field_types, $args );
+
+						// Whether the block editor can show the field depends on the registration that defines it.
+						$items[ $id ]['show_in_rest'] = ! empty( $args['show_in_rest'] );
+					}
+
+					if ( $has_column ) {
+						$items[ $id ]['column'] ??= $this->get_column_definition( $args );
+					}
+
+					// The empty scope, for all post types or taxonomies, comes first and covers the others.
+					if ( [ '' ] !== $items[ $id ]['subtypes'] ) {
+						$items[ $id ]['subtypes'][] = $subtype;
+					}
 				}
 			}
 		}

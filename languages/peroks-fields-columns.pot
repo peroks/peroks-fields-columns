@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-14T22:06:25+00:00\n"
+"POT-Creation-Date: 2026-12-14T22:53:33+00:00\n"
 "Project-Id-Version: Fields and Columns 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/peroks-fields-columns\n"
 "X-Domain: peroks-fields-columns\n"
@@ -975,7 +975,7 @@ msgid "Column"
 msgstr ""
 
 #: build/admin/index.js:5
-msgid "No definitions match."
+msgid "No fields or columns match."
 msgstr ""
 
 #: build/admin/index.js:5
