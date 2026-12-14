@@ -20,8 +20,9 @@ release history.
 
 ## Getting started
 
-Go to **Settings > Fields and Columns**. The table lists the fields and columns defined for post, term and user meta.
-You can search it, filter it by meta type, edit a definition, and delete one or several.
+Go to **Settings > Fields and Columns**. The table lists the fields and columns defined for post, term and user meta,
+and the meta that a theme or plugin registers with a field or a column, with a lock on what the code defines. You can
+search it, filter it by meta type, edit a definition, and delete one or several.
 
 ![The Fields and Columns admin screen: the fields and columns defined for post, term and user meta](.wordpress-org/screenshot-01.png)
 
@@ -31,7 +32,7 @@ already registered, or **Create new meta key**.
 A definition either
 
 - **uses a meta key that is already registered**: the field and/or column is added, and the registration keeps its own
-  type, sanitizing and permissions, or
+  type, sanitizing, permissions, field and column, or
 - **defines a new meta key**: the label, type and default are set here, and the plugin registers the key with a sanitize
   callback and a permission check that match the field type.
 
@@ -58,7 +59,7 @@ WordPress lets core, themes and plugins register post, term and user meta, but g
 list table column. This plugin adds them, on top of WordPress's own meta registration:
 
 - **It works with the meta you already have.** Choose a meta key that core, your theme or a plugin registers and add a
-  field and/or a column to it. The registration keeps its own type, sanitizing and permissions.
+  field and/or a column to it. The registration keeps its own type, sanitizing, permissions, field and column.
 - **It can also define new meta for you.** Set the key, label, value type and default value on the admin screen, and the
   plugin registers the key with a sanitize callback and a permission check that match the field type.
 - **Your data stays in standard WordPress meta.** The plugin has no storage format of its own, so deactivating it leaves

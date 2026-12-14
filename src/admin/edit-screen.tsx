@@ -12,7 +12,7 @@ import type { Draft } from './draft';
 import type { Definition, EditScreenProps, RegisteredKey, Route } from './types';
 import { errorMessage, runAbility } from './ability';
 import { ColumnSection } from './column-section';
-import { emptyDraft, toDefinition, toDraft } from './draft';
+import { columnDraft, emptyDraft, fieldDraft, toDefinition, toDraft } from './draft';
 import { FieldSection } from './field-section';
 import { MetaSection } from './meta-section';
 import { setLeaveGuard } from './router';
@@ -138,6 +138,16 @@ export function EditScreen(props: EditScreenProps) {
 
 	const update = (patch: Partial<Draft>) => setDraft((current) => (current ? { ...current, ...patch } : current));
 
+	// Code wins: a field or column that the registration defines is shown as it is, read-only, and the definition holds
+	// none of it.
+	const codeField = registration?.field ?? null;
+	const codeColumn = registration?.column ?? null;
+	const shown: Draft = {
+		...draft,
+		...(codeField && fieldDraft(codeField)),
+		...(codeColumn && columnDraft(codeColumn)),
+	};
+
 	// The post types or taxonomies a registered meta key is registered for, an empty list for all of them.
 	const registeredSubtypes = (registration?.subtypes ?? []).filter(Boolean);
 
@@ -147,7 +157,15 @@ export function EditScreen(props: EditScreenProps) {
 
 		try {
 			const definition = toDefinition(draft, formData.field_types);
-			const input = { ...definition, ...(!draft.isNew && !draft.id ? { subtypes: registeredSubtypes } : {}) };
+			const subtypes = !draft.isNew && !draft.id ? { subtypes: registeredSubtypes } : {};
+
+			// Code wins: the definition holds none of what the registration defines.
+			const input = {
+				...definition,
+				field: codeField ? null : definition.field,
+				column: codeColumn ? null : definition.column,
+				...subtypes,
+			};
 
 			if (draft.id) {
 				const saved = await runAbility<Definition>('update-definition', input as Record<string, unknown>);
@@ -201,9 +219,17 @@ export function EditScreen(props: EditScreenProps) {
 		}
 	};
 
-	const title = draft.id
-		? __('Edit field and column', 'peroks-fields-columns')
-		: __('Add field and column', 'peroks-fields-columns');
+	// A key whose field and column are both in code has nothing to change.
+	const isView = Boolean(codeField && codeColumn);
+	let title: string = __('Add field and column', 'peroks-fields-columns');
+
+	if (draft.id || codeField || codeColumn) {
+		title = __('Edit field and column', 'peroks-fields-columns');
+	}
+
+	if (isView) {
+		title = __('View field and column', 'peroks-fields-columns');
+	}
 
 	return (
 		<form onSubmit={save}>
@@ -218,23 +244,26 @@ export function EditScreen(props: EditScreenProps) {
 				formData={formData}
 				registered={registered}
 				registration={registration}
+				isView={isView}
 			/>
 
 			<FieldSection
-				draft={draft}
+				draft={shown}
 				update={update}
 				formData={formData}
 				fieldTypes={fieldTypes}
 				isRestOff={isRestOff}
-				registration={registration}
+				codeField={codeField}
 			/>
 
-			<ColumnSection draft={draft} update={update} />
+			<ColumnSection draft={shown} update={update} isInCode={Boolean(codeColumn)} />
 
 			<p className="submit">
-				<Button type="submit" variant="primary" isBusy={saving} disabled={saving || !draft.key}>
-					{draft.id ? __('Save changes', 'peroks-fields-columns') : __('Create', 'peroks-fields-columns')}
-				</Button>{' '}
+				{!isView && (
+					<Button type="submit" variant="primary" isBusy={saving} disabled={saving || !draft.key}>
+						{draft.id ? __('Save changes', 'peroks-fields-columns') : __('Create', 'peroks-fields-columns')}
+					</Button>
+				)}{' '}
 				{draft.id && (
 					<Button variant="secondary" isDestructive onClick={remove}>
 						{sprintf(

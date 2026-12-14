@@ -21,6 +21,10 @@ class Catalog {
 	/**
 	 * Gets the meta keys registered by code.
 	 *
+	 * The label, description, field and column are the ones the registration has itself, not the ones filled in from a
+	 * definition. Internal keys (protected meta and the keys core registers) are left out, unless they have a field or a
+	 * column.
+	 *
 	 * @param array $input The input: an optional `object` (all object types by default) and an optional list of
 	 *                     `subtypes` (all post types or taxonomies by default).
 	 *
@@ -29,14 +33,25 @@ class Catalog {
 	public function get_registered( array $input ): array {
 		$object_types = array_filter( [ strval( $input['object'] ?? '' ) ] ) ?: Definitions::OBJECTS;
 		$subtypes     = array_map( 'strval', (array) ( $input['subtypes'] ?? [] ) );
+		$registry     = Registry::instance();
 		$items        = [];
 
 		foreach ( $object_types as $object_type ) {
+			$field_types = $this->get_object_field_types( $object_type );
+
 			foreach ( array_merge( [ '' ], $subtypes ?: $this->get_subtypes( $object_type ) ) as $subtype ) {
 				foreach ( get_registered_meta_keys( $object_type, $subtype ) as $key => $args ) {
 					$key = (string) $key;
 
-					if ( Registry::instance()->is_own( $object_type, $subtype, $key ) ) {
+					if ( $registry->is_own( $object_type, $subtype, $key ) ) {
+						continue;
+					}
+
+					$has_field  = Utils::has_field( $args ) && ! $registry->is_filled( $object_type, $key, 'field' );
+					$has_column = Utils::has_column( $args ) && ! $registry->is_filled( $object_type, $key, 'column' );
+					$is_defined = $has_field || $has_column;
+
+					if ( ! $is_defined && $this->is_internal( $object_type, $key ) ) {
 						continue;
 					}
 
@@ -48,7 +63,8 @@ class Catalog {
 						'label'        => $this->get_registered_text( $object_type, $key, 'label', $args ),
 						'description'  => $this->get_registered_text( $object_type, $key, 'description', $args ),
 						'show_in_rest' => ! empty( $args['show_in_rest'] ),
-						'has_field'    => ! empty( $args['field']['type'] ),
+						'field'        => $has_field ? $this->get_field_definition( $field_types, $args ) : null,
+						'column'       => $has_column ? $this->get_column_definition( $args ) : null,
 						'subtypes'     => [],
 					];
 
@@ -59,6 +75,90 @@ class Catalog {
 
 		ksort( $items );
 		return [ 'items' => array_values( $items ) ];
+	}
+
+	/**
+	 * Checks if a meta key is internal: protected meta or a key that core registers itself.
+	 *
+	 * Core has no marker for its own registrations, so they are listed by name. The key of the persisted preferences
+	 * starts with the table prefix of the site.
+	 *
+	 * @param string $object_type The object type.
+	 * @param string $key         The meta key.
+	 *
+	 * @return bool True if the key is internal.
+	 */
+	protected function is_internal( string $object_type, string $key ): bool {
+		global $wpdb;
+
+		$core_keys = [ 'footnotes', 'wp_pattern_sync_status', $wpdb->get_blog_prefix() . 'persisted_preferences' ];
+		return is_protected_meta( $key, $object_type ) || in_array( $key, $core_keys, true );
+	}
+
+	/**
+	 * Gets the field types that the screens of an object type support, keyed by the field type name.
+	 *
+	 * @param string $object_type The object type.
+	 *
+	 * @return array The field types.
+	 */
+	protected function get_object_field_types( string $object_type ): array {
+		return match ( $object_type ) {
+			'post'  => Post_Fields::get_field_types(),
+			'term'  => Term_Fields::get_field_types(),
+			default => User_Fields::get_field_types(),
+		};
+	}
+
+	/**
+	 * Gets the field of a registration in the shape of the field of a definition.
+	 *
+	 * Only what the admin screen shows: the type and its label, priority, scalar attributes and options. The label is
+	 * the one the screens of the object type use, so a type that the admin doesn't offer, like the focal point, has one.
+	 *
+	 * @param array $field_types The field types of the object type, see `get_object_field_types()`.
+	 * @param array $args        The registered meta args, which have a field.
+	 *
+	 * @return array The field.
+	 */
+	protected function get_field_definition( array $field_types, array $args ): array {
+		$field_type = Utils::get_field_type( $args );
+		$attributes = array_filter( (array) ( $args['field']['attributes'] ?? [] ), 'is_scalar' );
+		$options    = [];
+
+		foreach ( Utils::get_field_options( $args ) as $option ) {
+			$options[] = [
+				'value' => (string) $option['value'],
+				'label' => (string) $option['label'],
+			];
+		}
+
+		return [
+			'type'       => $field_type,
+			'label'      => strval( $field_types[ $field_type ]['name'] ?? $field_type ),
+			'priority'   => intval( $args['field']['priority'] ?? 10 ),
+			'attributes' => (object) $attributes,
+			'options'    => $options,
+		];
+	}
+
+	/**
+	 * Gets the column of a registration in the shape of the column of a definition.
+	 *
+	 * @param array $args The registered meta args, which have a column.
+	 *
+	 * @return array The column.
+	 */
+	protected function get_column_definition( array $args ): array {
+		$column = is_array( $args['column'] ) ? $args['column'] : [];
+
+		return [
+			'name'       => strval( $column['name'] ?? '' ),
+			'position'   => $column['position'] ?? null,
+			'hidden'     => ! empty( $column['hidden'] ),
+			'sortable'   => ! empty( $column['sortable'] ),
+			'searchable' => ! empty( $column['searchable'] ),
+		];
 	}
 
 	/**

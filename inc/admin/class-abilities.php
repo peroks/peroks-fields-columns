@@ -108,7 +108,7 @@ class Abilities {
 			],
 			'list-registered'    => [
 				'label'         => __( 'List registered meta keys', 'peroks-fields-columns' ),
-				'description'   => __( 'Lists the meta keys registered by code, for one object type or for all.', 'peroks-fields-columns' ),
+				'description'   => __( 'Lists the meta keys registered by code, for one object type or for all, with the field and column the registration itself defines.', 'peroks-fields-columns' ),
 				'input_schema'  => static::get_registered_input(),
 				'output_schema' => static::get_registered_output(),
 				'annotations'   => $read,
@@ -339,7 +339,37 @@ class Abilities {
 							'label'        => [ 'type' => 'string' ],
 							'description'  => [ 'type' => 'string' ],
 							'show_in_rest' => [ 'type' => 'boolean' ],
-							'has_field'    => [ 'type' => 'boolean' ],
+							'field'        => [
+								'type'        => [ 'object', 'null' ],
+								'description' => __( 'The field the registration defines itself, null for none.', 'peroks-fields-columns' ),
+								'properties'  => [
+									'type'       => [ 'type' => 'string' ],
+									'label'      => [ 'type' => 'string' ],
+									'priority'   => [ 'type' => 'integer' ],
+									'attributes' => [ 'type' => 'object' ],
+									'options'    => [
+										'type'  => 'array',
+										'items' => [
+											'type'       => 'object',
+											'properties' => [
+												'value' => [ 'type' => 'string' ],
+												'label' => [ 'type' => 'string' ],
+											],
+										],
+									],
+								],
+							],
+							'column'       => [
+								'type'        => [ 'object', 'null' ],
+								'description' => __( 'The column the registration defines itself, null for none.', 'peroks-fields-columns' ),
+								'properties'  => [
+									'name'       => [ 'type' => 'string' ],
+									'position'   => [ 'type' => [ 'string', 'integer', 'null' ] ],
+									'hidden'     => [ 'type' => 'boolean' ],
+									'sortable'   => [ 'type' => 'boolean' ],
+									'searchable' => [ 'type' => 'boolean' ],
+								],
+							],
 							'subtypes'     => [
 								'type'  => 'array',
 								'items' => [ 'type' => 'string' ],

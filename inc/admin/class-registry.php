@@ -26,7 +26,8 @@ class Registry {
 	protected array $own = [];
 
 	/**
-	 * The texts ("object|key|label" or "object|key|description") that this plugin filled in for a registration.
+	 * The parts ("object|key|label", "object|key|description", "object|key|field" or "object|key|column") that this
+	 * plugin filled in for a registration.
 	 *
 	 * @var array<string, bool>
 	 */
@@ -51,7 +52,8 @@ class Registry {
 	/**
 	 * Adds the field and column of a definition to the args of a meta registration.
 	 *
-	 * The label and description of the definition are only used when the registration has none.
+	 * Code wins: the field, column, label and description of the definition only fill in what the registration leaves
+	 * out.
 	 *
 	 * This is a public hook callback.
 	 *
@@ -69,12 +71,16 @@ class Registry {
 			return $args;
 		}
 
-		if ( $definition['field'] ) {
+		if ( $definition['field'] && ! Utils::has_field( $args ) ) {
 			$args['field'] = Field_Types::get_field_args( $definition );
+
+			$this->filled[ "{$object_type}|{$meta_key}|field" ] = true;
 		}
 
-		if ( $definition['column'] ) {
+		if ( $definition['column'] && ! Utils::has_column( $args ) ) {
 			$args['column'] = array_filter( $definition['column'], fn( mixed $value ): bool => ! is_null( $value ) && '' !== $value );
+
+			$this->filled[ "{$object_type}|{$meta_key}|column" ] = true;
 		}
 
 		// The label and description of the definition only fill in what the registration leaves empty.
@@ -135,16 +141,16 @@ class Registry {
 	}
 
 	/**
-	 * Checks if the label or description of a registered meta key comes from a definition, not from the registration.
+	 * Checks if a part of a registered meta key comes from a definition, not from the registration.
 	 *
 	 * @param string $object_type The object type.
 	 * @param string $key         The meta key.
-	 * @param string $text        Which text: `label` or `description`.
+	 * @param string $part        Which part: `label`, `description`, `field` or `column`.
 	 *
-	 * @return bool True if this plugin filled in the text.
+	 * @return bool True if this plugin filled in the part.
 	 */
-	public function is_filled( string $object_type, string $key, string $text ): bool {
-		return ! empty( $this->filled[ "{$object_type}|{$key}|{$text}" ] );
+	public function is_filled( string $object_type, string $key, string $part ): bool {
+		return ! empty( $this->filled[ "{$object_type}|{$key}|{$part}" ] );
 	}
 
 	/**

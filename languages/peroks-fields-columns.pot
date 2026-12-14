@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T10:28:20+00:00\n"
+"POT-Creation-Date: 2026-12-14T22:06:25+00:00\n"
 "Project-Id-Version: Fields and Columns 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/peroks-fields-columns\n"
 "X-Domain: peroks-fields-columns\n"
@@ -91,7 +91,7 @@ msgid "List registered meta keys"
 msgstr ""
 
 #: inc/admin/class-abilities.php:111
-msgid "Lists the meta keys registered by code, for one object type or for all."
+msgid "Lists the meta keys registered by code, for one object type or for all, with the field and column the registration itself defines."
 msgstr ""
 
 #: inc/admin/class-abilities.php:118
@@ -142,11 +142,19 @@ msgstr ""
 msgid "Whether the value is available in the REST API. Post meta has it by default, term and user meta do not."
 msgstr ""
 
-#: inc/admin/class-abilities.php:415
+#: inc/admin/class-abilities.php:344
+msgid "The field the registration defines itself, null for none."
+msgstr ""
+
+#: inc/admin/class-abilities.php:364
+msgid "The column the registration defines itself, null for none."
+msgstr ""
+
+#: inc/admin/class-abilities.php:445
 msgid "Whether the definitions and settings are deleted when the plugin is deleted."
 msgstr ""
 
-#: inc/admin/class-abilities.php:439
+#: inc/admin/class-abilities.php:469
 msgid "The version of the plugin that made the export. It is only information."
 msgstr ""
 
@@ -201,7 +209,7 @@ msgstr ""
 #: inc/admin/class-field-types.php:51
 #: inc/class-post-fields.php:97
 #: inc/class-render.php:119
-msgid "Telephone"
+msgid "Phone"
 msgstr ""
 
 #: inc/admin/class-field-types.php:56
@@ -544,6 +552,11 @@ msgid "Show a column in the list table"
 msgstr ""
 
 #: build/admin/index.js:1
+#: build/admin/index.js:4
+msgid "Defined in code."
+msgstr ""
+
+#: build/admin/index.js:1
 msgid "Column name"
 msgstr ""
 
@@ -621,10 +634,6 @@ msgstr ""
 
 #: build/admin/index.js:1
 msgid "The block editor needs the meta key in the REST API to show a field."
-msgstr ""
-
-#: build/admin/index.js:1
-msgid "This registration already defines a field in code. The field here replaces it."
 msgstr ""
 
 #: build/admin/index.js:1
@@ -788,11 +797,15 @@ msgid "Leave without saving? Your changes will be lost."
 msgstr ""
 
 #: build/admin/index.js:1
+msgid "Add field and column"
+msgstr ""
+
+#: build/admin/index.js:1
 msgid "Edit field and column"
 msgstr ""
 
 #: build/admin/index.js:1
-msgid "Add field and column"
+msgid "View field and column"
 msgstr ""
 
 #: build/admin/index.js:1
@@ -925,10 +938,6 @@ msgid "Create new meta key"
 msgstr ""
 
 #: build/admin/index.js:5
-msgid "field in code"
-msgstr ""
-
-#: build/admin/index.js:5
 msgid "All"
 msgstr ""
 
@@ -985,14 +994,18 @@ msgstr ""
 msgid "hidden"
 msgstr ""
 
+#: build/admin/index.js:5
+msgid "View"
+msgstr ""
+
+#: build/admin/index.js:5
+msgid "Edit"
+msgstr ""
+
 #. translators: %s: the label of a definition.
 #: build/admin/index.js:6
 #, js-format
 msgid "Select %s"
-msgstr ""
-
-#: build/admin/index.js:6
-msgid "Edit"
 msgstr ""
 
 #. translators: %s: the label of the definition that is copied.

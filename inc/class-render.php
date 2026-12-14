@@ -116,7 +116,7 @@ class Render {
 				'render_control' => [ static::class, 'text_control' ],
 			],
 			'tel'              => [
-				'name'           => __( 'Telephone', 'peroks-fields-columns' ),
+				'name'           => __( 'Phone', 'peroks-fields-columns' ),
 				'render_control' => [ static::class, 'tel_control' ],
 			],
 			'email'            => [
