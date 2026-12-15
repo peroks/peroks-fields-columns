@@ -26,8 +26,8 @@ meta key is new or already registered:
 - **New meta:** Create your own meta keys in the WordPress admin, with a field, a column or both.
 - **Existing meta:** Select meta keys that core, themes or plugins already register, and display them as fields, columns
   or both.
-- **Built on Metadata API:** Fields and columns take their label, description, type, default values and permissions from
-  the WordPress meta registration. You just choose how to show them.
+- **Built on Metadata API:** Fields and columns take their label, type and default value from the WordPress meta
+  registration. Fields also take its description and permissions. You just choose how to show them.
 - **Ultra lightweight:** Written for high performance. Nothing loads on the frontend, and assets load only on the admin
   pages that actually use them.
 - **AI support:** AI tools can manage your fields and columns through the MCP Adapter.
@@ -49,7 +49,7 @@ A definition either
 - **uses a meta key that is already registered**: the field and/or column is added, and the registration keeps its own
   type, sanitizing and permissions, or
 - **defines a new meta key**: the label, type and default are set here, and the plugin registers the key with a sanitize
-  callback and a permission check that match the field type.
+  callback that matches the field type, and a check that the user may edit the post, term or user.
 
 ![Adding a definition for a new meta key: the key, the field type and the column in the list table](.wordpress-org/screenshot-02.png)
 
@@ -158,8 +158,8 @@ For setting fields, the `section` property is **required** inside the `field` ar
 
 ### Set security callbacks
 
-Fields and Columns builds the admin UI for what you register. It adds no sanitizing or permission checks of its own, so
-set the callbacks that decide what a valid value is and who may change it.
+For what you register in code, Fields and Columns builds the admin UI and adds no sanitizing or permission checks of its
+own, so set the callbacks that decide what a valid value is and who may change it.
 
 - **`sanitize_callback`:** register one for every meta key and setting. The plugin adds none: without it, a submitted
   value is only converted to its type, and markup is stored as typed.
@@ -396,8 +396,8 @@ classes and attributes:
 Your custom field types are available for use in term meta, user meta and setting fields by setting the `type` property
 inside the `field` array to your custom field type.
 
-**Post meta fields** are implemented as React components in the **block editor** on the frontend, and require a
-different approach. See the "Post meta field types" section below for details.
+**Post meta fields** are implemented as React components in the **block editor**, and require a different approach. See
+the "Post meta field types" section below for details.
 
 The backend **field controls** are rendered in the same way across term meta, user meta and setting fields. But the
 field **wrapper** (outer HTML) must fit the different WordPress admin pages where the fields are displayed. Therefore,
@@ -458,8 +458,8 @@ The following field types are supported out of the box:
 
 ![Post fields in the block editor: text, media with a focal point, checkboxes and a color palette](.wordpress-org/screenshot-03.png)
 
-You can use your own frontend post meta field types by hooking into both the backend
-`peroks_fields_columns/post/field_types` filter **and** the frontend `peroksFieldsColumns.editor.RenderField` filter.
+You can use your own post meta field types by hooking into both the PHP `peroks_fields_columns/post/field_types` filter
+**and** the JavaScript `peroksFieldsColumns.editor.RenderField` filter.
 
 ```php
 add_filter( 'peroks_fields_columns/post/field_types', function ( array $field_types ): array {
@@ -1128,7 +1128,7 @@ field types".
 
 ### JavaScript Filters
 
-#### Frontend (JS) filters
+#### Block editor filters
 
 | Hook                                     | Description                                                                                                                                                                                                                                                                                                                                                                                                               |
 | :--------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

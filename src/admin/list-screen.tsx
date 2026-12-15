@@ -126,7 +126,7 @@ function SortHeader(props: SortHeaderProps) {
 	);
 }
 
-/** The table of defined fields and columns, with search, a filter by object type, row actions and bulk delete. */
+/** The table of fields and columns, from definitions and code, with search, filter, row actions and bulk delete. */
 export function ListScreen(props: ListScreenProps) {
 	const { navigate, notify } = props;
 	const { data: formData } = useFormData();

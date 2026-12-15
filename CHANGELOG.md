@@ -7,8 +7,9 @@
 - Columns in the post, term and user list tables.
 - Helper for simple setting pages.
 - Settings > Fields and Columns: add a field and/or column to a meta key that is already registered by code, or define a
-  new meta key, for post, term and user meta, with a table of definitions (search, filter, duplicate, delete and bulk
-  delete) and a form to add or edit one. Needs WordPress 6.9.
+  new meta key, for post, term and user meta, with a table of the definitions (search, filter, duplicate, delete and
+  bulk delete) that also lists the meta code registers with a field or a column, and a form to add or edit one. Needs
+  WordPress 6.9.
 - Abilities for every operation, which the screen runs through and AI tools can use through the MCP Adapter.
 - Each stored definition holds the version of the plugin that saved it (`plugin_version`). A definition from an older
   version is upgraded when it is read, and an export of an older format version is imported. An export of a newer one is

@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * The abilities the admin screen runs through.
  *
- * Each ability only maps its input to a method of the Definitions class, and its input and output are JSON schemas. The
+ * Each ability only maps its input to a method of Definitions, Catalog or Settings, with JSON schemas in and out. The
  * admin screen runs them through core's REST controller
  * (`/wp-abilities/v1/abilities/peroks-fields-columns/<name>/run`). Needs WordPress 6.9.
  */
