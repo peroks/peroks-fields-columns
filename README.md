@@ -8,8 +8,8 @@ release history.
 
 ## Contents
 
-- [Getting started](#getting-started)
 - [Why Fields and Columns](#why-fields-and-columns)
+- [Getting started](#getting-started)
 - [Fields](#fields)
 - [Columns](#columns)
 - [Setting pages](#setting-pages)
@@ -18,11 +18,25 @@ release history.
 - [Releases](#releases)
 - [Architecture](#architecture)
 
+## Why Fields and Columns
+
+WordPress core, themes and plugins register post, term and user meta. This plugin lets you add meta keys, edit metadata
+in admin fields and show it in list table columns:
+
+- **New meta.** Create your own meta keys in the WordPress admin, with a field, a column or both.
+- **Existing meta.** Give meta that core, your theme or a plugin already registers a field, a column or both.
+- **Built on Metadata API.** Values are ordinary meta, and stay when you deactivate or delete the plugin.
+- **AI support.** AI tools can do what the admin screen does, through WordPress Abilities and the MCP Adapter, with the
+  same permission check. The abilities may change in any release.
+- **Ultra lightweight.** It loads no scripts or styles on the frontend.
+- **For developers.** Add a `field` or `column` property to a `register_post_meta()`, `register_term_meta()` or
+  `register_meta( 'user', ... )` call, or a `field` to `register_setting()`. Columns can be hidden by default, sortable
+  and searchable. What code defines is listed on the admin screen, with a lock.
+
 ## Getting started
 
-Go to **Settings > Fields and Columns**. The table lists the fields and columns defined for post, term and user meta,
-and the meta that a theme or plugin registers with a field or a column, with a lock on what the code defines. You can
-search it, filter it by meta type, edit a definition, and delete one or several.
+Go to **Settings > Fields and Columns**. The table lists the fields and columns defined for post, term and user meta.
+You can search it, filter it by meta type, edit a definition, and delete one or several.
 
 ![The Fields and Columns admin screen: the fields and columns defined for post, term and user meta](.wordpress-org/screenshot-01.png)
 
@@ -32,7 +46,7 @@ already registered, or **Create new meta key**.
 A definition either
 
 - **uses a meta key that is already registered**: the field and/or column is added, and the registration keeps its own
-  type, sanitizing, permissions, field and column, or
+  type, sanitizing and permissions, or
 - **defines a new meta key**: the label, type and default are set here, and the plugin registers the key with a sanitize
   callback and a permission check that match the field type.
 
@@ -52,32 +66,6 @@ A definition either
 - `peroks_fields_columns/capability` filters the capability needed to manage the definitions (`manage_options` by
   default).
 - Each definition stores the version of the plugin that saved it, so later versions can upgrade an older one.
-
-## Why Fields and Columns
-
-WordPress lets core, themes and plugins register post, term and user meta, but gives that meta no editing screen and no
-list table column. This plugin adds them, on top of WordPress's own meta registration:
-
-- **It works with the meta you already have.** Choose a meta key that core, your theme or a plugin registers and add a
-  field and/or a column to it. The registration keeps its own type, sanitizing, permissions, field and column.
-- **It can also define new meta for you.** Set the key, label, value type and default value on the admin screen, and the
-  plugin registers the key with a sanitize callback and a permission check that match the field type.
-- **Your data stays in standard WordPress meta.** The plugin has no storage format of its own, so deactivating it leaves
-  every value in place.
-- **It can be automated.** Everything the admin screen does is also available as WordPress Abilities, with the same
-  permission check. The abilities may change in any release.
-- **It stays out of your public site.** It adds no scripts, styles or extra database queries there.
-- **For developers**, the same works with code: add one `field` property to the same `args` array you already pass to
-  `register_post_meta()`, `register_term_meta()`, `register_meta( 'user', ... )` or `register_setting()`, and you get a
-  rendered control for free — built straight from the label and description already in it, nonce-checked and escaped for
-  you, with 24 field types already built in. Solved once, in one place, instead of re-solved (and re-debugged) per
-  project.
-
-The same applies to admin table **Columns**: one `column` property on the same registration generates a corresponding
-column — optionally hidable, sortable, and searchable.
-
-Right-to-left languages are supported in the block editor and in classic admin. The plugin's own styles mirror with the
-page direction.
 
 ## Fields
 
@@ -286,7 +274,7 @@ On the **backend** (term meta, user meta and settings), the following field type
 
 ```
 - text             - A single text input field
-- tel              - A telephone input field
+- tel              - A phone input field
 - email            - An email input field
 - url              - A URL input field
 - password         - A password input field, with a button showing and hiding the password
@@ -442,7 +430,7 @@ The following field types are supported out of the box:
 
 ```
 - text          - A single text input field
-- tel           - A telephone input field
+- tel           - A phone input field
 - email         - An email input field
 - url           - A URL input field
 - password      - A password input field, with a button showing and hiding the password

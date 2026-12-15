@@ -12,22 +12,22 @@ Manage and display post, term and user meta as admin fields or table columns.
 
 == Description ==
 
-Go to **Settings > Fields and Columns** and use **Add new** to add a field, a column or both to post, term or user meta, with no coding. The table also lists meta that a theme or plugin registers with a field or a column, with a lock on what the code defines. A definition either
+WordPress core, themes and plugins register post, term and user meta. This plugin lets you add meta keys, edit metadata in admin fields and show it in list table columns:
 
-* **uses a meta key that is already registered**: the field and/or column is added, and the registration keeps its own type, sanitizing, permissions, field and column, or
+* **New meta.** Create your own meta keys in the WordPress admin, with a field, a column or both.
+* **Existing meta.** Give meta that core, your theme or a plugin already registers a field, a column or both.
+* **Built on Metadata API.** Values are ordinary meta, and stay when you deactivate or delete the plugin.
+* **AI support.** AI tools can do what the admin screen does, through WordPress Abilities and the MCP Adapter, with the same permission check.
+* **Ultra lightweight.** It loads no scripts or styles on the frontend.
+
+= Getting started =
+
+Go to **Settings > Fields and Columns** and use **Add new** to add a field, a column or both to post, term or user meta. A definition either
+
+* **uses a meta key that is already registered**: the field and/or column is added, and the registration keeps its own type, sanitizing and permissions, or
 * **defines a new meta key**: the label, value type and default value are set here, and the plugin registers the key with a sanitize callback and a permission check that match the field type.
 
 Fields and columns apply to the post types or taxonomies you choose, or to all of them. You can move the definitions to another site with the import and export tab.
-
-= Why Fields and Columns =
-
-WordPress lets core, themes and plugins register post, term and user meta, but gives that meta no editing screen and no list table column. This plugin adds them, on top of WordPress's own meta registration:
-
-* **It works with the meta you already have.** Choose a meta key that core, your theme or a plugin registers and add a field and/or a column to it. The registration keeps its own type, sanitizing, permissions, field and column.
-* **It can also define new meta for you.** Set the key, label, value type and default value on the admin screen, and the plugin registers the key with a sanitize callback and a permission check that match the field type.
-* **Your data stays in standard WordPress meta.** The plugin has no storage format of its own, so deactivating it leaves every value in place.
-* **It can be automated.** Everything the admin screen does is also available as WordPress Abilities, with the same permission check.
-* **It stays out of your public site.** It adds no scripts, styles or extra database queries there.
 
 = Where fields and columns appear =
 
@@ -37,11 +37,11 @@ WordPress lets core, themes and plugins register post, term and user meta, but g
 
 = Field types =
 
-Text, telephone, email, URL, password, number, color, color palette, gradient palette, date, date and time, time, checkbox, toggle, multibox, radio buttons, dropdown, post selector, post picker, textarea, list, media and focal point. Rich text fields are available on term, user and setting screens.
+Text, phone, email, URL, password, number, color, color palette, gradient palette, date, date and time, time, checkbox, toggle, multibox, radio buttons, dropdown, post selector, post picker, textarea, list, media and focal point. Rich text fields are available on term, user and setting screens.
 
 = For developers =
 
-With code, all you need to do is add a `field` or `column` property when **registering** post, term or user meta or settings with the native WordPress functions.
+With code, all you need to do is add a `field` or `column` property when **registering** post, term or user meta or settings with the native WordPress functions. Fields and columns defined in code are listed on the admin screen too, with a lock.
 
 `
 register_post_meta( 'post', 'my_subtitle', [
