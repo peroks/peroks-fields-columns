@@ -1,7 +1,17 @@
 /**
  * Internal dependencies
  */
-import type { AttributeValue, Definition, DefinitionInput, FieldType, MetaType, ObjectType, Option } from './types';
+import type {
+	AttributeValue,
+	ColumnDefinition,
+	Definition,
+	DefinitionInput,
+	FieldDefinition,
+	FieldType,
+	MetaType,
+	ObjectType,
+	Option,
+} from './types';
 
 /** The state of the definition form: a flat shape that the inputs can bind to. */
 export type Draft = {
@@ -57,13 +67,39 @@ export function emptyDraft(): Draft {
 	};
 }
 
-/** The draft of a stored definition. */
-export function toDraft(definition: Definition): Draft {
-	const { field, column, meta } = definition;
+/** The field part of a draft, from the field of a definition or of a registration. */
+export function fieldDraft(field: FieldDefinition | null): Partial<Draft> {
 	const attributes = field && !Array.isArray(field.attributes) ? field.attributes : {};
 
 	return {
+		hasField: Boolean(field),
+		fieldType: field?.type ?? 'text',
+		priority: String(field?.priority ?? 10),
+		attributes,
+		options: field?.options ?? [],
+	};
+}
+
+/** The column part of a draft, from the column of a definition or of a registration. */
+export function columnDraft(column: ColumnDefinition | null): Partial<Draft> {
+	return {
+		hasColumn: Boolean(column),
+		columnName: column?.name ?? '',
+		columnPosition: null === column?.position || undefined === column?.position ? '' : String(column.position),
+		hidden: column?.hidden ?? false,
+		sortable: column?.sortable ?? false,
+		searchable: column?.searchable ?? false,
+	};
+}
+
+/** The draft of a stored definition. */
+export function toDraft(definition: Definition): Draft {
+	const { field, column, meta } = definition;
+
+	return {
 		...emptyDraft(),
+		...fieldDraft(field),
+		...columnDraft(column),
 		id: definition.id,
 		object: definition.object,
 		subtypes: definition.subtypes,
@@ -75,17 +111,6 @@ export function toDraft(definition: Definition): Draft {
 		metaType: meta?.type ?? 'string',
 		defaultValue: null === meta?.default || undefined === meta?.default ? '' : String(meta.default),
 		showInRest: meta?.show_in_rest ?? 'post' === definition.object,
-		hasField: !!field,
-		fieldType: field?.type ?? 'text',
-		priority: String(field?.priority ?? 10),
-		attributes,
-		options: field?.options ?? [],
-		hasColumn: !!column,
-		columnName: column?.name ?? '',
-		columnPosition: null === column?.position || undefined === column?.position ? '' : String(column.position),
-		hidden: column?.hidden ?? false,
-		sortable: column?.sortable ?? false,
-		searchable: column?.searchable ?? false,
 	};
 }
 

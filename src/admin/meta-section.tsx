@@ -13,7 +13,7 @@ import { Check, Row, Section } from './form';
 
 /** The meta of a definition: the key, label and value type of new meta, or what a registered key has, and its post types. */
 export function MetaSection(props: MetaSectionProps) {
-	const { draft, update, formData, registered, registration } = props;
+	const { draft, update, formData, registered, registration, isView } = props;
 	const choicesByObject: Record<ObjectType, Choice[]> = {
 		post: formData.post_types,
 		term: formData.taxonomies,
@@ -72,7 +72,7 @@ export function MetaSection(props: MetaSectionProps) {
 		});
 
 	return (
-		<Section title={title}>
+		<Section title={title} disabled={isView}>
 			{draft.isNew && !draft.id && (
 				<Row label={__('Meta type', 'peroks-fields-columns')} htmlFor="peroks-fields-columns-object">
 					<select

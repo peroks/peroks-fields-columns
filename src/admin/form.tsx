@@ -10,14 +10,17 @@ import type { CheckProps, RowProps, SectionProps } from './types';
 
 /** A section of the form: a heading above a table of rows, like the sections of core's settings screens. */
 export function Section(props: SectionProps) {
-	const { title, children } = props;
+	const { title, disabled, children } = props;
 
+	// A disabled fieldset disables every control in it, for a section that is shown but cannot be changed.
 	return (
 		<>
 			<h2 className="title">{title}</h2>
-			<table className="form-table" role="presentation">
-				<tbody>{children}</tbody>
-			</table>
+			<fieldset className="peroks-fields-columns-fieldset" disabled={disabled}>
+				<table className="form-table" role="presentation">
+					<tbody>{children}</tbody>
+				</table>
+			</fieldset>
 		</>
 	);
 }

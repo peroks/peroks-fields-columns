@@ -48,7 +48,7 @@ class Field_Types {
 				'attributes' => $placeholder,
 			],
 			'tel'              => [
-				'label'      => __( 'Telephone', 'peroks-fields-columns' ),
+				'label'      => __( 'Phone', 'peroks-fields-columns' ),
 				'types'      => [ 'string' ],
 				'attributes' => $placeholder,
 			],

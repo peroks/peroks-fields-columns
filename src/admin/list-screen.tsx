@@ -2,16 +2,18 @@
  * WordPress dependencies
  */
 import { Button, Spinner } from '@wordpress/components';
-import { useCallback, useEffect, useMemo, useState } from '@wordpress/element';
+import { useEffect, useMemo, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 
 /**
  * Internal dependencies
  */
 import type {
+	ColumnDefinition,
 	Definition,
 	Filter,
 	FormData,
+	ListRow,
 	ListScreenProps,
 	ObjectType,
 	RegisteredKey,
@@ -33,47 +35,62 @@ function objectLabels(): Record<ObjectType, string> {
 	};
 }
 
-/** Describes where a definition applies: the object type, and the post types or taxonomies, or all of them. */
-function scopeText(definition: Definition, formData: FormData | null): [string, string] {
-	const objectLabel = objectLabels()[definition.object];
+/** Describes where a row applies: the object type, and the post types or taxonomies, or all of them. */
+function scopeText(row: ListRow, formData: FormData | null): [string, string] {
+	const objectLabel = objectLabels()[row.object];
 
-	if ('user' === definition.object) {
+	if ('user' === row.object) {
 		return [objectLabel, ''];
 	}
 
-	const choices = 'post' === definition.object ? formData?.post_types : formData?.taxonomies;
-	const names = definition.subtypes.map(
-		(subtype) => choices?.find((choice) => choice.value === subtype)?.label ?? subtype
-	);
+	const choices = 'post' === row.object ? formData?.post_types : formData?.taxonomies;
+	const names = row.subtypes.map((subtype) => choices?.find((choice) => choice.value === subtype)?.label ?? subtype);
 
 	if (names.length) {
 		return [objectLabel, names.join(', ')];
 	}
 
 	const all =
-		'post' === definition.object
+		'post' === row.object
 			? __('All post types', 'peroks-fields-columns')
 			: __('All taxonomies', 'peroks-fields-columns');
 
 	return [objectLabel, all];
 }
 
+/** A lock that marks a field or column that code defines. */
+function CodeLock() {
+	const text = __('Defined in code.', 'peroks-fields-columns');
+
+	return (
+		<span className="peroks-fields-columns-lock" title={text}>
+			<span className="dashicons dashicons-lock" aria-hidden="true" />
+			<span className="screen-reader-text">{text}</span>
+		</span>
+	);
+}
+
 /** The column options of a definition as words, i.e. `sortable` and `searchable`. */
-function columnFlags(item: Definition): string[] {
+function columnFlags(column: ColumnDefinition | null): string[] {
 	const flags: string[] = [];
 
-	if (item.column?.sortable) {
+	if (column?.sortable) {
 		flags.push(__('sortable', 'peroks-fields-columns'));
 	}
 
-	if (item.column?.searchable) {
+	if (column?.searchable) {
 		flags.push(__('searchable', 'peroks-fields-columns'));
 	}
 
-	if (item.column?.hidden) {
+	if (column?.hidden) {
 		flags.push(__('hidden', 'peroks-fields-columns'));
 	}
 	return flags;
+}
+
+/** The label of a field type, or the type name itself when the admin doesn't know it. */
+function fieldLabel(type: string, formData: FormData | null): string {
+	return formData?.field_types.find((fieldType) => fieldType.name === type)?.label ?? type;
 }
 
 /** A column header that sorts the table, marked up like core's sortable headers. */
@@ -109,12 +126,12 @@ function SortHeader(props: SortHeaderProps) {
 	);
 }
 
-/** The table of defined fields and columns, with search, a filter by object type, row actions and bulk delete. */
+/** The table of fields and columns, from definitions and code, with search, filter, row actions and bulk delete. */
 export function ListScreen(props: ListScreenProps) {
 	const { navigate, notify } = props;
 	const { data: formData } = useFormData();
 	const [items, setItems] = useState<Definition[] | null>(null);
-	const [registered, setRegistered] = useState<RegisteredKey[]>([]);
+	const [registered, setRegistered] = useState<RegisteredKey[] | null>(null);
 	const [error, setError] = useState('');
 	const [filter, setFilter] = useState<Filter>('all');
 	const [search, setSearch] = useState('');
@@ -139,60 +156,82 @@ export function ListScreen(props: ListScreenProps) {
 
 	const labels = objectLabels();
 
-	// The label of a definition, or else the label of the registered meta key it adds a field or column to.
-	const labelOf = useCallback(
-		(item: Definition) =>
-			item.label ||
-			registered.find((candidate) => candidate.object === item.object && candidate.key === item.key)?.label ||
-			item.key,
-		[registered]
-	);
-	const fieldLabel = (item: Definition) =>
-		item.field
-			? (formData?.field_types.find((type) => type.name === item.field?.type)?.label ?? item.field.type)
-			: '';
+	// The rows: the definitions, then the meta keys that code registers with a field or a column. Code wins, so a field
+	// or column that the registration defines is the one shown, else the definition's.
+	const rows = useMemo(() => {
+		const defined = (items ?? []).map((item): ListRow => {
+			const code = registered?.find((key) => key.object === item.object && key.key === item.key);
+			const ownField = item.field ? fieldLabel(item.field.type, formData) : '';
+
+			return {
+				id: item.id,
+				object: item.object,
+				key: item.key,
+				label: code?.label || item.label || item.key,
+				subtypes: item.subtypes,
+				field: code?.field?.label || ownField,
+				fieldInCode: Boolean(code?.field),
+				column: code?.column ?? item.column,
+				columnInCode: Boolean(code?.column),
+				definition: item,
+			};
+		});
+
+		const isDefined = (key: RegisteredKey) =>
+			defined.some((row) => row.object === key.object && row.key === key.key);
+		const inCode = (registered ?? []).filter((key) => (key.field || key.column) && !isDefined(key));
+		const codeRows = inCode.map((key): ListRow => ({
+			id: `${key.object}|${key.key}`,
+			object: key.object,
+			key: key.key,
+			label: key.label || key.key,
+			subtypes: key.subtypes.filter(Boolean),
+			field: key.field?.label ?? '',
+			fieldInCode: Boolean(key.field),
+			column: key.column,
+			columnInCode: Boolean(key.column),
+		}));
+
+		return [...defined, ...codeRows];
+	}, [items, registered, formData]);
 
 	const counts = useMemo(() => {
-		const result = { all: items?.length ?? 0, post: 0, term: 0, user: 0 };
-		items?.forEach((item) => result[item.object]++);
+		const result = { all: rows.length, post: 0, term: 0, user: 0 };
+		rows.forEach((row) => result[row.object]++);
 		return result;
-	}, [items]);
+	}, [rows]);
 
-	// The registered meta keys that no definition uses yet.
+	// The registered meta keys that have no row yet: no field, no column and no definition.
 	const candidates = useMemo(
-		() =>
-			registered.filter(
-				(candidate) => !items?.some((item) => item.object === candidate.object && item.key === candidate.key)
-			),
-		[registered, items]
+		() => (registered ?? []).filter((key) => !rows.some((row) => row.object === key.object && row.key === key.key)),
+		[registered, rows]
 	);
 
 	const visible = useMemo(() => {
 		const term = search.trim().toLowerCase();
-		const values: Record<SortBy, (item: Definition) => string> = {
-			label: labelOf,
-			key: (item) => item.key,
-			meta: (item) => scopeText(item, formData).join(' '),
-			field: (item) =>
-				item.field
-					? (formData?.field_types.find((type) => type.name === item.field?.type)?.label ?? item.field.type)
-					: '',
-			column: (item) => (item.column ? '1' : '0'),
+		const values: Record<SortBy, (row: ListRow) => string> = {
+			label: (row) => row.label,
+			key: (row) => row.key,
+			meta: (row) => scopeText(row, formData).join(' '),
+			field: (row) => row.field,
+			column: (row) => (row.column ? '1' : '0'),
 		};
 
-		return (items ?? [])
-			.filter((item) => {
-				const text = [values.label(item), item.key, values.field(item)].join(' ').toLowerCase();
-				return ('all' === filter || item.object === filter) && (!term || text.includes(term));
+		return rows
+			.filter((row) => {
+				const text = [row.label, row.key, values.field(row)].join(' ').toLowerCase();
+				return ('all' === filter || row.object === filter) && (!term || text.includes(term));
 			})
 			.sort((a, b) => values[sort.by](a).localeCompare(values[sort.by](b)) * ('asc' === sort.dir ? 1 : -1));
-	}, [items, labelOf, filter, search, sort, formData]);
+	}, [rows, filter, search, sort, formData]);
 
-	// Only the rows that are shown are acted on: a selection made before the filter or search changed may hold hidden rows.
-	const selectedVisible = selected.filter((id) => visible.some((item) => item.id === id));
-	const allSelected = visible.length > 0 && selectedVisible.length === visible.length;
+	// Only definitions can be selected, and only the rows that are shown are acted on: a selection made before the
+	// filter or search changed may hold hidden rows.
+	const selectable = visible.filter((row) => row.definition);
+	const selectedVisible = selected.filter((id) => selectable.some((row) => row.id === id));
+	const allSelected = selectable.length > 0 && selectedVisible.length === selectable.length;
 
-	const toggleAll = () => setSelected(allSelected ? [] : visible.map((item) => item.id));
+	const toggleAll = () => setSelected(allSelected ? [] : selectable.map((row) => row.id));
 	const toggleOne = (id: string) =>
 		setSelected((current) => (current.includes(id) ? current.filter((value) => value !== id) : [...current, id]));
 	const toggleRow = (id: string) =>
@@ -275,7 +314,7 @@ export function ListScreen(props: ListScreenProps) {
 
 	/** The bulk actions, shown above and below the table when it has rows, like core's list tables. */
 	const bulkActions = (position: 'top' | 'bottom') =>
-		visible.length > 0 && (
+		selectable.length > 0 && (
 			<div className="alignleft actions bulkactions">
 				<label className="screen-reader-text" htmlFor={`peroks-fields-columns-bulk-${position}`}>
 					{__('Bulk actions', 'peroks-fields-columns')}
@@ -320,9 +359,6 @@ export function ListScreen(props: ListScreenProps) {
 									{group.map((candidate) => (
 										<option key={candidate.key} value={`${object}|${candidate.key}`}>
 											{candidate.key} ({candidate.type})
-											{candidate.has_field
-												? ` – ${__('field in code', 'peroks-fields-columns')}`
-												: ''}
 										</option>
 									))}
 								</optgroup>
@@ -333,9 +369,9 @@ export function ListScreen(props: ListScreenProps) {
 			</div>
 
 			{error && <p className="peroks-fields-columns-error">{error}</p>}
-			{!items && !error && <Spinner />}
+			{(!items || !registered) && !error && <Spinner />}
 
-			{items && (
+			{items && registered && (
 				<>
 					<ul className="subsubsub">
 						{filters.map((value) => (
@@ -416,8 +452,8 @@ export function ListScreen(props: ListScreenProps) {
 							{!visible.length && (
 								<tr className="no-items">
 									<td className="colspanchange" colSpan={6}>
-										{items.length
-											? __('No definitions match.', 'peroks-fields-columns')
+										{rows.length
+											? __('No fields or columns match.', 'peroks-fields-columns')
 											: __(
 													'No fields or columns yet. Use Add new to define the first one.',
 													'peroks-fields-columns'
@@ -425,65 +461,77 @@ export function ListScreen(props: ListScreenProps) {
 									</td>
 								</tr>
 							)}
-							{visible.map((item) => {
-								const editRoute: Route = { view: 'edit', id: item.id };
-								const [objectName, subtypeNames] = scopeText(item, formData);
-								const flags = columnFlags(item);
+							{visible.map((row) => {
+								const { definition } = row;
+								const [objectName, subtypeNames] = scopeText(row, formData);
+								const flags = columnFlags(row.column);
+
+								// Meta registered in code with both a field and a column has nothing to change.
+								const route: Route = definition
+									? { view: 'edit', id: row.id }
+									: { view: 'new', id: '', object: row.object, key: row.key };
+								const isView = row.fieldInCode && row.columnInCode;
+								const editLabel = isView
+									? __('View', 'peroks-fields-columns')
+									: __('Edit', 'peroks-fields-columns');
 
 								return (
-									<tr
-										key={item.id}
-										className={expanded.includes(item.id) ? 'is-expanded' : undefined}
-									>
+									<tr key={row.id} className={expanded.includes(row.id) ? 'is-expanded' : undefined}>
 										<th scope="row" className="check-column">
-											<input
-												type="checkbox"
-												checked={selected.includes(item.id)}
-												onChange={() => toggleOne(item.id)}
-												aria-label={sprintf(
-													/* translators: %s: the label of a definition. */
-													__('Select %s', 'peroks-fields-columns'),
-													labelOf(item)
-												)}
-											/>
+											{definition && (
+												<input
+													type="checkbox"
+													checked={selected.includes(row.id)}
+													onChange={() => toggleOne(row.id)}
+													aria-label={sprintf(
+														/* translators: %s: the label of a definition. */
+														__('Select %s', 'peroks-fields-columns'),
+														row.label
+													)}
+												/>
+											)}
 										</th>
 										<td className="column-primary">
 											<strong>
-												<RouteLink route={editRoute} navigate={navigate} className="row-title">
-													{labelOf(item)}
+												<RouteLink route={route} navigate={navigate} className="row-title">
+													{row.label}
 												</RouteLink>
 											</strong>
 											<div className="row-actions visible">
-												<RouteLink route={editRoute} navigate={navigate}>
-													{__('Edit', 'peroks-fields-columns')}
+												<RouteLink route={route} navigate={navigate}>
+													{editLabel}
 												</RouteLink>
-												{item.meta && (
+												{definition && (
 													<>
+														{definition.meta && (
+															<>
+																{' | '}
+																<Button
+																	variant="link"
+																	disabled={busy}
+																	onClick={() => duplicate(definition)}
+																>
+																	{__('Duplicate', 'peroks-fields-columns')}
+																</Button>
+															</>
+														)}
 														{' | '}
 														<Button
 															variant="link"
+															isDestructive
 															disabled={busy}
-															onClick={() => duplicate(item)}
+															onClick={() => remove([row.id])}
 														>
-															{__('Duplicate', 'peroks-fields-columns')}
+															{__('Delete', 'peroks-fields-columns')}
 														</Button>
 													</>
 												)}
-												{' | '}
-												<Button
-													variant="link"
-													isDestructive
-													disabled={busy}
-													onClick={() => remove([item.id])}
-												>
-													{__('Delete', 'peroks-fields-columns')}
-												</Button>
 											</div>
 											{/* On narrow screens core shows only this cell. Its script only binds to tables that exist when the page loads. */}
 											<button
 												type="button"
 												className="toggle-row"
-												onClick={() => toggleRow(item.id)}
+												onClick={() => toggleRow(row.id)}
 											>
 												<span className="screen-reader-text">
 													{__('Show more details', 'peroks-fields-columns')}
@@ -491,7 +539,7 @@ export function ListScreen(props: ListScreenProps) {
 											</button>
 										</td>
 										<td data-colname={__('Key', 'peroks-fields-columns')}>
-											<code>{item.key}</code>
+											<code>{row.key}</code>
 										</td>
 										<td data-colname={__('Meta', 'peroks-fields-columns')}>
 											{objectName}
@@ -499,16 +547,18 @@ export function ListScreen(props: ListScreenProps) {
 											<span className="peroks-fields-columns-muted">{subtypeNames}</span>
 										</td>
 										<td data-colname={__('Field', 'peroks-fields-columns')}>
-											{fieldLabel(item) || '—'}
+											{row.field || '—'}
+											{row.fieldInCode && <CodeLock />}
 										</td>
 										<td data-colname={__('Column', 'peroks-fields-columns')}>
-											{item.column ? __('Yes', 'peroks-fields-columns') : '—'}
+											{row.column ? __('Yes', 'peroks-fields-columns') : '—'}
 											{flags.length > 0 && (
 												<span className="peroks-fields-columns-muted">
 													{' '}
 													({flags.join(', ')})
 												</span>
 											)}
+											{row.columnInCode && <CodeLock />}
 										</td>
 									</tr>
 								);

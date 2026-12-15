@@ -28,8 +28,16 @@ function attributeLabel(name: string): string {
 
 /** The field of a definition: its type, priority, attributes and options. */
 export function FieldSection(props: FieldSectionProps) {
-	const { draft, update, formData, fieldTypes, isRestOff, registration } = props;
+	const { draft, update, formData, fieldTypes, isRestOff, codeField } = props;
+	const isInCode = Boolean(codeField);
 	const fieldType = formData.field_types.find((type) => type.name === draft.fieldType);
+
+	// The field type of a registration is listed even if the admin doesn't offer it for this meta key.
+	const typeChoices = fieldTypes.map(({ name, label }) => ({ name, label }));
+
+	if (codeField && !typeChoices.some((choice) => choice.name === codeField.type)) {
+		typeChoices.push({ name: codeField.type, label: codeField.label });
+	}
 
 	const setAttribute = (name: string, value: string | boolean) =>
 		update({ attributes: { ...draft.attributes, [name]: value } });
@@ -40,7 +48,7 @@ export function FieldSection(props: FieldSectionProps) {
 		});
 
 	return (
-		<Section title={__('Field settings', 'peroks-fields-columns')}>
+		<Section title={__('Field settings', 'peroks-fields-columns')} disabled={isInCode}>
 			<Row label={__('Show field', 'peroks-fields-columns')}>
 				<Check
 					id="peroks-fields-columns-has-field"
@@ -58,14 +66,7 @@ export function FieldSection(props: FieldSectionProps) {
 						)}
 					</p>
 				)}
-				{!draft.id && registration?.has_field && draft.hasField && (
-					<p className="peroks-fields-columns-warning">
-						{__(
-							'This registration already defines a field in code. The field here replaces it.',
-							'peroks-fields-columns'
-						)}
-					</p>
-				)}
+				{isInCode && <p className="description">{__('Defined in code.', 'peroks-fields-columns')}</p>}
 			</Row>
 
 			{draft.hasField && (
@@ -80,9 +81,9 @@ export function FieldSection(props: FieldSectionProps) {
 							value={draft.fieldType}
 							onChange={(event) => update({ fieldType: event.target.value, attributes: {} })}
 						>
-							{fieldTypes.map((type) => (
-								<option key={type.name} value={type.name}>
-									{type.label}
+							{typeChoices.map((choice) => (
+								<option key={choice.name} value={choice.name}>
+									{choice.label}
 								</option>
 							))}
 						</select>

@@ -30,6 +30,27 @@
 		font-size: 0.75rem;
 	}
 
+	/* Marks a field or column that code defines. */
+	.peroks-fields-columns-lock {
+		color: #646970;
+		margin-inline-start: 0.25rem;
+
+		.dashicons {
+			block-size: 1rem;
+			font-size: 1rem;
+			inline-size: 1rem;
+			vertical-align: text-bottom;
+		}
+	}
+
+	/* A fieldset only disables the controls in it, so it has no box of its own. */
+	.peroks-fields-columns-fieldset {
+		border: 0;
+		margin: 0;
+		min-inline-size: 0;
+		padding: 0;
+	}
+
 	.peroks-fields-columns-error,
 	.peroks-fields-columns-warning {
 		color: #b32d2e;

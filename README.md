@@ -3,13 +3,13 @@
 [![WordPress 6.9+](https://img.shields.io/badge/WordPress-6.9%2B-21759b.svg)](https://wordpress.org/)
 [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777bb4.svg)](https://www.php.net/)
 
-Manage and display post, term and user meta as admin fields or table columns. See [CHANGELOG.md](CHANGELOG.md) for
-release history.
+Display admin fields and table columns for post, term and user meta, both new and existing. See
+[CHANGELOG.md](CHANGELOG.md) for release history.
 
 ## Contents
 
-- [Getting started](#getting-started)
 - [Why Fields and Columns](#why-fields-and-columns)
+- [Getting started](#getting-started)
 - [Fields](#fields)
 - [Columns](#columns)
 - [Setting pages](#setting-pages)
@@ -17,6 +17,22 @@ release history.
 - [Build](#build)
 - [Releases](#releases)
 - [Architecture](#architecture)
+
+## Why Fields and Columns
+
+Edit post, term and user meta in fields on admin screens, and see it in columns you can sort and search, whether the
+meta key is new or already registered:
+
+- **New meta:** Create your own meta keys in the WordPress admin, with a field, a column or both.
+- **Existing meta:** Select meta keys that core, themes or plugins already register, and display them as fields, columns
+  or both.
+- **Built on Metadata API:** Fields and columns take their label, type and default value from the WordPress meta
+  registration. Fields also take its description and permissions. You just choose how to show them.
+- **Ultra lightweight:** Written for high performance. Nothing loads on the frontend, and assets load only on the admin
+  pages that actually use them.
+- **AI support:** AI tools can manage your fields and columns through the MCP Adapter.
+- **For developers:** Add a `field` or `column` property to a `register_post_meta()`, `register_term_meta()` or
+  `register_meta( 'user', ... )` call, or a `field` to `register_setting()`.
 
 ## Getting started
 
@@ -33,7 +49,7 @@ A definition either
 - **uses a meta key that is already registered**: the field and/or column is added, and the registration keeps its own
   type, sanitizing and permissions, or
 - **defines a new meta key**: the label, type and default are set here, and the plugin registers the key with a sanitize
-  callback and a permission check that match the field type.
+  callback that matches the field type, and a check that the user may edit the post, term or user.
 
 ![Adding a definition for a new meta key: the key, the field type and the column in the list table](.wordpress-org/screenshot-02.png)
 
@@ -48,35 +64,10 @@ A definition either
 - **Settings** sets whether the definitions and settings are deleted when the plugin is deleted. Stored meta values are
   always kept.
 - Everything the screen does is also available as abilities in the `peroks-fields-columns` category (WordPress 6.9).
+  They may change in any release.
 - `peroks_fields_columns/capability` filters the capability needed to manage the definitions (`manage_options` by
   default).
 - Each definition stores the version of the plugin that saved it, so later versions can upgrade an older one.
-
-## Why Fields and Columns
-
-WordPress lets core, themes and plugins register post, term and user meta, but gives that meta no editing screen and no
-list table column. This plugin adds them, on top of WordPress's own meta registration:
-
-- **It works with the meta you already have.** Choose a meta key that core, your theme or a plugin registers and add a
-  field and/or a column to it. The registration keeps its own type, sanitizing and permissions.
-- **It can also define new meta for you.** Set the key, label, value type and default value on the admin screen, and the
-  plugin registers the key with a sanitize callback and a permission check that match the field type.
-- **Your data stays in standard WordPress meta.** The plugin has no storage format of its own, so deactivating it leaves
-  every value in place.
-- **It can be automated.** Everything the admin screen does is also available as WordPress Abilities, with the same
-  permission check. The abilities may change in any release.
-- **It stays out of your public site.** It adds no scripts, styles or extra database queries there.
-- **For developers**, the same works with code: add one `field` property to the same `args` array you already pass to
-  `register_post_meta()`, `register_term_meta()`, `register_meta( 'user', ... )` or `register_setting()`, and you get a
-  rendered control for free — built straight from the label and description already in it, nonce-checked and escaped for
-  you, with 24 field types already built in. Solved once, in one place, instead of re-solved (and re-debugged) per
-  project.
-
-The same applies to admin table **Columns**: one `column` property on the same registration generates a corresponding
-column — optionally hidable, sortable, and searchable.
-
-Right-to-left languages are supported in the block editor and in classic admin. The plugin's own styles mirror with the
-page direction.
 
 ## Fields
 
@@ -167,8 +158,8 @@ For setting fields, the `section` property is **required** inside the `field` ar
 
 ### Set security callbacks
 
-Fields and Columns builds the admin UI for what you register. It adds no sanitizing or permission checks of its own, so
-set the callbacks that decide what a valid value is and who may change it.
+For what you register in code, Fields and Columns builds the admin UI and adds no sanitizing or permission checks of its
+own, so set the callbacks that decide what a valid value is and who may change it.
 
 - **`sanitize_callback`:** register one for every meta key and setting. The plugin adds none: without it, a submitted
   value is only converted to its type, and markup is stored as typed.
@@ -285,7 +276,7 @@ On the **backend** (term meta, user meta and settings), the following field type
 
 ```
 - text             - A single text input field
-- tel              - A telephone input field
+- tel              - A phone input field
 - email            - An email input field
 - url              - A URL input field
 - password         - A password input field, with a button showing and hiding the password
@@ -405,8 +396,8 @@ classes and attributes:
 Your custom field types are available for use in term meta, user meta and setting fields by setting the `type` property
 inside the `field` array to your custom field type.
 
-**Post meta fields** are implemented as React components in the **block editor** on the frontend, and require a
-different approach. See the "Post meta field types" section below for details.
+**Post meta fields** are implemented as React components in the **block editor**, and require a different approach. See
+the "Post meta field types" section below for details.
 
 The backend **field controls** are rendered in the same way across term meta, user meta and setting fields. But the
 field **wrapper** (outer HTML) must fit the different WordPress admin pages where the fields are displayed. Therefore,
@@ -441,7 +432,7 @@ The following field types are supported out of the box:
 
 ```
 - text          - A single text input field
-- tel           - A telephone input field
+- tel           - A phone input field
 - email         - An email input field
 - url           - A URL input field
 - password      - A password input field, with a button showing and hiding the password
@@ -467,8 +458,8 @@ The following field types are supported out of the box:
 
 ![Post fields in the block editor: text, media with a focal point, checkboxes and a color palette](.wordpress-org/screenshot-03.png)
 
-You can use your own frontend post meta field types by hooking into both the backend
-`peroks_fields_columns/post/field_types` filter **and** the frontend `peroksFieldsColumns.editor.RenderField` filter.
+You can use your own post meta field types by hooking into both the PHP `peroks_fields_columns/post/field_types` filter
+**and** the JavaScript `peroksFieldsColumns.editor.RenderField` filter.
 
 ```php
 add_filter( 'peroks_fields_columns/post/field_types', function ( array $field_types ): array {
@@ -1137,7 +1128,7 @@ field types".
 
 ### JavaScript Filters
 
-#### Frontend (JS) filters
+#### Block editor filters
 
 | Hook                                     | Description                                                                                                                                                                                                                                                                                                                                                                                                               |
 | :--------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

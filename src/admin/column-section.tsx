@@ -11,10 +11,10 @@ import { Check, Row, Section } from './form';
 
 /** The column of a definition: its name, position and options. */
 export function ColumnSection(props: ColumnSectionProps) {
-	const { draft, update } = props;
+	const { draft, update, isInCode } = props;
 
 	return (
-		<Section title={__('Column settings', 'peroks-fields-columns')}>
+		<Section title={__('Column settings', 'peroks-fields-columns')} disabled={isInCode}>
 			<Row label={__('Show column', 'peroks-fields-columns')}>
 				<Check
 					id="peroks-fields-columns-has-column"
@@ -23,6 +23,7 @@ export function ColumnSection(props: ColumnSectionProps) {
 				>
 					{__('Show a column in the list table', 'peroks-fields-columns')}
 				</Check>
+				{isInCode && <p className="description">{__('Defined in code.', 'peroks-fields-columns')}</p>}
 			</Row>
 
 			{draft.hasColumn && (

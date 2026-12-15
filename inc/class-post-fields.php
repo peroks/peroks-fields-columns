@@ -94,7 +94,7 @@ class Post_Fields extends Base_Sections {
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'tel'              => [
-				'name'            => __( 'Telephone', 'peroks-fields-columns' ),
+				'name'            => __( 'Phone', 'peroks-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'email'            => [

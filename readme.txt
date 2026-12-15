@@ -8,26 +8,26 @@ Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Manage and display post, term and user meta as admin fields or table columns.
+Display admin fields and table columns for post, term and user meta, both new and existing.
 
 == Description ==
 
-Go to **Settings > Fields and Columns** and use **Add new** to add a field, a column or both to post, term or user meta, with no coding. A definition either
+Edit post, term and user meta in fields on admin screens, and see it in columns you can sort and search, whether the meta key is new or already registered:
+
+* **New meta:** Create your own meta keys in the WordPress admin, with a field, a column or both.
+* **Existing meta:** Select meta keys that core, themes or plugins already register, and display them as fields, columns or both.
+* **Built on Metadata API:** Fields and columns take their label, type and default value from the WordPress meta registration. Fields also take its description and permissions. You just choose how to show them.
+* **Ultra lightweight:** Written for high performance. Nothing loads on the frontend, and assets load only on the admin pages that actually use them.
+* **AI support:** AI tools can manage your fields and columns through the MCP Adapter.
+
+= Getting started =
+
+Go to **Settings > Fields and Columns** and use **Add new** to add a field, a column or both to post, term or user meta. A definition either
 
 * **uses a meta key that is already registered**: the field and/or column is added, and the registration keeps its own type, sanitizing and permissions, or
-* **defines a new meta key**: the label, value type and default value are set here, and the plugin registers the key with a sanitize callback and a permission check that match the field type.
+* **defines a new meta key**: the label, value type and default value are set here, and the plugin registers the key with a sanitize callback that matches the field type, and a check that the user may edit the post, term or user.
 
 Fields and columns apply to the post types or taxonomies you choose, or to all of them. You can move the definitions to another site with the import and export tab.
-
-= Why Fields and Columns =
-
-WordPress lets core, themes and plugins register post, term and user meta, but gives that meta no editing screen and no list table column. This plugin adds them, on top of WordPress's own meta registration:
-
-* **It works with the meta you already have.** Choose a meta key that core, your theme or a plugin registers and add a field and/or a column to it. The registration keeps its own type, sanitizing and permissions.
-* **It can also define new meta for you.** Set the key, label, value type and default value on the admin screen, and the plugin registers the key with a sanitize callback and a permission check that match the field type.
-* **Your data stays in standard WordPress meta.** The plugin has no storage format of its own, so deactivating it leaves every value in place.
-* **It can be automated.** Everything the admin screen does is also available as WordPress Abilities, with the same permission check.
-* **It stays out of your public site.** It adds no scripts, styles or extra database queries there.
 
 = Where fields and columns appear =
 
@@ -37,11 +37,11 @@ WordPress lets core, themes and plugins register post, term and user meta, but g
 
 = Field types =
 
-Text, telephone, email, URL, password, number, color, color palette, gradient palette, date, date and time, time, checkbox, toggle, multibox, radio buttons, dropdown, post selector, post picker, textarea, list, media and focal point. Rich text fields are available on term, user and setting screens.
+Text, phone, email, URL, password, number, color, color palette, gradient palette, date, date and time, time, checkbox, toggle, multibox, radio buttons, dropdown, post selector, post picker, textarea, list, media and focal point. Rich text fields are available on term, user and setting screens.
 
 = For developers =
 
-With code, all you need to do is add a `field` or `column` property when **registering** post, term or user meta or settings with the native WordPress functions.
+With code, all you need to do is add a `field` or `column` property when **registering** post, term or user meta with the native WordPress functions, or a `field` property when registering a setting. Fields and columns defined in code are listed on the admin screen too, with a lock.
 
 `
 register_post_meta( 'post', 'my_subtitle', [
@@ -65,7 +65,7 @@ The uncompressed JavaScript, TypeScript and CSS, the build tools and the full do
 == Installation ==
 
 1. Install and activate the plugin from the Plugins screen.
-2. Go to Settings > Fields and Columns and add a field or a column, or add a `field` or `column` property to your meta or setting registrations in code.
+2. Go to Settings > Fields and Columns and add a field or a column. With code, add a `field` or `column` property to a meta registration, or a `field` property to a setting registration.
 
 == Frequently Asked Questions ==
 
@@ -99,7 +99,7 @@ The meta key must be registered with `show_in_rest`, and you must be allowed to 
 
 = Does the plugin sanitize values or check permissions? =
 
-A post, term or user meta field is only shown to a user who may edit it. For a meta key you define on the admin screen the plugin registers a sanitize callback and a permission check that match the field type. For meta and settings you register in code the rules are yours: register a `sanitize_callback` for every meta key and setting, and an `auth_callback` to restrict who can edit a meta key. A setting page can be saved by users with its `capability`, `manage_options` by default.
+A post, term or user meta field is only shown to a user who may edit it, but a column shows its value to everyone who can see the list. For a meta key you define on the admin screen the plugin registers a sanitize callback that matches the field type, and a check that the user may edit the post, term or user. For meta and settings you register in code the rules are yours: register a `sanitize_callback` for every meta key and setting, and an `auth_callback` to restrict who can edit a meta key. A setting page can be saved by users with its `capability`, `manage_options` by default.
 
 == Screenshots ==
 
@@ -114,4 +114,4 @@ A post, term or user meta field is only shown to a user who may edit it. For a m
 
 = 2.0.0 =
 * Initial public release, numbered 2.0.0 because it follows a private 1.x plugin.
-* Settings > Fields and Columns: add fields and columns to post, term and user meta without code, with import and export of the definitions.
+* Settings > Fields and Columns: add fields and columns to post, term and user meta, with import and export of the definitions.

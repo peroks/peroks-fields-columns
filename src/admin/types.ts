@@ -22,6 +22,9 @@ export type FieldDefinition = {
 	options: Option[];
 };
 
+/** The field of a registration: a field of a definition with the label of its type. */
+export type RegisteredField = FieldDefinition & { label: string };
+
 export type ColumnDefinition = {
 	name: string;
 	position: string | number | null;
@@ -85,8 +88,24 @@ export type RegisteredKey = {
 	label: string;
 	description: string;
 	show_in_rest: boolean;
-	has_field: boolean;
+	field: RegisteredField | null;
+	column: ColumnDefinition | null;
 	subtypes: string[];
+};
+
+/** A row of the list: a definition, or a meta key that code registers with a field or a column. */
+export type ListRow = {
+	id: string;
+	object: ObjectType;
+	key: string;
+	label: string;
+	subtypes: string[];
+	/** The label of the field type, empty for no field. */
+	field: string;
+	fieldInCode: boolean;
+	column: ColumnDefinition | null;
+	columnInCode: boolean;
+	definition?: Definition;
 };
 
 export type View = 'list' | 'new' | 'edit' | 'import-export' | 'settings';
@@ -114,6 +133,7 @@ export type Sort = { by: SortBy; dir: 'asc' | 'desc' };
 
 export type SectionProps = {
 	title: string;
+	disabled?: boolean;
 	children: ReactNode;
 };
 
@@ -185,6 +205,7 @@ export type MetaSectionProps = {
 	formData: FormData;
 	registered: RegisteredKey[] | null;
 	registration?: RegisteredKey;
+	isView: boolean;
 };
 
 export type FieldSectionProps = {
@@ -193,10 +214,11 @@ export type FieldSectionProps = {
 	formData: FormData;
 	fieldTypes: FieldType[];
 	isRestOff: boolean;
-	registration?: RegisteredKey;
+	codeField: RegisteredField | null;
 };
 
 export type ColumnSectionProps = {
 	draft: Draft;
 	update: SectionUpdate;
+	isInCode: boolean;
 };
