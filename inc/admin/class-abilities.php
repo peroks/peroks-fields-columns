@@ -163,6 +163,8 @@ class Abilities {
 				'meta'                => [
 					'annotations'  => $ability['annotations'] ?? [],
 					'show_in_rest' => true,
+					// Opens the ability to AI tools through the MCP Adapter, which hides abilities by default.
+					'mcp'          => [ 'public' => true ],
 				],
 			];
 
