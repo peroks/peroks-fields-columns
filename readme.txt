@@ -8,17 +8,17 @@ Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Manage and display post, term and user meta as admin fields or table columns.
+Display admin fields and table columns for post, term and user meta, both new and existing.
 
 == Description ==
 
-WordPress core, themes and plugins register post, term and user meta. This plugin lets you add meta keys, edit metadata in admin fields and show it in list table columns:
+Edit post, term and user meta in fields on admin screens, and see it in columns you can sort and search, whether the meta key is new or already registered:
 
-* **New meta.** Create your own meta keys in the WordPress admin, with a field, a column or both.
-* **Existing meta.** Give meta that core, your theme or a plugin already registers a field, a column or both.
-* **Built on Metadata API.** Values are ordinary meta, and stay when you deactivate or delete the plugin.
-* **AI support.** AI tools can do what the admin screen does, through WordPress Abilities and the MCP Adapter, with the same permission check.
-* **Ultra lightweight.** It loads no scripts or styles on the frontend.
+* **New meta:** Create your own meta keys in the WordPress admin, with a field, a column or both.
+* **Existing meta:** Select meta keys that core, themes or plugins already register, and display them as fields, columns or both.
+* **Built on Metadata API:** Fields and columns take their label, description, type, default values and permissions from the WordPress meta registration. You just choose how to show them.
+* **Ultra lightweight:** Written for high performance. Nothing loads on the frontend, and assets load only on the admin pages that actually use them.
+* **AI support:** AI tools can manage your fields and columns through the MCP Adapter.
 
 = Getting started =
 

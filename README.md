@@ -3,8 +3,8 @@
 [![WordPress 6.9+](https://img.shields.io/badge/WordPress-6.9%2B-21759b.svg)](https://wordpress.org/)
 [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777bb4.svg)](https://www.php.net/)
 
-Manage and display post, term and user meta as admin fields or table columns. See [CHANGELOG.md](CHANGELOG.md) for
-release history.
+Display admin fields and table columns for post, term and user meta, both new and existing. See
+[CHANGELOG.md](CHANGELOG.md) for release history.
 
 ## Contents
 
@@ -20,18 +20,19 @@ release history.
 
 ## Why Fields and Columns
 
-WordPress core, themes and plugins register post, term and user meta. This plugin lets you add meta keys, edit metadata
-in admin fields and show it in list table columns:
+Edit post, term and user meta in fields on admin screens, and see it in columns you can sort and search, whether the
+meta key is new or already registered:
 
-- **New meta.** Create your own meta keys in the WordPress admin, with a field, a column or both.
-- **Existing meta.** Give meta that core, your theme or a plugin already registers a field, a column or both.
-- **Built on Metadata API.** Values are ordinary meta, and stay when you deactivate or delete the plugin.
-- **AI support.** AI tools can do what the admin screen does, through WordPress Abilities and the MCP Adapter, with the
-  same permission check. The abilities may change in any release.
-- **Ultra lightweight.** It loads no scripts or styles on the frontend.
-- **For developers.** Add a `field` or `column` property to a `register_post_meta()`, `register_term_meta()` or
-  `register_meta( 'user', ... )` call, or a `field` to `register_setting()`. Columns can be hidden by default, sortable
-  and searchable. What code defines is listed on the admin screen, with a lock.
+- **New meta:** Create your own meta keys in the WordPress admin, with a field, a column or both.
+- **Existing meta:** Select meta keys that core, themes or plugins already register, and display them as fields, columns
+  or both.
+- **Built on Metadata API:** Fields and columns take their label, description, type, default values and permissions from
+  the WordPress meta registration. You just choose how to show them.
+- **Ultra lightweight:** Written for high performance. Nothing loads on the frontend, and assets load only on the admin
+  pages that actually use them.
+- **AI support:** AI tools can manage your fields and columns through the MCP Adapter.
+- **For developers:** Add a `field` or `column` property to a `register_post_meta()`, `register_term_meta()` or
+  `register_meta( 'user', ... )` call, or a `field` to `register_setting()`.
 
 ## Getting started
 
@@ -63,6 +64,7 @@ A definition either
 - **Settings** sets whether the definitions and settings are deleted when the plugin is deleted. Stored meta values are
   always kept.
 - Everything the screen does is also available as abilities in the `peroks-fields-columns` category (WordPress 6.9).
+  They may change in any release.
 - `peroks_fields_columns/capability` filters the capability needed to manage the definitions (`manage_options` by
   default).
 - Each definition stores the version of the plugin that saved it, so later versions can upgrade an older one.
