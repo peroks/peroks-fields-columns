@@ -27,7 +27,7 @@ export function createOpacitySlider(label: string, onChange: (opacity: number) =
 
 	const output = document.createElement('output');
 	const element = document.createElement('label');
-	element.className = 'peroks-fields-columns-opacity-slider';
+	element.className = 'peroks-meta-fields-columns-opacity-slider';
 	element.append(label, slider, output);
 
 	const setOpacity: OpacitySlider['setOpacity'] = (opacity) => {

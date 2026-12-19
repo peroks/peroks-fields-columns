@@ -2,11 +2,11 @@
 /**
  * Implements the singleton pattern.
  *
- * @package peroks-fields-columns
+ * @package peroks-meta-fields-columns
  */
 
 declare( strict_types = 1 );
-namespace Peroks\Fields_Columns;
+namespace Peroks\Meta_Fields_Columns;
 
 defined( 'ABSPATH' ) || exit;
 

@@ -19,6 +19,6 @@ jobs:
 
             - uses: 10up/action-wordpress-plugin-deploy@stable
               env:
-                  SLUG: peroks-fields-columns
+                  SLUG: peroks-meta-fields-columns
                   SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
                   SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}

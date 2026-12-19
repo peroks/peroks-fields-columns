@@ -47,13 +47,16 @@ function useOrigins<Preset>(kind: keyof typeof KINDS): Origin<Preset>[] {
 	) as [Preset[] | undefined, Preset[] | undefined, Preset[] | undefined, boolean | undefined];
 
 	const origins = [
-		{ name: _x('Theme', 'Indicates this palette comes from the theme.', 'peroks-fields-columns'), presets: theme },
 		{
-			name: _x('Default', 'Indicates this palette comes from WordPress.', 'peroks-fields-columns'),
+			name: _x('Theme', 'Indicates this palette comes from the theme.', 'peroks-meta-fields-columns'),
+			presets: theme,
+		},
+		{
+			name: _x('Default', 'Indicates this palette comes from WordPress.', 'peroks-meta-fields-columns'),
 			presets: showDefaults ? defaults : [],
 		},
 		{
-			name: _x('Custom', 'Indicates this palette is created by the user.', 'peroks-fields-columns'),
+			name: _x('Custom', 'Indicates this palette is created by the user.', 'peroks-meta-fields-columns'),
 			presets: custom,
 		},
 	];

@@ -9,7 +9,7 @@ import { createRoot } from '@wordpress/element';
 import './style.css';
 import { App } from './app';
 
-const element = document.getElementById('peroks-fields-columns-admin');
+const element = document.getElementById('peroks-meta-fields-columns-admin');
 
 if (element) {
 	createRoot(element).render(<App />);

@@ -12,7 +12,7 @@ import type { FieldProps, FieldTypeSettings } from './types';
 /**
  * Registers a built-in field type for the post panel.
  *
- * Built-in field types use the same `peroksFieldsColumns.editor.RenderField` filter
+ * Built-in field types use the same `peroksMetaFieldsColumns.editor.RenderField` filter
  * as custom field types, at an early priority. A filter at the default priority
  * receives the built-in field, and can return it, wrap it or replace it.
  *
@@ -23,8 +23,8 @@ export function registerFieldType(name: string, settings: FieldTypeSettings): vo
 	const { field: Field } = settings;
 
 	addFilter(
-		'peroksFieldsColumns.editor.RenderField',
-		`peroks-fields-columns/${name}`,
+		'peroksMetaFieldsColumns.editor.RenderField',
+		`peroks-meta-fields-columns/${name}`,
 		(element: Element | null, props: FieldProps) => {
 			if (!element && props.fieldType === name) {
 				return <Field {...props} />;

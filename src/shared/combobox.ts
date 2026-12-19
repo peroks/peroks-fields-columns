@@ -66,7 +66,7 @@ export function createCombobox<T>(
 
 	const list = document.createElement('ul');
 	list.id = listId;
-	list.className = 'peroks-fields-columns-suggestions';
+	list.className = 'peroks-meta-fields-columns-suggestions';
 	list.setAttribute('role', 'listbox');
 	list.hidden = true;
 

@@ -21,7 +21,7 @@ import { createOpacitySlider } from '../../shared/opacity-slider';
 function initAlphaPicker($, input) {
 	let opacity = splitColor(input.value).opacity;
 
-	const slider = createOpacitySlider(__('Opacity', 'peroks-fields-columns'), (value) => {
+	const slider = createOpacitySlider(__('Opacity', 'peroks-meta-fields-columns'), (value) => {
 		opacity = value;
 		write(splitColor(input.value).base);
 	});
@@ -33,8 +33,8 @@ function initAlphaPicker($, input) {
 
 		slider.setDisabled(!base);
 		slider.setOpacity(opacity);
-		swatch.style.setProperty('--peroks-fields-columns-color', input.value);
-		swatch.classList.toggle('peroks-fields-columns-translucent', Boolean(base) && opacity < 1);
+		swatch.style.setProperty('--peroks-meta-fields-columns-color', input.value);
+		swatch.classList.toggle('peroks-meta-fields-columns-translucent', Boolean(base) && opacity < 1);
 	};
 
 	const write = (base) => {

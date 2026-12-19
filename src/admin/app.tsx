@@ -42,7 +42,7 @@ export function App() {
 			/>
 			{hasTabs && (
 				<>
-					<h1>{__('Fields and Columns', 'peroks-fields-columns')}</h1>
+					<h1>{__('Peroks Meta Fields and Columns', 'peroks-meta-fields-columns')}</h1>
 					<Tabs route={route} navigate={navigate} />
 				</>
 			)}

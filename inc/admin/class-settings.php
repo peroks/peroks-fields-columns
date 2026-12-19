@@ -2,11 +2,11 @@
 /**
  * The general settings of the plugin.
  *
- * @package peroks-fields-columns
+ * @package peroks-meta-fields-columns
  */
 
 declare( strict_types = 1 );
-namespace Peroks\Fields_Columns;
+namespace Peroks\Meta_Fields_Columns;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -25,7 +25,7 @@ class Settings {
 	 *
 	 * @var string The option name.
 	 */
-	const OPTION = 'peroks_fields_columns_settings';
+	const OPTION = 'peroks_meta_fields_columns_settings';
 
 	/**
 	 * Gets the default settings.

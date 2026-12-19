@@ -2,11 +2,11 @@
 /**
  * Abstract base class for registering and handling sections.
  *
- * @package peroks-fields-columns
+ * @package peroks-meta-fields-columns
  */
 
 declare( strict_types = 1 );
-namespace Peroks\Fields_Columns;
+namespace Peroks\Meta_Fields_Columns;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -87,7 +87,7 @@ abstract class Base_Sections extends Base_Fields {
 			$section_fields[ $key ] = $args;
 
 			$merged[ $section_key ] = [
-				'label'       => $sections[ $section_key ]['label'] ?? __( 'Settings', 'peroks-fields-columns' ),
+				'label'       => $sections[ $section_key ]['label'] ?? __( 'Settings', 'peroks-meta-fields-columns' ),
 				'description' => $sections[ $section_key ]['description'] ?? '',
 				'priority'    => $sections[ $section_key ]['priority'] ?? 10,
 				'open'        => boolval( $sections[ $section_key ]['open'] ?? false ),

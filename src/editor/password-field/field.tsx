@@ -38,8 +38,8 @@ export default function Field(props: FieldProps) {
 						size="small"
 						label={
 							isVisible
-								? __('Hide password', 'peroks-fields-columns')
-								: __('Show password', 'peroks-fields-columns')
+								? __('Hide password', 'peroks-meta-fields-columns')
+								: __('Show password', 'peroks-meta-fields-columns')
 						}
 					/>
 				</InputControlSuffixWrapper>

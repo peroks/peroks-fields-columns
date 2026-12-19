@@ -2,11 +2,11 @@
 /**
  * The abilities the admin screen runs through.
  *
- * @package peroks-fields-columns
+ * @package peroks-meta-fields-columns
  */
 
 declare( strict_types = 1 );
-namespace Peroks\Fields_Columns;
+namespace Peroks\Meta_Fields_Columns;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * Each ability only maps its input to a method of Definitions, Catalog or Settings, with JSON schemas in and out. The
  * admin screen runs them through core's REST controller
- * (`/wp-abilities/v1/abilities/peroks-fields-columns/<name>/run`). Needs WordPress 6.9.
+ * (`/wp-abilities/v1/abilities/peroks-meta-fields-columns/<name>/run`). Needs WordPress 6.9.
  */
 class Abilities {
 	use Singleton;
@@ -25,7 +25,7 @@ class Abilities {
 	 *
 	 * @var string The category slug.
 	 */
-	const CATEGORY = 'peroks-fields-columns';
+	const CATEGORY = 'peroks-meta-fields-columns';
 
 	/**
 	 * Constructor.
@@ -45,8 +45,8 @@ class Abilities {
 	 */
 	public function register_category(): void {
 		wp_register_ability_category( static::CATEGORY, [
-			'label'       => __( 'Fields and Columns', 'peroks-fields-columns' ),
-			'description' => __( 'Define the fields and columns of meta keys.', 'peroks-fields-columns' ),
+			'label'       => __( 'Peroks Meta Fields and Columns', 'peroks-meta-fields-columns' ),
+			'description' => __( 'Define the fields and columns of meta keys.', 'peroks-meta-fields-columns' ),
 		] );
 	}
 
@@ -66,38 +66,38 @@ class Abilities {
 
 		$abilities = [
 			'list-definitions'   => [
-				'label'         => __( 'List definitions', 'peroks-fields-columns' ),
-				'description'   => __( 'Lists the defined fields and columns in table order.', 'peroks-fields-columns' ),
+				'label'         => __( 'List definitions', 'peroks-meta-fields-columns' ),
+				'description'   => __( 'Lists the defined fields and columns in table order.', 'peroks-meta-fields-columns' ),
 				'output_schema' => static::get_list_output(),
 				'annotations'   => $read,
 				'execute'       => fn() => $definitions->get_items(),
 			],
 			'get-definition'     => [
-				'label'         => __( 'Get a definition', 'peroks-fields-columns' ),
-				'description'   => __( 'Gets one defined field or column by its ID.', 'peroks-fields-columns' ),
+				'label'         => __( 'Get a definition', 'peroks-meta-fields-columns' ),
+				'description'   => __( 'Gets one defined field or column by its ID.', 'peroks-meta-fields-columns' ),
 				'input_schema'  => static::get_id_input(),
 				'output_schema' => static::get_definition(),
 				'annotations'   => $read,
 				'execute'       => fn( $input ) => $definitions->get_item( (array) $input ),
 			],
 			'create-definition'  => [
-				'label'         => __( 'Create a definition', 'peroks-fields-columns' ),
-				'description'   => __( 'Adds a field and/or a column to a registered meta key, or defines a new meta key.', 'peroks-fields-columns' ),
+				'label'         => __( 'Create a definition', 'peroks-meta-fields-columns' ),
+				'description'   => __( 'Adds a field and/or a column to a registered meta key, or defines a new meta key.', 'peroks-meta-fields-columns' ),
 				'input_schema'  => static::get_definition_input(),
 				'output_schema' => static::get_definition(),
 				'execute'       => fn( $input ) => $definitions->create_item( (array) $input ),
 			],
 			'update-definition'  => [
-				'label'         => __( 'Update a definition', 'peroks-fields-columns' ),
-				'description'   => __( 'Changes a defined field or column.', 'peroks-fields-columns' ),
+				'label'         => __( 'Update a definition', 'peroks-meta-fields-columns' ),
+				'description'   => __( 'Changes a defined field or column.', 'peroks-meta-fields-columns' ),
 				'input_schema'  => static::get_definition(),
 				'output_schema' => static::get_definition(),
 				'annotations'   => [ 'idempotent' => true ],
 				'execute'       => fn( $input ) => $definitions->update_item( (array) $input ),
 			],
 			'delete-definition'  => [
-				'label'         => __( 'Delete a definition', 'peroks-fields-columns' ),
-				'description'   => __( 'Deletes a defined field or column. Stored meta values are kept.', 'peroks-fields-columns' ),
+				'label'         => __( 'Delete a definition', 'peroks-meta-fields-columns' ),
+				'description'   => __( 'Deletes a defined field or column. Stored meta values are kept.', 'peroks-meta-fields-columns' ),
 				'input_schema'  => static::get_id_input(),
 				'output_schema' => static::get_id_input(),
 				'annotations'   => [
@@ -107,44 +107,44 @@ class Abilities {
 				'execute'       => fn( $input ) => $definitions->delete_item( (array) $input ),
 			],
 			'list-registered'    => [
-				'label'         => __( 'List registered meta keys', 'peroks-fields-columns' ),
-				'description'   => __( 'Lists the meta keys registered by code, for one object type or for all, with the field and column the registration itself defines.', 'peroks-fields-columns' ),
+				'label'         => __( 'List registered meta keys', 'peroks-meta-fields-columns' ),
+				'description'   => __( 'Lists the meta keys registered by code, for one object type or for all, with the field and column the registration itself defines.', 'peroks-meta-fields-columns' ),
 				'input_schema'  => static::get_registered_input(),
 				'output_schema' => static::get_registered_output(),
 				'annotations'   => $read,
 				'execute'       => fn( $input ) => $catalog->get_registered( (array) $input ),
 			],
 			'get-form-data'      => [
-				'label'         => __( 'Get the form data', 'peroks-fields-columns' ),
-				'description'   => __( 'Gets the field types, post types and taxonomies the definition form needs.', 'peroks-fields-columns' ),
+				'label'         => __( 'Get the form data', 'peroks-meta-fields-columns' ),
+				'description'   => __( 'Gets the field types, post types and taxonomies the definition form needs.', 'peroks-meta-fields-columns' ),
 				'output_schema' => static::get_form_data_output(),
 				'annotations'   => $read,
 				'execute'       => fn() => $catalog->get_form_data(),
 			],
 			'export-definitions' => [
-				'label'         => __( 'Export the definitions', 'peroks-fields-columns' ),
-				'description'   => __( 'Gets all defined fields and columns as an export that can be imported on another site.', 'peroks-fields-columns' ),
+				'label'         => __( 'Export the definitions', 'peroks-meta-fields-columns' ),
+				'description'   => __( 'Gets all defined fields and columns as an export that can be imported on another site.', 'peroks-meta-fields-columns' ),
 				'output_schema' => static::get_export(),
 				'annotations'   => $read,
 				'execute'       => fn() => $definitions->export_items(),
 			],
 			'import-definitions' => [
-				'label'         => __( 'Import definitions', 'peroks-fields-columns' ),
-				'description'   => __( 'Adds the definitions of an export. Definitions with problems are skipped and reported.', 'peroks-fields-columns' ),
+				'label'         => __( 'Import definitions', 'peroks-meta-fields-columns' ),
+				'description'   => __( 'Adds the definitions of an export. Definitions with problems are skipped and reported.', 'peroks-meta-fields-columns' ),
 				'input_schema'  => static::get_export( true ),
 				'output_schema' => static::get_import_output(),
 				'execute'       => fn( $input ) => $definitions->import_items( (array) $input ),
 			],
 			'get-settings'       => [
-				'label'         => __( 'Get the settings', 'peroks-fields-columns' ),
-				'description'   => __( 'Gets the general settings.', 'peroks-fields-columns' ),
+				'label'         => __( 'Get the settings', 'peroks-meta-fields-columns' ),
+				'description'   => __( 'Gets the general settings.', 'peroks-meta-fields-columns' ),
 				'output_schema' => static::get_settings(),
 				'annotations'   => $read,
 				'execute'       => fn() => $settings->get(),
 			],
 			'update-settings'    => [
-				'label'         => __( 'Update the settings', 'peroks-fields-columns' ),
-				'description'   => __( 'Changes the general settings. A setting that is left out keeps its value.', 'peroks-fields-columns' ),
+				'label'         => __( 'Update the settings', 'peroks-meta-fields-columns' ),
+				'description'   => __( 'Changes the general settings. A setting that is left out keeps its value.', 'peroks-meta-fields-columns' ),
 				'input_schema'  => static::get_settings(),
 				'output_schema' => static::get_settings(),
 				'annotations'   => [ 'idempotent' => true ],
@@ -190,7 +190,7 @@ class Abilities {
 			'properties' => [
 				'plugin_version' => [
 					'type'        => 'string',
-					'description' => __( 'The plugin version that saved the definition. The plugin sets it, whatever the input says.', 'peroks-fields-columns' ),
+					'description' => __( 'The plugin version that saved the definition. The plugin sets it, whatever the input says.', 'peroks-meta-fields-columns' ),
 				],
 				'object'         => [
 					'type' => 'string',
@@ -213,7 +213,7 @@ class Abilities {
 						'default'      => [ 'type' => [ 'string', 'number', 'boolean', 'null' ] ],
 						'show_in_rest' => [
 							'type'        => 'boolean',
-							'description' => __( 'Whether the value is available in the REST API. Post meta has it by default, term and user meta do not.', 'peroks-fields-columns' ),
+							'description' => __( 'Whether the value is available in the REST API. Post meta has it by default, term and user meta do not.', 'peroks-meta-fields-columns' ),
 						],
 					],
 				],
@@ -343,7 +343,7 @@ class Abilities {
 							'show_in_rest' => [ 'type' => 'boolean' ],
 							'field'        => [
 								'type'        => [ 'object', 'null' ],
-								'description' => __( 'The field the registration defines itself, null for none.', 'peroks-fields-columns' ),
+								'description' => __( 'The field the registration defines itself, null for none.', 'peroks-meta-fields-columns' ),
 								'properties'  => [
 									'type'       => [ 'type' => 'string' ],
 									'label'      => [ 'type' => 'string' ],
@@ -363,7 +363,7 @@ class Abilities {
 							],
 							'column'       => [
 								'type'        => [ 'object', 'null' ],
-								'description' => __( 'The column the registration defines itself, null for none.', 'peroks-fields-columns' ),
+								'description' => __( 'The column the registration defines itself, null for none.', 'peroks-meta-fields-columns' ),
 								'properties'  => [
 									'name'       => [ 'type' => 'string' ],
 									'position'   => [ 'type' => [ 'string', 'integer', 'null' ] ],
@@ -444,7 +444,7 @@ class Abilities {
 			'properties' => [
 				'uninstall' => [
 					'type'        => 'boolean',
-					'description' => __( 'Whether the definitions and settings are deleted when the plugin is deleted.', 'peroks-fields-columns' ),
+					'description' => __( 'Whether the definitions and settings are deleted when the plugin is deleted.', 'peroks-meta-fields-columns' ),
 				],
 			],
 		];
@@ -468,7 +468,7 @@ class Abilities {
 				'format_version' => [ 'type' => 'integer' ],
 				'plugin_version' => [
 					'type'        => 'string',
-					'description' => __( 'The version of the plugin that made the export. It is only information.', 'peroks-fields-columns' ),
+					'description' => __( 'The version of the plugin that made the export. It is only information.', 'peroks-meta-fields-columns' ),
 				],
 				'definitions'    => [
 					'type'  => 'array',

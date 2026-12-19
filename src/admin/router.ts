@@ -8,7 +8,7 @@ import { useCallback, useEffect, useState } from '@wordpress/element';
  */
 import type { ObjectType, Route, View } from './types';
 
-const PAGE = 'peroks-fields-columns';
+const PAGE = 'peroks-meta-fields-columns';
 const VIEWS: string[] = ['new', 'edit', 'import-export', 'settings'];
 
 /** Asks whether the current view may be left, set by a view with unsaved changes. */

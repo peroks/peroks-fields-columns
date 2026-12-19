@@ -28,7 +28,7 @@ function setVisible(wrapper, show) {
 	input.type = show ? 'text' : 'password';
 	button.setAttribute(
 		'aria-label',
-		show ? __('Hide password', 'peroks-fields-columns') : __('Show password', 'peroks-fields-columns')
+		show ? __('Hide password', 'peroks-meta-fields-columns') : __('Show password', 'peroks-meta-fields-columns')
 	);
 	icon.classList.toggle('dashicons-visibility', !show);
 	icon.classList.toggle('dashicons-hidden', show);

@@ -1,10 +1,10 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "peroks-fields-columns/classic-color",
+	"name": "peroks-meta-fields-columns/classic-color",
 	"title": "Classic color field",
 	"description": "A color picker.",
-	"textdomain": "peroks-fields-columns",
+	"textdomain": "peroks-meta-fields-columns",
 	"editorScript": "file:index.js",
 	"editorStyle": "file:index.css"
 }

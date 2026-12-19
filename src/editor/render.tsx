@@ -16,7 +16,7 @@ import { openSections } from './open-sections';
 import { RenderFields } from './render-fields';
 
 export default function Render() {
-	const sections = window.peroksFieldsColumnsPostSections || {};
+	const sections = window.peroksMetaFieldsColumnsPostSections || {};
 	const { name: pluginName } = usePluginContext();
 
 	// Open the sections with `open` the first time. Plugins render after core's initializeEditor() has set its
@@ -55,13 +55,13 @@ export default function Render() {
 		<PluginDocumentSettingPanel
 			key={sectionKey}
 			name={sectionKey}
-			className={sprintf('peroks-fields-columns-section %s', Convert.toKebab(sectionKey))}
+			className={sprintf('peroks-meta-fields-columns-section %s', Convert.toKebab(sectionKey))}
 			title={sectionArgs.label}
 		>
 			{sectionArgs.description && (
 				// The description is sanitized in PHP (Utils::kses_description()), like on the classic screens.
 				<p
-					className="peroks-fields-columns-section__description"
+					className="peroks-meta-fields-columns-section__description"
 					dangerouslySetInnerHTML={{ __html: sectionArgs.description }}
 				/>
 			)}

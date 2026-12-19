@@ -1,10 +1,10 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "peroks-fields-columns/classic-checkbox",
+	"name": "peroks-meta-fields-columns/classic-checkbox",
 	"title": "Classic checkbox field",
 	"description": "A single checkbox.",
-	"textdomain": "peroks-fields-columns",
+	"textdomain": "peroks-meta-fields-columns",
 	"editorScript": "file:index.js",
 	"editorStyle": "file:index.css"
 }

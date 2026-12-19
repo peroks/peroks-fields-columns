@@ -57,7 +57,7 @@ export function EditScreen(props: EditScreenProps) {
 
 	const isDirty = !!draft && JSON.stringify(draft) !== initial;
 
-	const leaveMessage = __('Leave without saving? Your changes will be lost.', 'peroks-fields-columns');
+	const leaveMessage = __('Leave without saving? Your changes will be lost.', 'peroks-meta-fields-columns');
 
 	// Warns before the page is left with unsaved changes.
 	useEffect(() => {
@@ -129,7 +129,7 @@ export function EditScreen(props: EditScreenProps) {
 	}, [isRestOff, hasField]);
 
 	if (loadError || formError) {
-		return <p className="peroks-fields-columns-error">{loadError || formError}</p>;
+		return <p className="peroks-meta-fields-columns-error">{loadError || formError}</p>;
 	}
 
 	if (!draft || !formData) {
@@ -173,13 +173,13 @@ export function EditScreen(props: EditScreenProps) {
 
 				setDraft(loaded);
 				setInitial(JSON.stringify(loaded));
-				notify('success', __('Saved.', 'peroks-fields-columns'));
+				notify('success', __('Saved.', 'peroks-meta-fields-columns'));
 			} else {
 				const saved = await runAbility<Definition>('create-definition', input as Record<string, unknown>);
 
 				navigate(
 					{ view: 'edit', id: saved.id },
-					{ status: 'success', message: __('Created.', 'peroks-fields-columns') }
+					{ status: 'success', message: __('Created.', 'peroks-meta-fields-columns') }
 				);
 			}
 		} catch (e) {
@@ -192,7 +192,7 @@ export function EditScreen(props: EditScreenProps) {
 	const remove = async () => {
 		const message = __(
 			'Delete this definition? Meta values that are already stored are kept.',
-			'peroks-fields-columns'
+			'peroks-meta-fields-columns'
 		);
 
 		// A destructive action deserves the native, blocking confirmation.
@@ -203,7 +203,10 @@ export function EditScreen(props: EditScreenProps) {
 
 		try {
 			await runAbility('delete-definition', { id: draft.id });
-			navigate({ view: 'list', id: '' }, { status: 'success', message: __('Deleted.', 'peroks-fields-columns') });
+			navigate(
+				{ view: 'list', id: '' },
+				{ status: 'success', message: __('Deleted.', 'peroks-meta-fields-columns') }
+			);
 		} catch (e) {
 			notify('error', errorMessage(e));
 		}
@@ -221,20 +224,20 @@ export function EditScreen(props: EditScreenProps) {
 
 	// A key whose field and column are both in code has nothing to change.
 	const isView = Boolean(codeField && codeColumn);
-	let title: string = __('Add field and column', 'peroks-fields-columns');
+	let title: string = __('Add field and column', 'peroks-meta-fields-columns');
 
 	if (draft.id || codeField || codeColumn) {
-		title = __('Edit field and column', 'peroks-fields-columns');
+		title = __('Edit field and column', 'peroks-meta-fields-columns');
 	}
 
 	if (isView) {
-		title = __('View field and column', 'peroks-fields-columns');
+		title = __('View field and column', 'peroks-meta-fields-columns');
 	}
 
 	return (
 		<form onSubmit={save}>
-			<Button variant="link" onClick={leave} className="peroks-fields-columns-back">
-				{__('← All fields and columns', 'peroks-fields-columns')}
+			<Button variant="link" onClick={leave} className="peroks-meta-fields-columns-back">
+				{__('← All fields and columns', 'peroks-meta-fields-columns')}
 			</Button>
 			<h1>{title}</h1>
 
@@ -261,14 +264,16 @@ export function EditScreen(props: EditScreenProps) {
 			<p className="submit">
 				{!isView && (
 					<Button type="submit" variant="primary" isBusy={saving} disabled={saving || !draft.key}>
-						{draft.id ? __('Save changes', 'peroks-fields-columns') : __('Create', 'peroks-fields-columns')}
+						{draft.id
+							? __('Save changes', 'peroks-meta-fields-columns')
+							: __('Create', 'peroks-meta-fields-columns')}
 					</Button>
 				)}{' '}
 				{draft.id && (
 					<Button variant="secondary" isDestructive onClick={remove}>
 						{sprintf(
 							/* translators: %s: the meta key of the definition. */
-							__('Delete %s', 'peroks-fields-columns'),
+							__('Delete %s', 'peroks-meta-fields-columns'),
 							draft.key
 						)}
 					</Button>

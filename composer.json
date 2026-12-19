@@ -1,5 +1,5 @@
 {
-	"name": "peroks/peroks-fields-columns",
+	"name": "peroks/peroks-meta-fields-columns",
 	"description": "Display admin fields and table columns for post, term and user meta, both new and existing.",
 	"license": "GPL-2.0-or-later",
 	"type": "wordpress-plugin",
@@ -35,7 +35,7 @@
 	"scripts": {
 		"i18n:pot": [
 			"npm run build",
-			"wp i18n make-pot . languages/peroks-fields-columns.pot --exclude=src,dev,dist --skip-block-json"
+			"wp i18n make-pot . languages/peroks-meta-fields-columns.pot --exclude=src,dev,dist --skip-block-json"
 		],
 		"lint": [
 			"phpcbf",

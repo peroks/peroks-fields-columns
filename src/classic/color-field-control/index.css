@@ -2,13 +2,13 @@
  * Color field: the opacity slider in the picker (the shared one, see ../../shared/opacity-slider), and a swatch that
  * shows a translucent color over a checkerboard.
  */
-.wp-picker-container .peroks-fields-columns-opacity-slider {
+.wp-picker-container .peroks-meta-fields-columns-opacity-slider {
 	margin-block-start: 0.75rem;
 }
 
-.wp-picker-container .wp-color-result.peroks-fields-columns-translucent {
+.wp-picker-container .wp-color-result.peroks-meta-fields-columns-translucent {
 	background-image:
-		linear-gradient(var(--peroks-fields-columns-color), var(--peroks-fields-columns-color)),
+		linear-gradient(var(--peroks-meta-fields-columns-color), var(--peroks-meta-fields-columns-color)),
 		conic-gradient(#ccc 25%, #fff 0 50%, #ccc 0 75%, #fff 0);
 	background-size:
 		auto,

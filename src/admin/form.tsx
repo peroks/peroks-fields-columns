@@ -16,7 +16,7 @@ export function Section(props: SectionProps) {
 	return (
 		<>
 			<h2 className="title">{title}</h2>
-			<fieldset className="peroks-fields-columns-fieldset" disabled={disabled}>
+			<fieldset className="peroks-meta-fields-columns-fieldset" disabled={disabled}>
 				<table className="form-table" role="presentation">
 					<tbody>{children}</tbody>
 				</table>
@@ -30,7 +30,7 @@ export function Row(props: RowProps) {
 	const { label, htmlFor, required, children } = props;
 	const text = required ? (
 		<>
-			{label} <span className="description">{__('(required)', 'peroks-fields-columns')}</span>
+			{label} <span className="description">{__('(required)', 'peroks-meta-fields-columns')}</span>
 		</>
 	) : (
 		label
@@ -49,7 +49,7 @@ export function Check(props: CheckProps) {
 	const { id, checked, disabled, onChange, children } = props;
 
 	return (
-		<label htmlFor={id} className="peroks-fields-columns-choice">
+		<label htmlFor={id} className="peroks-meta-fields-columns-choice">
 			<input
 				id={id}
 				type="checkbox"

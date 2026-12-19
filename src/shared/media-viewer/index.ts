@@ -20,7 +20,7 @@ export type MediaViewer = {
  */
 export function createMediaViewer(container: HTMLElement): MediaViewer {
 	let current = '';
-	container.classList.add('peroks-fields-columns-media-viewer');
+	container.classList.add('peroks-meta-fields-columns-media-viewer');
 
 	const setMedia: MediaViewer['setMedia'] = (media) => {
 		const url = media?.url ?? '';
@@ -55,7 +55,7 @@ export function createMediaViewer(container: HTMLElement): MediaViewer {
 			icon.setAttribute('aria-hidden', 'true');
 
 			const file = document.createElement('div');
-			file.className = 'peroks-fields-columns-media-viewer__file';
+			file.className = 'peroks-meta-fields-columns-media-viewer__file';
 			file.append(icon);
 			container.append(file);
 		}

@@ -21,7 +21,7 @@ import type { PostSectionProps } from './types';
  * @param sections   The post panel sections, keyed by section key.
  */
 export function openSections(pluginName: string, sections: Record<string, PostSectionProps>): void {
-	const opened: string[] = select(preferencesStore).get('peroks-fields-columns', 'openedSections') ?? [];
+	const opened: string[] = select(preferencesStore).get('peroks-meta-fields-columns', 'openedSections') ?? [];
 	const { isEditorPanelEnabled, isEditorPanelOpened } = select(editorStore);
 	const { toggleEditorPanelOpened } = dispatch(editorStore);
 	const handled: string[] = [];
@@ -38,6 +38,6 @@ export function openSections(pluginName: string, sections: Record<string, PostSe
 	}
 
 	if (handled.length) {
-		dispatch(preferencesStore).set('peroks-fields-columns', 'openedSections', [...opened, ...handled]);
+		dispatch(preferencesStore).set('peroks-meta-fields-columns', 'openedSections', [...opened, ...handled]);
 	}
 }

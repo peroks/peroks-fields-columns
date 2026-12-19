@@ -1,7 +1,7 @@
 /**
  * Checkbox field: the checkbox next to its description.
  */
-:where(.peroks-fields-columns-field) {
+:where(.peroks-meta-fields-columns-field) {
 	&.checkbox-field-type {
 		td {
 			display: flex;

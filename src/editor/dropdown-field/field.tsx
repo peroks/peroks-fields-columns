@@ -13,7 +13,7 @@ import { Convert } from '../convert';
 
 const DEFAULT_OPTION: OptionProps = {
 	value: '',
-	label: __('Default', 'peroks-fields-columns'),
+	label: __('Default', 'peroks-meta-fields-columns'),
 };
 
 function getOption(selected: string | undefined, options: OptionProps[]) {

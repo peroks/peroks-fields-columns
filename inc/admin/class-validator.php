@@ -2,11 +2,11 @@
 /**
  * Checks a definition and brings it into its stored shape.
  *
- * @package peroks-fields-columns
+ * @package peroks-meta-fields-columns
  */
 
 declare( strict_types = 1 );
-namespace Peroks\Fields_Columns;
+namespace Peroks\Meta_Fields_Columns;
 
 use DateTime;
 use WP_Error;
@@ -42,13 +42,13 @@ class Validator {
 		$label       = sanitize_text_field( strval( $input['label'] ?? '' ) );
 
 		if ( ! in_array( $object_type, Definitions::OBJECTS, true ) ) {
-			$problems[] = __( 'Choose post, term or user meta.', 'peroks-fields-columns' );
+			$problems[] = __( 'Choose post, term or user meta.', 'peroks-meta-fields-columns' );
 		}
 
 		$is_defined = $field || $column;
 
 		if ( ! $is_defined ) {
-			$problems[] = __( 'Add a field, a column or both.', 'peroks-fields-columns' );
+			$problems[] = __( 'Add a field, a column or both.', 'peroks-meta-fields-columns' );
 		}
 
 		// The default is cleaned the way a saved value is.
@@ -58,7 +58,7 @@ class Validator {
 
 		// Core refuses to register meta with a default that its schema does not accept, i.e. one that is not an option.
 		if ( $meta && ! is_null( $meta['default'] ) ) {
-			$valid = rest_validate_value_from_schema( $meta['default'], Field_Types::get_schema( $meta, $field ), __( 'The default value', 'peroks-fields-columns' ) );
+			$valid = rest_validate_value_from_schema( $meta['default'], Field_Types::get_schema( $meta, $field ), __( 'The default value', 'peroks-meta-fields-columns' ) );
 
 			if ( is_wp_error( $valid ) ) {
 				$problems[] = $valid->get_error_message();
@@ -70,7 +70,7 @@ class Validator {
 
 		if ( $problems ) {
 			$message = join( "\n", array_unique( $problems ) );
-			return new WP_Error( 'peroks_fields_columns_invalid', $message, [ 'status' => 400 ] );
+			return new WP_Error( 'peroks_meta_fields_columns_invalid', $message, [ 'status' => 400 ] );
 		}
 
 		return [
@@ -111,7 +111,7 @@ class Validator {
 			return $clean;
 		}
 
-		$problems[] = __( 'The default value is not valid for this field type.', 'peroks-fields-columns' );
+		$problems[] = __( 'The default value is not valid for this field type.', 'peroks-meta-fields-columns' );
 		return $default;
 	}
 
@@ -135,7 +135,7 @@ class Validator {
 
 			if ( ! $exists ) {
 				/* translators: %s: a post type or taxonomy name. */
-				$problems[] = sprintf( __( '"%s" does not exist.', 'peroks-fields-columns' ), $subtype );
+				$problems[] = sprintf( __( '"%s" does not exist.', 'peroks-meta-fields-columns' ), $subtype );
 			}
 		}
 		return $problems;
@@ -159,7 +159,7 @@ class Validator {
 		$problems = [];
 
 		if ( '' === $key ) {
-			return [ __( 'The meta key is required.', 'peroks-fields-columns' ) ];
+			return [ __( 'The meta key is required.', 'peroks-meta-fields-columns' ) ];
 		}
 
 		if ( $meta ) {
@@ -167,30 +167,30 @@ class Validator {
 			$by_code  = $this->get_registered_types( $object_type, $subtypes, $key );
 
 			if ( ! $is_valid ) {
-				$problems[] = __( 'Use lowercase letters, digits, hyphens and underscores in the meta key, and do not start with an underscore.', 'peroks-fields-columns' );
+				$problems[] = __( 'Use lowercase letters, digits, hyphens and underscores in the meta key, and do not start with an underscore.', 'peroks-meta-fields-columns' );
 			}
 
 			// The meta key column of the meta tables holds 255 characters, and a longer key is cut short or refused.
 			if ( strlen( $key ) > 255 ) {
-				$problems[] = __( 'The meta key can have at most 255 characters.', 'peroks-fields-columns' );
+				$problems[] = __( 'The meta key can have at most 255 characters.', 'peroks-meta-fields-columns' );
 			}
 
 			if ( 'user' === $object_type && $this->is_core_user_key( $key ) ) {
-				$problems[] = __( 'This meta key is used by WordPress and cannot be defined here.', 'peroks-fields-columns' );
+				$problems[] = __( 'This meta key is used by WordPress and cannot be defined here.', 'peroks-meta-fields-columns' );
 			}
 
 			if ( $by_code ) {
-				$problems[] = __( 'This meta key is already registered by code. Choose it from the registered meta keys instead.', 'peroks-fields-columns' );
+				$problems[] = __( 'This meta key is already registered by code. Choose it from the registered meta keys instead.', 'peroks-meta-fields-columns' );
 			}
 
 			if ( '' === $label ) {
-				$problems[] = __( 'The label is required.', 'peroks-fields-columns' );
+				$problems[] = __( 'The label is required.', 'peroks-meta-fields-columns' );
 			}
 		} else {
 			$types = $this->get_registered_types( $object_type, $subtypes, $key );
 
 			if ( ! $types ) {
-				$problems[] = __( 'This meta key is not registered.', 'peroks-fields-columns' );
+				$problems[] = __( 'This meta key is not registered.', 'peroks-meta-fields-columns' );
 			}
 
 			$field_type = Field_Types::get( $field['type'] ?? '' );
@@ -198,7 +198,7 @@ class Validator {
 
 			if ( $rejected ) {
 				/* translators: 1: a field type name, 2: a value type like string or integer. */
-				$problems[] = sprintf( __( 'The field type "%1$s" cannot store the registered value type "%2$s".', 'peroks-fields-columns' ), $field_type['label'], join( ', ', $rejected ) );
+				$problems[] = sprintf( __( 'The field type "%1$s" cannot store the registered value type "%2$s".', 'peroks-meta-fields-columns' ), $field_type['label'], join( ', ', $rejected ) );
 			}
 		}
 
@@ -208,7 +208,7 @@ class Validator {
 			$overlaps  = ! $is_scoped || array_intersect( $subtypes, $other['subtypes'] );
 
 			if ( $is_same && $overlaps ) {
-				$problems[] = __( 'There is already a definition for this meta key.', 'peroks-fields-columns' );
+				$problems[] = __( 'There is already a definition for this meta key.', 'peroks-meta-fields-columns' );
 			}
 		}
 
@@ -275,7 +275,7 @@ class Validator {
 		$show_in_rest = rest_sanitize_boolean( $meta['show_in_rest'] ?? $is_post );
 
 		if ( ! in_array( $type, Definitions::META_TYPES, true ) ) {
-			$problems[] = __( 'Choose a value type.', 'peroks-fields-columns' );
+			$problems[] = __( 'Choose a value type.', 'peroks-meta-fields-columns' );
 			return [
 				'type'         => 'string',
 				'default'      => null,
@@ -318,18 +318,18 @@ class Validator {
 		$field_type = Field_Types::get( $name );
 
 		if ( is_null( $field_type ) ) {
-			$problems[] = __( 'Choose a field type.', 'peroks-fields-columns' );
+			$problems[] = __( 'Choose a field type.', 'peroks-meta-fields-columns' );
 			return null;
 		}
 
 		if ( ! Field_Types::supports_object( $field_type, $object_type ) ) {
 			/* translators: %s: a field type name. */
-			$problems[] = sprintf( __( 'The field type "%s" cannot be used for this kind of meta.', 'peroks-fields-columns' ), $field_type['label'] );
+			$problems[] = sprintf( __( 'The field type "%s" cannot be used for this kind of meta.', 'peroks-meta-fields-columns' ), $field_type['label'] );
 		}
 
 		if ( $meta && ! in_array( $meta['type'], $field_type['types'], true ) ) {
 			/* translators: 1: a field type name, 2: a value type like string or integer. */
-			$problems[] = sprintf( __( 'The field type "%1$s" cannot store the value type "%2$s".', 'peroks-fields-columns' ), $field_type['label'], $meta['type'] );
+			$problems[] = sprintf( __( 'The field type "%1$s" cannot store the value type "%2$s".', 'peroks-meta-fields-columns' ), $field_type['label'], $meta['type'] );
 		}
 
 		return [
@@ -367,7 +367,7 @@ class Validator {
 				$result[ $name ] = sanitize_text_field( (string) $value );
 			} else {
 				/* translators: %s: an attribute name like min. */
-				$problems[] = sprintf( __( 'The value of "%s" is not valid.', 'peroks-fields-columns' ), $name );
+				$problems[] = sprintf( __( 'The value of "%s" is not valid.', 'peroks-meta-fields-columns' ), $name );
 			}
 		}
 
@@ -375,7 +375,7 @@ class Validator {
 
 		if ( $post_type && ! post_type_exists( $post_type ) ) {
 			/* translators: %s: a post type or taxonomy name. */
-			$problems[] = sprintf( __( '"%s" does not exist.', 'peroks-fields-columns' ), $post_type );
+			$problems[] = sprintf( __( '"%s" does not exist.', 'peroks-meta-fields-columns' ), $post_type );
 		}
 
 		return $result;
@@ -411,12 +411,12 @@ class Validator {
 
 			if ( 'integer' === ( $meta['type'] ?? '' ) && false === filter_var( $value, FILTER_VALIDATE_INT ) ) {
 				/* translators: %s: an option value. */
-				$problems[] = sprintf( __( 'The option value "%s" must be a whole number.', 'peroks-fields-columns' ), $value );
+				$problems[] = sprintf( __( 'The option value "%s" must be a whole number.', 'peroks-meta-fields-columns' ), $value );
 			}
 
 			if ( isset( $result[ $value ] ) ) {
 				/* translators: %s: an option value. */
-				$problems[] = sprintf( __( 'The option value "%s" is used twice.', 'peroks-fields-columns' ), $value );
+				$problems[] = sprintf( __( 'The option value "%s" is used twice.', 'peroks-meta-fields-columns' ), $value );
 			}
 
 			$result[ $value ] = [
@@ -426,7 +426,7 @@ class Validator {
 		}
 
 		if ( ! $result ) {
-			$problems[] = __( 'Add at least one option with a value and a label.', 'peroks-fields-columns' );
+			$problems[] = __( 'Add at least one option with a value and a label.', 'peroks-meta-fields-columns' );
 		}
 
 		return array_values( $result );
@@ -456,7 +456,7 @@ class Validator {
 			$is_valid = str_starts_with( $position, 'before ' ) || str_starts_with( $position, 'after ' );
 
 			if ( ! $is_valid ) {
-				$problems[] = __( 'Use a number, "before <column>" or "after <column>" as the column position.', 'peroks-fields-columns' );
+				$problems[] = __( 'Use a number, "before <column>" or "after <column>" as the column position.', 'peroks-meta-fields-columns' );
 			}
 		}
 

@@ -1,8 +1,8 @@
 /**
  * Shared classic field plumbing (term, user and setting fields), registered as
- * `peroks-fields-columns-classic`. Code that must exist only once per page lives here,
+ * `peroks-meta-fields-columns-classic`. Code that must exist only once per page lives here,
  * so control scripts depend on this script instead of bundling a copy of it.
- * Each piece is exposed on `window.peroksFieldsColumns`, i.e. `window.peroksFieldsColumns.bindings`.
+ * Each piece is exposed on `window.peroksMetaFieldsColumns`, i.e. `window.peroksMetaFieldsColumns.bindings`.
  *
  * Field bindings:
  *
@@ -10,7 +10,7 @@
  * with `data-field` and `data-bindings`, the keys of the other fields of its
  * binding group (see Utils::get_binding_attributes()). Unbound fields are not
  * marked. This script only announces changes: when the value of a bound field is
- * committed, it fires one `peroks-fields-columns:redraw` event on `document`, with the
+ * committed, it fires one `peroks-meta-fields-columns:redraw` event on `document`, with the
  * keys that changed and the current value of every bound field. It redraws
  * nothing itself. Each bound field that could be affected listens to the
  * event, and decides whether and what to redraw, without knowing the other
@@ -107,7 +107,7 @@ function flush() {
 
 	if (changed.length) {
 		document.dispatchEvent(
-			new CustomEvent('peroks-fields-columns:redraw', { detail: { changed, values: { ...values } } })
+			new CustomEvent('peroks-meta-fields-columns:redraw', { detail: { changed, values: { ...values } } })
 		);
 	}
 }
@@ -150,4 +150,4 @@ jQuery().ready(function ($) {
 });
 
 // For the control scripts depending on this script, i.e. the focal point controls.
-window.peroksFieldsColumns = { ...window.peroksFieldsColumns, bindings: { getBoundField, getValue, setValue } };
+window.peroksMetaFieldsColumns = { ...window.peroksMetaFieldsColumns, bindings: { getBoundField, getValue, setValue } };

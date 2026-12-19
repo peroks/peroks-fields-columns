@@ -2,11 +2,11 @@
 /**
  * Handle term meta fields and columns.
  *
- * @package peroks-fields-columns
+ * @package peroks-meta-fields-columns
  */
 
 declare( strict_types = 1 );
-namespace Peroks\Fields_Columns;
+namespace Peroks\Meta_Fields_Columns;
 
 use WP_Screen;
 use WP_Term;
@@ -144,7 +144,7 @@ class Term_Fields extends Base_Sections {
 			join( "\n", array_filter( $output ) )
 		);
 
-		return apply_filters( 'peroks_fields_columns/term/render_add_field', $markup, $field_type, $key, $args );
+		return apply_filters( 'peroks_meta_fields_columns/term/render_add_field', $markup, $field_type, $key, $args );
 	}
 
 	/**
@@ -181,7 +181,7 @@ class Term_Fields extends Base_Sections {
 			join( "\n", array_filter( $output ) )
 		);
 
-		return apply_filters( 'peroks_fields_columns/term/render_edit_field', $markup, $field_type, $key, $args, $term_id );
+		return apply_filters( 'peroks_meta_fields_columns/term/render_edit_field', $markup, $field_type, $key, $args, $term_id );
 	}
 
 	/**
@@ -426,7 +426,7 @@ class Term_Fields extends Base_Sections {
 					false,
 					$column_name,
 					// Translators: %s: column name.
-					sprintf( __( 'Table ordered by %s.', 'peroks-fields-columns' ), esc_html( $column_name ) ),
+					sprintf( __( 'Table ordered by %s.', 'peroks-meta-fields-columns' ), esc_html( $column_name ) ),
 				];
 			}
 			return $sortable;
@@ -513,10 +513,10 @@ class Term_Fields extends Base_Sections {
 
 		$keys = join( ', ', array_fill( 0, count( $meta_keys ), '%s' ) );
 		$sql  = join( ' ', [
-			"EXISTS ( SELECT 1 FROM {$wpdb->termmeta} AS peroks_fields_columns_search",
-			'WHERE peroks_fields_columns_search.term_id = t.term_id',
-			"AND peroks_fields_columns_search.meta_key IN ( {$keys} )",
-			'AND peroks_fields_columns_search.meta_value LIKE %s )',
+			"EXISTS ( SELECT 1 FROM {$wpdb->termmeta} AS peroks_meta_fields_columns_search",
+			'WHERE peroks_meta_fields_columns_search.term_id = t.term_id',
+			"AND peroks_meta_fields_columns_search.meta_key IN ( {$keys} )",
+			'AND peroks_meta_fields_columns_search.meta_value LIKE %s )',
 		] );
 
 		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Fixed SQL and placeholders, built above.
@@ -585,7 +585,7 @@ class Term_Fields extends Base_Sections {
 			$default = get_metadata_default( static::OBJECT_TYPE, $term_id, $meta_key, $args['single'] );
 			$default = sanitize_meta( $meta_key, $default, static::OBJECT_TYPE, $this->screen->taxonomy );
 			$value   = isset( $value ) ? sanitize_meta( $meta_key, $value, static::OBJECT_TYPE, $this->screen->taxonomy ) : $value;
-			$value   = apply_filters( 'peroks_fields_columns/term/store_meta_value', $value, $term_id, $meta_key, $args );
+			$value   = apply_filters( 'peroks_meta_fields_columns/term/store_meta_value', $value, $term_id, $meta_key, $args );
 
 			if ( metadata_exists( static::OBJECT_TYPE, $term_id, $meta_key ) ) {
 				$current = get_term_meta( $term_id, $meta_key, $args['single'] );

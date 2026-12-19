@@ -72,7 +72,7 @@ export default function Field(props: FieldProps) {
 			{...controlProps}
 			__next40pxDefaultSize
 			__nextHasNoMarginBottom
-			noOptionLabel={noOptionLabel ?? __('— Select —', 'peroks-fields-columns')}
+			noOptionLabel={noOptionLabel ?? __('— Select —', 'peroks-meta-fields-columns')}
 			selectedId={selected > 0 ? String(selected) : ''}
 			tree={tree}
 			onChange={(value) => setPostMeta({ [metaKey]: Number(value) })}

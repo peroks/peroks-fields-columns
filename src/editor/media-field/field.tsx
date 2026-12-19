@@ -73,7 +73,7 @@ export default function Field(props: FieldProps): Element {
 		const url = input.trim();
 
 		if (!isAcceptedType(getBasicMedia({ url }), allowedTypes)) {
-			createErrorNotice(__('The URL is not an accepted media type.', 'peroks-fields-columns'), {
+			createErrorNotice(__('The URL is not an accepted media type.', 'peroks-meta-fields-columns'), {
 				type: 'snackbar',
 			});
 			return;
@@ -81,12 +81,12 @@ export default function Field(props: FieldProps): Element {
 		onChange(url);
 	};
 
-	let selectLabel: string = __('Select media', 'peroks-fields-columns');
+	let selectLabel: string = __('Select media', 'peroks-meta-fields-columns');
 	if (allowedTypes.length === 1 && allowedTypes[0] === 'image') {
-		selectLabel = __('Select image', 'peroks-fields-columns');
+		selectLabel = __('Select image', 'peroks-meta-fields-columns');
 	}
 	if (allowedTypes.length === 1 && allowedTypes[0] === 'video') {
-		selectLabel = __('Select video', 'peroks-fields-columns');
+		selectLabel = __('Select video', 'peroks-meta-fields-columns');
 	}
 
 	let preview: Element | null = null;
@@ -94,7 +94,7 @@ export default function Field(props: FieldProps): Element {
 		if (media.type === 'video') {
 			preview = (
 				<video
-					className="peroks-fields-columns-media-field__preview"
+					className="peroks-meta-fields-columns-media-field__preview"
 					src={media.url}
 					preload="metadata"
 					muted
@@ -104,27 +104,27 @@ export default function Field(props: FieldProps): Element {
 			// Anything but an image or a video, i.e. a PDF without a preview image.
 			preview = <Icon icon={page} size={48} />;
 		} else {
-			preview = <img className="peroks-fields-columns-media-field__preview" src={media.url} alt="" />;
+			preview = <img className="peroks-meta-fields-columns-media-field__preview" src={media.url} alt="" />;
 		}
 	}
 
 	return (
 		<BaseFieldset
-			baseProps={{ ...baseProps, className: clsx('peroks-fields-columns-media-field', baseProps.className) }}
+			baseProps={{ ...baseProps, className: clsx('peroks-meta-fields-columns-media-field', baseProps.className) }}
 		>
-			{preview && <div className="peroks-fields-columns-media-field__media">{preview}</div>}
+			{preview && <div className="peroks-meta-fields-columns-media-field__media">{preview}</div>}
 			{media?.name && (
-				<p className="peroks-fields-columns-media-field__filename" title={media.name}>
+				<p className="peroks-meta-fields-columns-media-field__filename" title={media.name}>
 					{media.name}
 				</p>
 			)}
-			<div className="peroks-fields-columns-media-field__picker">
+			<div className="peroks-meta-fields-columns-media-field__picker">
 				<MediaReplaceFlow
 					mediaURL={media?.url}
 					mediaId={getAttachmentId(value)}
 					allowedTypes={allowedTypes}
 					accept={accept}
-					name={value ? __('Replace', 'peroks-fields-columns') : selectLabel}
+					name={value ? __('Replace', 'peroks-meta-fields-columns') : selectLabel}
 					popoverProps={{ placement: 'bottom-start' }}
 					onSelect={(selected) => onChange(String(selected.id))}
 					onSelectURL={allowUrl ? selectUrl : undefined}
@@ -134,7 +134,7 @@ export default function Field(props: FieldProps): Element {
 				/>
 				{value && (
 					<Button variant="secondary" onClick={() => onChange('')} isDestructive __next40pxDefaultSize>
-						{__('Remove', 'peroks-fields-columns')}
+						{__('Remove', 'peroks-meta-fields-columns')}
 					</Button>
 				)}
 			</div>

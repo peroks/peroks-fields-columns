@@ -2,11 +2,11 @@
 /**
  * Handle user meta fields and columns.
  *
- * @package peroks-fields-columns
+ * @package peroks-meta-fields-columns
  */
 
 declare( strict_types = 1 );
-namespace Peroks\Fields_Columns;
+namespace Peroks\Meta_Fields_Columns;
 
 use WP_Screen;
 use WP_User;
@@ -115,7 +115,7 @@ class User_Fields extends Base_Sections {
 			join( "\n", array_filter( $output ) )
 		);
 
-		return apply_filters( 'peroks_fields_columns/user/render_field', $markup, $field_type, $key, $args, $user_id );
+		return apply_filters( 'peroks_meta_fields_columns/user/render_field', $markup, $field_type, $key, $args, $user_id );
 	}
 
 	/**
@@ -300,7 +300,7 @@ class User_Fields extends Base_Sections {
 					false,
 					$column_name,
 					// Translators: %s: column name.
-					sprintf( __( 'Table ordered by %s.', 'peroks-fields-columns' ), esc_html( $column_name ) ),
+					sprintf( __( 'Table ordered by %s.', 'peroks-meta-fields-columns' ), esc_html( $column_name ) ),
 				];
 			}
 			return $sortable;
@@ -381,10 +381,10 @@ class User_Fields extends Base_Sections {
 
 		$keys = join( ', ', array_fill( 0, count( $meta_keys ), '%s' ) );
 		$sql  = join( ' ', [
-			"EXISTS ( SELECT 1 FROM {$wpdb->usermeta} AS peroks_fields_columns_search",
-			"WHERE peroks_fields_columns_search.user_id = {$wpdb->users}.ID",
-			"AND peroks_fields_columns_search.meta_key IN ( {$keys} )",
-			'AND peroks_fields_columns_search.meta_value LIKE %s )',
+			"EXISTS ( SELECT 1 FROM {$wpdb->usermeta} AS peroks_meta_fields_columns_search",
+			"WHERE peroks_meta_fields_columns_search.user_id = {$wpdb->users}.ID",
+			"AND peroks_meta_fields_columns_search.meta_key IN ( {$keys} )",
+			'AND peroks_meta_fields_columns_search.meta_value LIKE %s )',
 		] );
 
 		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Fixed SQL and placeholders, built above.
@@ -405,21 +405,21 @@ class User_Fields extends Base_Sections {
 
 		// Mark the list table's user query, so other user queries on the screen keep their own search.
 		add_filter( 'users_list_table_query_args', function ( array $query_args ): array {
-			$query_args['peroks_fields_columns_list_table'] = true;
+			$query_args['peroks_meta_fields_columns_list_table'] = true;
 			return $query_args;
 		} );
 
 		// Remember the list table's search and final search columns, to find core's search condition below.
 		add_filter( 'user_search_columns', function ( array $columns, string $search, WP_User_Query $query ): array {
-			if ( $query->get( 'peroks_fields_columns_list_table' ) ) {
-				$query->set( 'peroks_fields_columns_search', [ $search, $columns ] );
+			if ( $query->get( 'peroks_meta_fields_columns_list_table' ) ) {
+				$query->set( 'peroks_meta_fields_columns_search', [ $search, $columns ] );
 			}
 			return $columns;
 		}, PHP_INT_MAX, 3 );
 
 		// Also find users with a searchable meta value containing the search string, ORed into core's search condition.
 		add_action( 'pre_user_query', function ( WP_User_Query $query ) use ( $meta_keys ): void {
-			[ $search, $columns ] = $query->get( 'peroks_fields_columns_search' ) ?? [ '', [] ];
+			[ $search, $columns ] = $query->get( 'peroks_meta_fields_columns_search' ) ?? [ '', [] ];
 
 			// get_search_sql() is protected, callable through WP_User_Query::__call() for backward compatibility.
 			if ( $search && is_callable( [ $query, 'get_search_sql' ] ) ) {
@@ -469,7 +469,7 @@ class User_Fields extends Base_Sections {
 			$default = get_metadata_default( static::OBJECT_TYPE, $user_id, $meta_key, $args['single'] );
 			$default = sanitize_meta( $meta_key, $default, static::OBJECT_TYPE );
 			$value   = isset( $value ) ? sanitize_meta( $meta_key, $value, static::OBJECT_TYPE ) : $value;
-			$value   = apply_filters( 'peroks_fields_columns/user/store_meta_value', $value, $user_id, $meta_key, $args );
+			$value   = apply_filters( 'peroks_meta_fields_columns/user/store_meta_value', $value, $user_id, $meta_key, $args );
 
 			if ( metadata_exists( static::OBJECT_TYPE, $user_id, $meta_key ) ) {
 				$current = get_user_meta( $user_id, $meta_key, $args['single'] );

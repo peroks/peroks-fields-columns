@@ -23,7 +23,7 @@ export function BaseFieldset(props: BaseFieldsetProps): Element {
 
 	return (
 		<BaseControl {...wrapperProps} __nextHasNoMarginBottom>
-			<fieldset {...controlProps} className="peroks-fields-columns-base-fieldset">
+			<fieldset {...controlProps} className="peroks-meta-fields-columns-base-fieldset">
 				{label && <BaseControl.VisualLabel as="legend">{label}</BaseControl.VisualLabel>}
 				{children}
 			</fieldset>

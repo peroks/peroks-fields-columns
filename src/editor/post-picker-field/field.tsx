@@ -22,7 +22,7 @@ dispatch(coreStore).addEntities([
 		kind: 'root',
 		name: 'search',
 		baseURL: '/wp/v2/search',
-		label: __('Search', 'peroks-fields-columns'),
+		label: __('Search', 'peroks-meta-fields-columns'),
 	},
 ]);
 
@@ -80,7 +80,7 @@ export default function Field(props: FieldProps) {
 			options={options}
 			onChange={(value) => setPostMeta({ [metaKey]: value !== null ? Number(value) : 0 })}
 			onFilterValueChange={setFilterValue}
-			placeholder={placeholder ?? __('Search…', 'peroks-fields-columns')}
+			placeholder={placeholder ?? __('Search…', 'peroks-meta-fields-columns')}
 		/>
 	);
 }

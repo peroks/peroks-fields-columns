@@ -13,13 +13,13 @@ import { RouteLink } from './route-link';
 export function Tabs(props: TabsProps) {
 	const { route, navigate } = props;
 	const tabs: { view: View; label: string }[] = [
-		{ view: 'list', label: __('Fields and columns', 'peroks-fields-columns') },
-		{ view: 'import-export', label: __('Import / export', 'peroks-fields-columns') },
-		{ view: 'settings', label: __('Settings', 'peroks-fields-columns') },
+		{ view: 'list', label: __('Fields and columns', 'peroks-meta-fields-columns') },
+		{ view: 'import-export', label: __('Import / export', 'peroks-meta-fields-columns') },
+		{ view: 'settings', label: __('Settings', 'peroks-meta-fields-columns') },
 	];
 
 	return (
-		<nav className="nav-tab-wrapper wp-clearfix" aria-label={__('Sections', 'peroks-fields-columns')}>
+		<nav className="nav-tab-wrapper wp-clearfix" aria-label={__('Sections', 'peroks-meta-fields-columns')}>
 			{tabs.map((tab) => {
 				const current = tab.view === route.view;
 
