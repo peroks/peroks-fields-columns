@@ -23,8 +23,8 @@ import { CENTER, parseFocalpoint } from '../../shared/focalpoint-value';
 import { getBasicMedia } from '../../shared/media-basic';
 import { createMediaViewer } from '../../shared/media-viewer';
 
-// Set by the shared classic plumbing (peroks-fields-columns-classic), a dependency of this script.
-const { getBoundField, getValue, setValue } = window.peroksFieldsColumns.bindings;
+// Set by the shared classic plumbing (peroks-meta-fields-columns-classic), a dependency of this script.
+const { getBoundField, getValue, setValue } = window.peroksMetaFieldsColumns.bindings;
 
 const CENTER_VALUE = `${CENTER.x},${CENTER.y}`;
 
@@ -70,8 +70,8 @@ function initControl(root) {
 		drawPoint();
 	};
 
-	const left = createInput(__('Left', 'peroks-fields-columns'), (x) => commit(x, readPoint().y));
-	const top = createInput(__('Top', 'peroks-fields-columns'), (y) => commit(readPoint().x, y));
+	const left = createInput(__('Left', 'peroks-meta-fields-columns'), (x) => commit(x, readPoint().y));
+	const top = createInput(__('Top', 'peroks-meta-fields-columns'), (y) => commit(readPoint().x, y));
 	const inputs = document.createElement('div');
 	inputs.className = 'focalpoint-field-control__inputs';
 	inputs.append(left.label, top.label);
@@ -119,7 +119,7 @@ function initControl(root) {
 		}
 	});
 
-	document.addEventListener('peroks-fields-columns:redraw', (event) => {
+	document.addEventListener('peroks-meta-fields-columns:redraw', (event) => {
 		const { changed } = event.detail;
 
 		// A point only makes sense for the media it was set for.

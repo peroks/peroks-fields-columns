@@ -3,7 +3,7 @@
  * (size, margin, a checkmark in :checked::before), so the rules start with the field class to win over core without
  * relying on load order. The checked track is core's blue; the focus ring follows the admin color scheme.
  */
-:where(.peroks-fields-columns-field) {
+:where(.peroks-meta-fields-columns-field) {
 	&.toggle-field-type {
 		td {
 			align-items: center;
@@ -17,7 +17,7 @@
 	}
 }
 
-.peroks-fields-columns-field input.toggle-field-control {
+.peroks-meta-fields-columns-field input.toggle-field-control {
 	appearance: none;
 	background: #8c8f94;
 	block-size: 1.125rem;

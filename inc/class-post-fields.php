@@ -2,11 +2,11 @@
 /**
  * Handle post meta fields and columns.
  *
- * @package peroks-fields-columns
+ * @package peroks-meta-fields-columns
  */
 
 declare( strict_types = 1 );
-namespace Peroks\Fields_Columns;
+namespace Peroks\Meta_Fields_Columns;
 
 use WP_Meta_Query;
 use WP_Query;
@@ -68,11 +68,11 @@ class Post_Fields extends Base_Sections {
 	 *
 	 * There are no backend render callbacks for post meta fields as they are
 	 * rendered in the block editor post panel on the frontend. You can use the
-	 * frontend 'peroksFieldsColumns.editor.RenderField' filter to override default
+	 * frontend 'peroksMetaFieldsColumns.editor.RenderField' filter to override default
 	 * rendering or add your own custom field types.
 	 *
 	 * Custom field types must also be added on the backend using the
-	 * 'peroks_fields_columns/post/field_types' filter. A field type's optional
+	 * 'peroks_meta_fields_columns/post/field_types' filter. A field type's optional
 	 * 'enqueue_control' callback enqueues its scripts and styles, i.e. the script
 	 * adding its filter, for each field on the screen.
 	 *
@@ -88,98 +88,98 @@ class Post_Fields extends Base_Sections {
 	 * @return array The supported post meta field types keyed by type.
 	 */
 	public static function get_field_types(): array {
-		return apply_filters( 'peroks_fields_columns/post/field_types', [
+		return apply_filters( 'peroks_meta_fields_columns/post/field_types', [
 			'text'             => [
-				'name'            => __( 'Text', 'peroks-fields-columns' ),
+				'name'            => __( 'Text', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'tel'              => [
-				'name'            => __( 'Phone', 'peroks-fields-columns' ),
+				'name'            => __( 'Phone', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'email'            => [
-				'name'            => __( 'Email', 'peroks-fields-columns' ),
+				'name'            => __( 'Email', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'url'              => [
-				'name'            => __( 'URL', 'peroks-fields-columns' ),
+				'name'            => __( 'URL', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'password'         => [
-				'name'            => __( 'Password', 'peroks-fields-columns' ),
+				'name'            => __( 'Password', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'number'           => [
-				'name'            => __( 'Number', 'peroks-fields-columns' ),
+				'name'            => __( 'Number', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'color'            => [
-				'name'            => __( 'Color picker', 'peroks-fields-columns' ),
+				'name'            => __( 'Color picker', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'color-palette'    => [
-				'name'            => __( 'Color palette', 'peroks-fields-columns' ),
+				'name'            => __( 'Color palette', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'gradient-palette' => [
-				'name'            => __( 'Gradient palette', 'peroks-fields-columns' ),
+				'name'            => __( 'Gradient palette', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'datetime'         => [
-				'name'            => __( 'Date and time', 'peroks-fields-columns' ),
+				'name'            => __( 'Date and time', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'date'             => [
-				'name'            => __( 'Date', 'peroks-fields-columns' ),
+				'name'            => __( 'Date', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'time'             => [
-				'name'            => __( 'Time', 'peroks-fields-columns' ),
+				'name'            => __( 'Time', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'toggle'           => [
-				'name'            => __( 'Toggle', 'peroks-fields-columns' ),
+				'name'            => __( 'Toggle', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'checkbox'         => [
-				'name'            => __( 'Checkbox', 'peroks-fields-columns' ),
+				'name'            => __( 'Checkbox', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'multibox'         => [
-				'name'            => __( 'Multibox', 'peroks-fields-columns' ),
+				'name'            => __( 'Multibox', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'radio'            => [
-				'name'            => __( 'Radio buttons', 'peroks-fields-columns' ),
+				'name'            => __( 'Radio buttons', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'dropdown'         => [
-				'name'            => __( 'Dropdown', 'peroks-fields-columns' ),
+				'name'            => __( 'Dropdown', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'post-picker'      => [
-				'name'            => __( 'Post picker', 'peroks-fields-columns' ),
+				'name'            => __( 'Post picker', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'post-selector'    => [
-				'name'            => __( 'Post selector', 'peroks-fields-columns' ),
+				'name'            => __( 'Post selector', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'textarea'         => [
-				'name'            => __( 'Textarea', 'peroks-fields-columns' ),
+				'name'            => __( 'Textarea', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'list'             => [
-				'name'            => __( 'List', 'peroks-fields-columns' ),
+				'name'            => __( 'List', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 			],
 			'media'            => [
-				'name'            => __( 'Media', 'peroks-fields-columns' ),
+				'name'            => __( 'Media', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 				'bindings'        => [ 'focalpoint' ],
 			],
 			'focalpoint'       => [
-				'name'            => __( 'Focal point', 'peroks-fields-columns' ),
+				'name'            => __( 'Focal point', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'enqueue_field' ],
 				'bindings'        => [ 'media' ],
 			],
@@ -272,7 +272,7 @@ class Post_Fields extends Base_Sections {
 				$field_type = Utils::get_field_type( $args );
 
 				// Only the field args are filtered, and the field type is always the registered one.
-				$args['field']         = (array) apply_filters( 'peroks_fields_columns/field_control_args', $args['field'] ?? [], $field_type, $meta_key, null, $args );
+				$args['field']         = (array) apply_filters( 'peroks_meta_fields_columns/field_control_args', $args['field'] ?? [], $field_type, $meta_key, null, $args );
 				$args['field']['type'] = $field_type;
 
 				// The editor splits and joins values with the same separator as the classic screens. It's set last,
@@ -335,7 +335,7 @@ class Post_Fields extends Base_Sections {
 			// are already sorted, and the fields stay as registered.
 			array_walk( $sections, function ( array &$section_args, int|string $section_key ): void {
 				$section_key  = (string) $section_key; // A numeric section key is an integer array key.
-				$filtered     = (array) apply_filters( 'peroks_fields_columns/section_args', $section_args, $section_key );
+				$filtered     = (array) apply_filters( 'peroks_meta_fields_columns/section_args', $section_args, $section_key );
 				$section_args = array_merge( $filtered, [ 'fields' => $section_args['fields'] ] );
 				$description  = Utils::get_description( $section_args );
 
@@ -343,7 +343,7 @@ class Post_Fields extends Base_Sections {
 				$section_args['description'] = Utils::kses_description( $description );
 			} );
 
-			wp_localize_script( $handle, 'peroksFieldsColumnsPostSections', $sections );
+			wp_localize_script( $handle, 'peroksMetaFieldsColumnsPostSections', $sections );
 		} );
 	}
 
@@ -422,7 +422,7 @@ class Post_Fields extends Base_Sections {
 					false,
 					$column_name,
 					// Translators: %s: column name.
-					sprintf( __( 'Table ordered by %s.', 'peroks-fields-columns' ), esc_html( $column_name ) ),
+					sprintf( __( 'Table ordered by %s.', 'peroks-meta-fields-columns' ), esc_html( $column_name ) ),
 				];
 			}
 			return $sortable_columns;
@@ -510,10 +510,10 @@ class Post_Fields extends Base_Sections {
 
 		$keys = join( ', ', array_fill( 0, count( $meta_keys ), '%s' ) );
 		$sql  = join( ' ', [
-			"EXISTS ( SELECT 1 FROM {$wpdb->postmeta} AS peroks_fields_columns_search",
-			"WHERE peroks_fields_columns_search.post_id = {$wpdb->posts}.ID",
-			"AND peroks_fields_columns_search.meta_key IN ( {$keys} )",
-			'AND peroks_fields_columns_search.meta_value LIKE %s )',
+			"EXISTS ( SELECT 1 FROM {$wpdb->postmeta} AS peroks_meta_fields_columns_search",
+			"WHERE peroks_meta_fields_columns_search.post_id = {$wpdb->posts}.ID",
+			"AND peroks_meta_fields_columns_search.meta_key IN ( {$keys} )",
+			'AND peroks_meta_fields_columns_search.meta_value LIKE %s )',
 		] );
 
 		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Fixed SQL and placeholders, built above.
@@ -545,13 +545,13 @@ class Post_Fields extends Base_Sections {
 	}
 
 	/**
-	 * Enqueues the shared block editor script and style, `peroks-fields-columns-editor`.
+	 * Enqueues the shared block editor script and style, `peroks-meta-fields-columns-editor`.
 	 */
 	public function enqueue_assets(): string {
 		$asset_path = Plugin::path( 'build/editor/index.asset.php' );
 
 		if ( file_exists( $asset_path ) ) {
-			$handle = 'peroks-fields-columns-editor';
+			$handle = 'peroks-meta-fields-columns-editor';
 			$style  = Plugin::url( 'build/editor/index.css' );
 			$script = Plugin::url( 'build/editor/index.js' );
 			$asset  = require $asset_path;
@@ -562,7 +562,7 @@ class Post_Fields extends Base_Sections {
 
 			// This script is enqueued manually rather than through block registration, which
 			// would set up its translations.
-			wp_set_script_translations( $handle, 'peroks-fields-columns' );
+			wp_set_script_translations( $handle, 'peroks-meta-fields-columns' );
 
 			return $handle;
 		}
@@ -573,8 +573,8 @@ class Post_Fields extends Base_Sections {
 	/**
 	 * Enqueues the block editor script and style of a built-in post meta field type.
 	 *
-	 * Built from `src/editor/{type}-field/` and enqueued as `peroks-fields-columns-editor-{type}`.
-	 * The script adds the field type's 'peroksFieldsColumns.editor.RenderField' filter.
+	 * Built from `src/editor/{type}-field/` and enqueued as `peroks-meta-fields-columns-editor-{type}`.
+	 * The script adds the field type's 'peroksMetaFieldsColumns.editor.RenderField' filter.
 	 *
 	 * @param string $key The post meta key.
 	 * @param array  $args The post meta args.
@@ -585,13 +585,13 @@ class Post_Fields extends Base_Sections {
 		$asset_path = Plugin::path( "{$field_path}.asset.php" );
 
 		if ( file_exists( $asset_path ) ) {
-			$handle     = "peroks-fields-columns-editor-{$field_type}";
+			$handle     = "peroks-meta-fields-columns-editor-{$field_type}";
 			$script_url = Plugin::url( "{$field_path}.js" );
 			$style_url  = Plugin::url( "{$field_path}.css" );
 			$asset      = require $asset_path;
 
 			wp_enqueue_script( $handle, $script_url, $asset['dependencies'], $asset['version'], [ 'strategy' => 'defer' ] );
-			wp_set_script_translations( $handle, 'peroks-fields-columns' );
+			wp_set_script_translations( $handle, 'peroks-meta-fields-columns' );
 
 			if ( file_exists( Plugin::path( "{$field_path}.css" ) ) ) {
 				wp_enqueue_style( $handle, $style_url, [], $asset['version'] );

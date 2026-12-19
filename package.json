@@ -1,5 +1,5 @@
 {
-	"name": "@peroks/fields-columns",
+	"name": "@peroks/meta-fields-columns",
 	"description": "Display admin fields and table columns for post, term and user meta, both new and existing.",
 	"license": "GPL-2.0-or-later",
 	"author": {

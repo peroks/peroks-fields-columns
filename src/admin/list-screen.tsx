@@ -29,9 +29,9 @@ import { useFormData } from './use-form-data';
 /** The labels of the object types, used in the filter links, the Add new menu and the Meta column. */
 function objectLabels(): Record<ObjectType, string> {
 	return {
-		post: __('Post meta', 'peroks-fields-columns'),
-		term: __('Term meta', 'peroks-fields-columns'),
-		user: __('User meta', 'peroks-fields-columns'),
+		post: __('Post meta', 'peroks-meta-fields-columns'),
+		term: __('Term meta', 'peroks-meta-fields-columns'),
+		user: __('User meta', 'peroks-meta-fields-columns'),
 	};
 }
 
@@ -52,18 +52,18 @@ function scopeText(row: ListRow, formData: FormData | null): [string, string] {
 
 	const all =
 		'post' === row.object
-			? __('All post types', 'peroks-fields-columns')
-			: __('All taxonomies', 'peroks-fields-columns');
+			? __('All post types', 'peroks-meta-fields-columns')
+			: __('All taxonomies', 'peroks-meta-fields-columns');
 
 	return [objectLabel, all];
 }
 
 /** A lock that marks a field or column that code defines. */
 function CodeLock() {
-	const text = __('Defined in code.', 'peroks-fields-columns');
+	const text = __('Defined in code.', 'peroks-meta-fields-columns');
 
 	return (
-		<span className="peroks-fields-columns-lock" title={text}>
+		<span className="peroks-meta-fields-columns-lock" title={text}>
 			<span className="dashicons dashicons-lock" aria-hidden="true" />
 			<span className="screen-reader-text">{text}</span>
 		</span>
@@ -75,15 +75,15 @@ function columnFlags(column: ColumnDefinition | null): string[] {
 	const flags: string[] = [];
 
 	if (column?.sortable) {
-		flags.push(__('sortable', 'peroks-fields-columns'));
+		flags.push(__('sortable', 'peroks-meta-fields-columns'));
 	}
 
 	if (column?.searchable) {
-		flags.push(__('searchable', 'peroks-fields-columns'));
+		flags.push(__('searchable', 'peroks-meta-fields-columns'));
 	}
 
 	if (column?.hidden) {
-		flags.push(__('hidden', 'peroks-fields-columns'));
+		flags.push(__('hidden', 'peroks-meta-fields-columns'));
 	}
 	return flags;
 }
@@ -254,12 +254,15 @@ export function ListScreen(props: ListScreenProps) {
 	const remove = async (ids: string[]) => {
 		const message =
 			1 === ids.length
-				? __('Delete this definition? Meta values that are already stored are kept.', 'peroks-fields-columns')
+				? __(
+						'Delete this definition? Meta values that are already stored are kept.',
+						'peroks-meta-fields-columns'
+					)
 				: sprintf(
 						/* translators: %d: the number of definitions. */
 						__(
 							'Delete %d definitions? Meta values that are already stored are kept.',
-							'peroks-fields-columns'
+							'peroks-meta-fields-columns'
 						),
 						ids.length
 					);
@@ -278,7 +281,7 @@ export function ListScreen(props: ListScreenProps) {
 			}
 			setSelected([]);
 			setBulkAction('');
-			notify('success', __('Deleted.', 'peroks-fields-columns'));
+			notify('success', __('Deleted.', 'peroks-meta-fields-columns'));
 			await load();
 		} catch (e) {
 			notify('error', errorMessage(e));
@@ -297,7 +300,7 @@ export function ListScreen(props: ListScreenProps) {
 				key: `${item.key}_copy`,
 				label: sprintf(
 					/* translators: %s: the label of the definition that is copied. */
-					__('%s (copy)', 'peroks-fields-columns'),
+					__('%s (copy)', 'peroks-meta-fields-columns'),
 					item.label
 				),
 			});
@@ -316,16 +319,16 @@ export function ListScreen(props: ListScreenProps) {
 	const bulkActions = (position: 'top' | 'bottom') =>
 		selectable.length > 0 && (
 			<div className="alignleft actions bulkactions">
-				<label className="screen-reader-text" htmlFor={`peroks-fields-columns-bulk-${position}`}>
-					{__('Bulk actions', 'peroks-fields-columns')}
+				<label className="screen-reader-text" htmlFor={`peroks-meta-fields-columns-bulk-${position}`}>
+					{__('Bulk actions', 'peroks-meta-fields-columns')}
 				</label>
 				<select
-					id={`peroks-fields-columns-bulk-${position}`}
+					id={`peroks-meta-fields-columns-bulk-${position}`}
 					value={bulkAction}
 					onChange={(event) => setBulkAction(event.target.value)}
 				>
-					<option value="">{__('Bulk actions', 'peroks-fields-columns')}</option>
-					<option value="delete">{__('Delete', 'peroks-fields-columns')}</option>
+					<option value="">{__('Bulk actions', 'peroks-meta-fields-columns')}</option>
+					<option value="delete">{__('Delete', 'peroks-meta-fields-columns')}</option>
 				</select>{' '}
 				<button
 					type="button"
@@ -333,23 +336,23 @@ export function ListScreen(props: ListScreenProps) {
 					disabled={busy || !selectedVisible.length || 'delete' !== bulkAction}
 					onClick={() => remove(selectedVisible)}
 				>
-					{__('Apply', 'peroks-fields-columns')}
+					{__('Apply', 'peroks-meta-fields-columns')}
 				</button>
 			</div>
 		);
 
 	return (
 		<>
-			<div className="peroks-fields-columns-actions">
+			<div className="peroks-meta-fields-columns-actions">
 				<Button variant="primary" onClick={add}>
-					{__('Add new', 'peroks-fields-columns')}
+					{__('Add new', 'peroks-meta-fields-columns')}
 				</Button>
 				<select
-					aria-label={__('Meta key for the new definition', 'peroks-fields-columns')}
+					aria-label={__('Meta key for the new definition', 'peroks-meta-fields-columns')}
 					value={source}
 					onChange={(event) => setSource(event.target.value)}
 				>
-					<option value="">{__('Create new meta key', 'peroks-fields-columns')}</option>
+					<option value="">{__('Create new meta key', 'peroks-meta-fields-columns')}</option>
 					{(Object.keys(labels) as ObjectType[]).map((object) => {
 						const group = candidates.filter((candidate) => candidate.object === object);
 
@@ -368,7 +371,7 @@ export function ListScreen(props: ListScreenProps) {
 				</select>
 			</div>
 
-			{error && <p className="peroks-fields-columns-error">{error}</p>}
+			{error && <p className="peroks-meta-fields-columns-error">{error}</p>}
 			{(!items || !registered) && !error && <Spinner />}
 
 			{items && registered && (
@@ -381,7 +384,7 @@ export function ListScreen(props: ListScreenProps) {
 									onClick={() => setFilter(value)}
 									aria-current={filter === value ? 'page' : undefined}
 								>
-									{'all' === value ? __('All', 'peroks-fields-columns') : labels[value]}
+									{'all' === value ? __('All', 'peroks-meta-fields-columns') : labels[value]}
 									<span className="count">({counts[value]})</span>
 								</Button>
 							</li>
@@ -391,13 +394,13 @@ export function ListScreen(props: ListScreenProps) {
 					<div className="tablenav top">
 						{bulkActions('top')}
 						<div className="alignright">
-							<label className="screen-reader-text" htmlFor="peroks-fields-columns-search">
-								{__('Search fields and columns', 'peroks-fields-columns')}
+							<label className="screen-reader-text" htmlFor="peroks-meta-fields-columns-search">
+								{__('Search fields and columns', 'peroks-meta-fields-columns')}
 							</label>
 							<input
 								type="search"
-								id="peroks-fields-columns-search"
-								placeholder={__('Search', 'peroks-fields-columns')}
+								id="peroks-meta-fields-columns-search"
+								placeholder={__('Search', 'peroks-meta-fields-columns')}
 								value={search}
 								onChange={(event) => setSearch(event.target.value)}
 							/>
@@ -412,37 +415,37 @@ export function ListScreen(props: ListScreenProps) {
 										type="checkbox"
 										checked={allSelected}
 										onChange={toggleAll}
-										aria-label={__('Select all', 'peroks-fields-columns')}
+										aria-label={__('Select all', 'peroks-meta-fields-columns')}
 									/>
 								</td>
 								<SortHeader
 									id="label"
-									label={__('Label', 'peroks-fields-columns')}
+									label={__('Label', 'peroks-meta-fields-columns')}
 									sort={sort}
 									onSort={sortBy}
 									primary
 								/>
 								<SortHeader
 									id="key"
-									label={__('Key', 'peroks-fields-columns')}
+									label={__('Key', 'peroks-meta-fields-columns')}
 									sort={sort}
 									onSort={sortBy}
 								/>
 								<SortHeader
 									id="meta"
-									label={__('Meta', 'peroks-fields-columns')}
+									label={__('Meta', 'peroks-meta-fields-columns')}
 									sort={sort}
 									onSort={sortBy}
 								/>
 								<SortHeader
 									id="field"
-									label={__('Field', 'peroks-fields-columns')}
+									label={__('Field', 'peroks-meta-fields-columns')}
 									sort={sort}
 									onSort={sortBy}
 								/>
 								<SortHeader
 									id="column"
-									label={__('Column', 'peroks-fields-columns')}
+									label={__('Column', 'peroks-meta-fields-columns')}
 									sort={sort}
 									onSort={sortBy}
 								/>
@@ -453,10 +456,10 @@ export function ListScreen(props: ListScreenProps) {
 								<tr className="no-items">
 									<td className="colspanchange" colSpan={6}>
 										{rows.length
-											? __('No fields or columns match.', 'peroks-fields-columns')
+											? __('No fields or columns match.', 'peroks-meta-fields-columns')
 											: __(
 													'No fields or columns yet. Use Add new to define the first one.',
-													'peroks-fields-columns'
+													'peroks-meta-fields-columns'
 												)}
 									</td>
 								</tr>
@@ -472,8 +475,8 @@ export function ListScreen(props: ListScreenProps) {
 									: { view: 'new', id: '', object: row.object, key: row.key };
 								const isView = row.fieldInCode && row.columnInCode;
 								const editLabel = isView
-									? __('View', 'peroks-fields-columns')
-									: __('Edit', 'peroks-fields-columns');
+									? __('View', 'peroks-meta-fields-columns')
+									: __('Edit', 'peroks-meta-fields-columns');
 
 								return (
 									<tr key={row.id} className={expanded.includes(row.id) ? 'is-expanded' : undefined}>
@@ -485,7 +488,7 @@ export function ListScreen(props: ListScreenProps) {
 													onChange={() => toggleOne(row.id)}
 													aria-label={sprintf(
 														/* translators: %s: the label of a definition. */
-														__('Select %s', 'peroks-fields-columns'),
+														__('Select %s', 'peroks-meta-fields-columns'),
 														row.label
 													)}
 												/>
@@ -511,7 +514,7 @@ export function ListScreen(props: ListScreenProps) {
 																	disabled={busy}
 																	onClick={() => duplicate(definition)}
 																>
-																	{__('Duplicate', 'peroks-fields-columns')}
+																	{__('Duplicate', 'peroks-meta-fields-columns')}
 																</Button>
 															</>
 														)}
@@ -522,7 +525,7 @@ export function ListScreen(props: ListScreenProps) {
 															disabled={busy}
 															onClick={() => remove([row.id])}
 														>
-															{__('Delete', 'peroks-fields-columns')}
+															{__('Delete', 'peroks-meta-fields-columns')}
 														</Button>
 													</>
 												)}
@@ -534,26 +537,26 @@ export function ListScreen(props: ListScreenProps) {
 												onClick={() => toggleRow(row.id)}
 											>
 												<span className="screen-reader-text">
-													{__('Show more details', 'peroks-fields-columns')}
+													{__('Show more details', 'peroks-meta-fields-columns')}
 												</span>
 											</button>
 										</td>
-										<td data-colname={__('Key', 'peroks-fields-columns')}>
+										<td data-colname={__('Key', 'peroks-meta-fields-columns')}>
 											<code>{row.key}</code>
 										</td>
-										<td data-colname={__('Meta', 'peroks-fields-columns')}>
+										<td data-colname={__('Meta', 'peroks-meta-fields-columns')}>
 											{objectName}
 											<br />
-											<span className="peroks-fields-columns-muted">{subtypeNames}</span>
+											<span className="peroks-meta-fields-columns-muted">{subtypeNames}</span>
 										</td>
-										<td data-colname={__('Field', 'peroks-fields-columns')}>
+										<td data-colname={__('Field', 'peroks-meta-fields-columns')}>
 											{row.field || '—'}
 											{row.fieldInCode && <CodeLock />}
 										</td>
-										<td data-colname={__('Column', 'peroks-fields-columns')}>
-											{row.column ? __('Yes', 'peroks-fields-columns') : '—'}
+										<td data-colname={__('Column', 'peroks-meta-fields-columns')}>
+											{row.column ? __('Yes', 'peroks-meta-fields-columns') : '—'}
 											{flags.length > 0 && (
-												<span className="peroks-fields-columns-muted">
+												<span className="peroks-meta-fields-columns-muted">
 													{' '}
 													({flags.join(', ')})
 												</span>
@@ -571,7 +574,7 @@ export function ListScreen(props: ListScreenProps) {
 							<span className="displaying-num">
 								{sprintf(
 									/* translators: %s: the number of definitions. */
-									_n('%s item', '%s items', visible.length, 'peroks-fields-columns'),
+									_n('%s item', '%s items', visible.length, 'peroks-meta-fields-columns'),
 									String(visible.length)
 								)}
 							</span>

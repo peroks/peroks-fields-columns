@@ -1,4 +1,4 @@
-# Fields and Columns
+# Peroks Meta Fields and Columns
 
 [![WordPress 6.9+](https://img.shields.io/badge/WordPress-6.9%2B-21759b.svg)](https://wordpress.org/)
 [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777bb4.svg)](https://www.php.net/)
@@ -8,7 +8,7 @@ Display admin fields and table columns for post, term and user meta, both new an
 
 ## Contents
 
-- [Why Fields and Columns](#why-fields-and-columns)
+- [Why Peroks Meta Fields and Columns](#why-peroks-meta-fields-and-columns)
 - [Getting started](#getting-started)
 - [Fields](#fields)
 - [Columns](#columns)
@@ -18,7 +18,7 @@ Display admin fields and table columns for post, term and user meta, both new an
 - [Releases](#releases)
 - [Architecture](#architecture)
 
-## Why Fields and Columns
+## Why Peroks Meta Fields and Columns
 
 Edit post, term and user meta in fields on admin screens, and see it in columns you can sort and search, whether the
 meta key is new or already registered:
@@ -36,10 +36,10 @@ meta key is new or already registered:
 
 ## Getting started
 
-Go to **Settings > Fields and Columns**. The table lists the fields and columns defined for post, term and user meta.
-You can search it, filter it by meta type, edit a definition, and delete one or several.
+Go to **Settings > Peroks Meta Fields and Columns**. The table lists the fields and columns defined for post, term and
+user meta. You can search it, filter it by meta type, edit a definition, and delete one or several.
 
-![The Fields and Columns admin screen: the fields and columns defined for post, term and user meta](.wordpress-org/screenshot-01.png)
+![The Peroks Meta Fields and Columns admin screen: the fields and columns defined for post, term and user meta](.wordpress-org/screenshot-01.png)
 
 Use **Add new** to define a field, a column or both. The menu next to the button chooses what to add: a meta key that is
 already registered, or **Create new meta key**.
@@ -63,9 +63,9 @@ A definition either
   listed.
 - **Settings** sets whether the definitions and settings are deleted when the plugin is deleted. Stored meta values are
   always kept.
-- Everything the screen does is also available as abilities in the `peroks-fields-columns` category (WordPress 6.9).
-  They may change in any release.
-- `peroks_fields_columns/capability` filters the capability needed to manage the definitions (`manage_options` by
+- Everything the screen does is also available as abilities in the `peroks-meta-fields-columns` category (WordPress
+  6.9). They may change in any release.
+- `peroks_meta_fields_columns/capability` filters the capability needed to manage the definitions (`manage_options` by
   default).
 - Each definition stores the version of the plugin that saved it, so later versions can upgrade an older one.
 
@@ -78,11 +78,11 @@ value in the block editor, with just two extra lines of code! Only the `type` pr
 array.
 
 ```php
-register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
+register_post_meta( 'fields-test', 'peroks_meta_fields_columns_test_text', [
     'type'              => 'string',
-    'label'             => __( 'Text field', 'peroks-fields-columns' ),
-    'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
-    'default'           => __( 'Default text', 'peroks-fields-columns' ),
+    'label'             => __( 'Text field', 'peroks-meta-fields-columns' ),
+    'description'       => __( 'This is a text field description', 'peroks-meta-fields-columns' ),
+    'default'           => __( 'Default text', 'peroks-meta-fields-columns' ),
     'sanitize_callback' => 'sanitize_text_field',
     'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => $allowed && current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true, // Required for post meta in the block editor.
@@ -107,11 +107,11 @@ but saves only those the user can edit on the new term.
 #### Term meta field
 
 ```php
-register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_text', [
+register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_text', [
     'type'              => 'string',
-    'label'             => __( 'Text field', 'peroks-fields-columns' ),
-    'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
-    'default'           => __( 'Default text', 'peroks-fields-columns' ),
+    'label'             => __( 'Text field', 'peroks-meta-fields-columns' ),
+    'description'       => __( 'This is a text field description', 'peroks-meta-fields-columns' ),
+    'default'           => __( 'Default text', 'peroks-meta-fields-columns' ),
     'sanitize_callback' => 'sanitize_text_field',
     'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => $allowed && current_user_can( 'edit_term', $id ),
     'single'            => true,
@@ -124,11 +124,11 @@ register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_text', [
 #### User meta field
 
 ```php
-register_meta( 'user', 'peroks_fields_columns_test_text', [
+register_meta( 'user', 'peroks_meta_fields_columns_test_text', [
     'type'              => 'string',
-    'label'             => __( 'Text field', 'peroks-fields-columns' ),
-    'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
-    'default'           => __( 'Default text', 'peroks-fields-columns' ),
+    'label'             => __( 'Text field', 'peroks-meta-fields-columns' ),
+    'description'       => __( 'This is a text field description', 'peroks-meta-fields-columns' ),
+    'default'           => __( 'Default text', 'peroks-meta-fields-columns' ),
     'sanitize_callback' => 'sanitize_text_field',
     'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => $allowed && current_user_can( 'edit_user', $id ),
     'single'            => true,
@@ -141,11 +141,11 @@ register_meta( 'user', 'peroks_fields_columns_test_text', [
 #### Setting field
 
 ```php
-register_setting( 'setting-page-slug', 'peroks_fields_columns_test_text', [
+register_setting( 'setting-page-slug', 'peroks_meta_fields_columns_test_text', [
     'type'              => 'string',
-    'label'             => __( 'Text field', 'peroks-fields-columns' ),
-    'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
-    'default'           => __( 'Default text', 'peroks-fields-columns' ),
+    'label'             => __( 'Text field', 'peroks-meta-fields-columns' ),
+    'description'       => __( 'This is a text field description', 'peroks-meta-fields-columns' ),
+    'default'           => __( 'Default text', 'peroks-meta-fields-columns' ),
     'sanitize_callback' => 'sanitize_text_field',
     'field'             => [
         'type'    => 'text',
@@ -158,8 +158,8 @@ For setting fields, the `section` property is **required** inside the `field` ar
 
 ### Set security callbacks
 
-For what you register in code, Fields and Columns builds the admin UI and adds no sanitizing or permission checks of its
-own, so set the callbacks that decide what a valid value is and who may change it.
+For what you register in code, Peroks Meta Fields and Columns builds the admin UI and adds no sanitizing or permission
+checks of its own, so set the callbacks that decide what a valid value is and who may change it.
 
 - **`sanitize_callback`:** register one for every meta key and setting. The plugin adds none: without it, a submitted
   value is only converted to its type, and markup is stored as typed.
@@ -313,10 +313,10 @@ paragraph can contain. Block elements like `<p>` and `<ul>` are removed. The sam
 is used on the classic screens and in the block editor, while labels are always plain text.
 
 You can add your own custom **field types** by providing new **field controls** with the
-`peroks_fields_columns/field_controls` filter:
+`peroks_meta_fields_columns/field_controls` filter:
 
 ```php
-add_filter( 'peroks_fields_columns/field_controls', function( $field_types ) {
+add_filter( 'peroks_meta_fields_columns/field_controls', function( $field_types ) {
     $field_types['your-custom-field-type'] = [
         'name'            => __( 'Custom field type name', 'your-text-domain' ),
         'enqueue_control' => // Optional: your callback enqueueing the control's scripts and styles.
@@ -405,7 +405,8 @@ the **field wrappers** are rendered differently for term meta, user meta and set
 **editing** terms.
 
 If you need to customize a field wrapper (or anything inside it), you can use one of the
-`peroks_fields_columns/{$object_type}/render_field` filters to parse and modify the HTML markup before it is displayed:
+`peroks_meta_fields_columns/{$object_type}/render_field` filters to parse and modify the HTML markup before it is
+displayed:
 
 ```php
 /**
@@ -419,10 +420,10 @@ If you need to customize a field wrapper (or anything inside it), you can use on
  *
  * @return string The possibly modified field markup.
  */
-apply_filters( 'peroks_fields_columns/setting/render_field', $markup, $field_type, $key, $args );
-apply_filters( 'peroks_fields_columns/user/render_field', $markup, $field_type, $key, $args, $user_id );
-apply_filters( 'peroks_fields_columns/term/render_add_field', $markup, $field_type, $key, $args );
-apply_filters( 'peroks_fields_columns/term/render_edit_field', $markup, $field_type, $key, $args, $term_id );
+apply_filters( 'peroks_meta_fields_columns/setting/render_field', $markup, $field_type, $key, $args );
+apply_filters( 'peroks_meta_fields_columns/user/render_field', $markup, $field_type, $key, $args, $user_id );
+apply_filters( 'peroks_meta_fields_columns/term/render_add_field', $markup, $field_type, $key, $args );
+apply_filters( 'peroks_meta_fields_columns/term/render_edit_field', $markup, $field_type, $key, $args, $term_id );
 ```
 
 ### Post meta field types
@@ -458,11 +459,11 @@ The following field types are supported out of the box:
 
 ![Post fields in the block editor: text, media with a focal point, checkboxes and a color palette](.wordpress-org/screenshot-03.png)
 
-You can use your own post meta field types by hooking into both the PHP `peroks_fields_columns/post/field_types` filter
-**and** the JavaScript `peroksFieldsColumns.editor.RenderField` filter.
+You can use your own post meta field types by hooking into both the PHP `peroks_meta_fields_columns/post/field_types`
+filter **and** the JavaScript `peroksMetaFieldsColumns.editor.RenderField` filter.
 
 ```php
-add_filter( 'peroks_fields_columns/post/field_types', function ( array $field_types ): array {
+add_filter( 'peroks_meta_fields_columns/post/field_types', function ( array $field_types ): array {
     $field_types['your-custom-field-type'] = [
         'name'            => __( 'Custom field type name', 'your-text-domain' ),
         // Optional: enqueues the script adding your filter, for each field of this type on the screen.
@@ -476,7 +477,7 @@ add_filter( 'peroks_fields_columns/post/field_types', function ( array $field_ty
 ```
 
 ```tsx
-addFilter('peroksFieldsColumns.editor.RenderField', 'your-namespace/your-custom-field-type', (field, context) => {
+addFilter('peroksMetaFieldsColumns.editor.RenderField', 'your-namespace/your-custom-field-type', (field, context) => {
     const { baseProps, fieldType, metaKey, postMeta, setPostMeta } = context;
 
     if (fieldType === 'your-custom-field-type') {
@@ -541,10 +542,10 @@ First you register one or more **section keys** with a label and optional descri
 - User_Fields::register_section( string $section_key, array $section_args );
 ```
 
-These static calls cause a fatal error when Fields and Columns isn't active, so guard them:
+These static calls cause a fatal error when Peroks Meta Fields and Columns isn't active, so guard them:
 
 ```php
-use Peroks\Fields_Columns\Post_Fields;
+use Peroks\Meta_Fields_Columns\Post_Fields;
 
 if ( class_exists( Post_Fields::class ) ) {
     Post_Fields::register_section( 'my-section', [
@@ -573,16 +574,16 @@ native `add_settings_section()` function, which you can also use directly.
 
 ```php
 Setting_Fields::register_section( 'test-setting-page', 'test-section-one', [
-    'label'       => __( 'Test section one', 'peroks-fields-columns' ),
-    'description' => __( 'This is test section one description.', 'peroks-fields-columns' ),
+    'label'       => __( 'Test section one', 'peroks-meta-fields-columns' ),
+    'description' => __( 'This is test section one description.', 'peroks-meta-fields-columns' ),
     'priority'    => 90,
 ] );
 
-register_setting( 'test-setting-page', 'peroks_fields_columns_test_text', [
+register_setting( 'test-setting-page', 'peroks_meta_fields_columns_test_text', [
     'type'              => 'string',
-    'label'             => __( 'Text field', 'peroks-fields-columns' ),
-    'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
-    'default'           => __( 'Default text', 'peroks-fields-columns' ),
+    'label'             => __( 'Text field', 'peroks-meta-fields-columns' ),
+    'description'       => __( 'This is a text field description', 'peroks-meta-fields-columns' ),
+    'default'           => __( 'Default text', 'peroks-meta-fields-columns' ),
     'sanitize_callback' => 'sanitize_text_field',
     'show_in_rest'      => true,
     'field'             => [
@@ -591,10 +592,10 @@ register_setting( 'test-setting-page', 'peroks_fields_columns_test_text', [
     ],
 ] );
 
-register_setting( 'test-setting-page', 'peroks_fields_columns_test_tel', [
+register_setting( 'test-setting-page', 'peroks_meta_fields_columns_test_tel', [
     'type'              => 'string',
-    'label'             => __( 'Tel field', 'peroks-fields-columns' ),
-    'description'       => __( 'This is a phone field description', 'peroks-fields-columns' ),
+    'label'             => __( 'Tel field', 'peroks-meta-fields-columns' ),
+    'description'       => __( 'This is a phone field description', 'peroks-meta-fields-columns' ),
     'default'           => '+47 45 81 02 00',
     'sanitize_callback' => 'sanitize_text_field',
     'show_in_rest'      => true,
@@ -636,10 +637,10 @@ In addition to the `type` and `section` properties described above, the followin
 #### Dropdown example with options and custom attributes
 
 ```php
-register_setting( 'test-setting-page', 'peroks_fields_columns_test_dropdown', [
+register_setting( 'test-setting-page', 'peroks_meta_fields_columns_test_dropdown', [
     'type'              => 'string',
-    'label'             => __( 'Dropdown field', 'peroks-fields-columns' ),
-    'description'       => __( 'This is a dropdown field description', 'peroks-fields-columns' ),
+    'label'             => __( 'Dropdown field', 'peroks-meta-fields-columns' ),
+    'description'       => __( 'This is a dropdown field description', 'peroks-meta-fields-columns' ),
     'default'           => 'option2',
     'sanitize_callback' => 'sanitize_text_field',
     'show_in_rest'      => true,
@@ -647,9 +648,9 @@ register_setting( 'test-setting-page', 'peroks_fields_columns_test_dropdown', [
         'type'    => 'dropdown',
         'section' => 'test-section-two',
         'options' => [ // Used to populate the <option> elements in the <select>.
-            'option1' => __( 'Option 1', 'peroks-fields-columns' ),
-            'option2' => __( 'Option 2', 'peroks-fields-columns' ),
-            'option3' => __( 'Option 3', 'peroks-fields-columns' ),
+            'option1' => __( 'Option 1', 'peroks-meta-fields-columns' ),
+            'option2' => __( 'Option 2', 'peroks-meta-fields-columns' ),
+            'option3' => __( 'Option 3', 'peroks-meta-fields-columns' ),
         ],
         'attributes' => [ // Add classes and styles to the <select> element.
             'class' => 'large-text',
@@ -663,10 +664,10 @@ register_setting( 'test-setting-page', 'peroks_fields_columns_test_dropdown', [
 #### Radio example with integer keys and `store`
 
 ```php
-register_setting( 'test-setting-page', 'peroks_fields_columns_test_radio', [
+register_setting( 'test-setting-page', 'peroks_meta_fields_columns_test_radio', [
     'type'              => 'integer',
-    'label'             => __( 'Radio field', 'peroks-fields-columns' ),
-    'description'       => __( 'This is a radio field description', 'peroks-fields-columns' ),
+    'label'             => __( 'Radio field', 'peroks-meta-fields-columns' ),
+    'description'       => __( 'This is a radio field description', 'peroks-meta-fields-columns' ),
     'default'           => 1,
     'sanitize_callback' => 'absint',
     'show_in_rest'      => true,
@@ -675,9 +676,9 @@ register_setting( 'test-setting-page', 'peroks_fields_columns_test_radio', [
         'section' => 'test-section-two',
         'store'   => 'key', // Without this, 0, 1, 2 would be indistinguishable from an unkeyed list.
         'options' => [
-            0 => __( 'Disabled', 'peroks-fields-columns' ),
-            1 => __( 'Classic', 'peroks-fields-columns' ),
-            2 => __( 'Interactivity', 'peroks-fields-columns' ),
+            0 => __( 'Disabled', 'peroks-meta-fields-columns' ),
+            1 => __( 'Classic', 'peroks-meta-fields-columns' ),
+            2 => __( 'Interactivity', 'peroks-meta-fields-columns' ),
         ],
     ],
 ] );
@@ -889,8 +890,8 @@ register_post_meta( 'page', 'hero_focal', [
 - A `focalpoint` field **without** a binding is a standalone focal point for the post **featured image**. It has nothing
   to show on a post type without `thumbnail` support.
 - Custom field types can be bound too, by adding a `bindings` property to their entry in the
-  `peroks_fields_columns/{post|term|user|setting}/field_types` filter, listing the field types they can be bound to,
-  e.g. `'bindings' => [ 'focalpoint' ]`. Only the field type a binding targets is checked, so list the pair in both
+  `peroks_meta_fields_columns/{post|term|user|setting}/field_types` filter, listing the field types they can be bound
+  to, e.g. `'bindings' => [ 'focalpoint' ]`. Only the field type a binding targets is checked, so list the pair in both
   entries for either field to be able to declare it. A `bindings` property in the `field` array of a meta key is
   ignored. Every field of a group receives all the others in its `field.bindings`, keyed by field type: in the block
   editor as a prop, in classic admin in the `data-bindings` attribute of its control.
@@ -900,14 +901,15 @@ register_post_meta( 'page', 'hero_focal', [
 On term, user and setting screens, the control of a bound field has `data-field` (its key) and `data-bindings` (the keys
 of the other fields of its group, by field type) on its root element. Unbound fields keep their markup as is. When the
 value of a bound field is committed (its input's `change` event), a small script fires one
-`peroks-fields-columns:redraw` event on `document`, with `detail.changed` (the keys that changed) and `detail.values`
-(the current value of every bound field). It redraws nothing itself: each bound field listens to the event and redraws
-what is affected, without knowing the other fields' internals, much like a React component re-rendering from props.
+`peroks-meta-fields-columns:redraw` event on `document`, with `detail.changed` (the keys that changed) and
+`detail.values` (the current value of every bound field). It redraws nothing itself: each bound field listens to the
+event and redraws what is affected, without knowing the other fields' internals, much like a React component
+re-rendering from props.
 
 A custom field type can take part in a binding the same way: add `Utils::get_binding_attributes( $key, $args )` to the
-attributes of its control's root element, make its script depend on `peroks-fields-columns-classic` (the script firing
-the event), listen to the event, and follow three rules. The script's helpers for reading and writing a bound field,
-`getBoundField()`, `getValue()` and `setValue()`, are on `window.peroksFieldsColumns.bindings`:
+attributes of its control's root element, make its script depend on `peroks-meta-fields-columns-classic` (the script
+firing the event), listen to the event, and follow three rules. The script's helpers for reading and writing a bound
+field, `getBoundField()`, `getValue()` and `setValue()`, are on `window.peroksMetaFieldsColumns.bindings`:
 
 - Redraws are idempotent: compare before touching the DOM or writing a value, so a write never triggers itself again.
 - Related values are written in the same task, i.e. without an `await` in between, so they are announced in one event,
@@ -979,10 +981,10 @@ The `richtext` field type renders a classic (TinyMCE + Quicktags) editor for ter
 is **not available for post meta** — post content already has the full block editor available via its own React panel.
 
 ```php
-register_setting( 'test-setting-page', 'peroks_fields_columns_test_richtext', [
+register_setting( 'test-setting-page', 'peroks_meta_fields_columns_test_richtext', [
     'type'              => 'string',
-    'label'             => __( 'Richtext field', 'peroks-fields-columns' ),
-    'description'       => __( 'This is a richtext field description', 'peroks-fields-columns' ),
+    'label'             => __( 'Richtext field', 'peroks-meta-fields-columns' ),
+    'description'       => __( 'This is a richtext field description', 'peroks-meta-fields-columns' ),
     'sanitize_callback' => fn( $value ) => current_user_can( 'unfiltered_html' ) ? $value : wp_kses_post( $value ),
     'show_in_rest'      => true,
     'field'             => [
@@ -1015,15 +1017,15 @@ without the classic editor's visual content ever syncing back to its underlying 
 either show stale content or silently save it. This is the same reason WordPress core itself renders the Category
 "Description" field as a plain textarea on that screen. The fallback still renders through the `richtext` control (which
 adjusts its own rendering based on an internal render context, rather than the field type or a separate per-consumer
-setting), so it still escapes rather than strips the stored HTML, and the `peroks_fields_columns/richtext/*` filters
-fire correctly there too. The term **edit** screen always renders the fully enhanced richtext control.
+setting), so it still escapes rather than strips the stored HTML, and the `peroks_meta_fields_columns/richtext/*`
+filters fire correctly there too. The term **edit** screen always renders the fully enhanced richtext control.
 
 The classic-admin JS decides whether to enhance a richtext field by reading this render context from a `data-context`
 attribute — a normal, filterable entry in the control's `attributes`, like every other field type. If your own
-`peroks_fields_columns/richtext/attributes` filter removes it (e.g. one that broadly strips `data-*` attributes for an
-unrelated reason across every field type), the term "Add new term" fallback above would be enhanced when it must not be.
-This is the same category of risk already noted for `sanitize_callback` above — peroks-fields-columns doesn't guard
-against it, so be deliberate about what a broad attributes filter touches on richtext fields specifically.
+`peroks_meta_fields_columns/richtext/attributes` filter removes it (e.g. one that broadly strips `data-*` attributes for
+an unrelated reason across every field type), the term "Add new term" fallback above would be enhanced when it must not
+be. This is the same category of risk already noted for `sanitize_callback` above — peroks-meta-fields-columns doesn't
+guard against it, so be deliberate about what a broad attributes filter touches on richtext fields specifically.
 
 Because each richtext field loads its own classic editor instance, avoid registering many of them on a single page or
 section — prefer a handful of well-scoped richtext fields over a page full of them.
@@ -1032,52 +1034,52 @@ section — prefer a handful of well-scoped richtext fields over a page full of 
 
 #### Plugin action hooks
 
-| Hook                           | Description                                                                                            |
-| :----------------------------- | :----------------------------------------------------------------------------------------------------- |
-| `peroks_fields_columns_loaded` | Action fired when the plugin is fully loaded and ready. Receives the `Plugin` instance as an argument. |
+| Hook                                | Description                                                                                            |
+| :---------------------------------- | :----------------------------------------------------------------------------------------------------- |
+| `peroks_meta_fields_columns_loaded` | Action fired when the plugin is fully loaded and ready. Receives the `Plugin` instance as an argument. |
 
 ### Filters
 
 #### Field type filters
 
-| Hook                                        | Description                                                                        |
-| :------------------------------------------ | :--------------------------------------------------------------------------------- |
-| `peroks_fields_columns/field_controls`      | Filter the backend field controls array (term meta, user meta and setting fields). |
-| `peroks_fields_columns/post/field_types`    | Filter the supported post meta field types.                                        |
-| `peroks_fields_columns/setting/field_types` | Filter the supported setting field types.                                          |
-| `peroks_fields_columns/user/field_types`    | Filter the supported user meta field types.                                        |
-| `peroks_fields_columns/term/field_types`    | Filter the supported term meta field types.                                        |
+| Hook                                             | Description                                                                        |
+| :----------------------------------------------- | :--------------------------------------------------------------------------------- |
+| `peroks_meta_fields_columns/field_controls`      | Filter the backend field controls array (term meta, user meta and setting fields). |
+| `peroks_meta_fields_columns/post/field_types`    | Filter the supported post meta field types.                                        |
+| `peroks_meta_fields_columns/setting/field_types` | Filter the supported setting field types.                                          |
+| `peroks_meta_fields_columns/user/field_types`    | Filter the supported user meta field types.                                        |
+| `peroks_meta_fields_columns/term/field_types`    | Filter the supported term meta field types.                                        |
 
-Add new term, user and setting field types with `peroks_fields_columns/field_controls`, which also holds their render
-and enqueue callbacks. The `peroks_fields_columns/{term|user|setting}/field_types` filters start from those field
-controls and can only remove field types or adjust them per object type, i.e. add `bindings`: a field type added only
-there isn't rendered.
+Add new term, user and setting field types with `peroks_meta_fields_columns/field_controls`, which also holds their
+render and enqueue callbacks. The `peroks_meta_fields_columns/{term|user|setting}/field_types` filters start from those
+field controls and can only remove field types or adjust them per object type, i.e. add `bindings`: a field type added
+only there isn't rendered.
 
 #### General section and field rendering filters
 
-| Hook                                             | Description                                   |
-| :----------------------------------------------- | :-------------------------------------------- |
-| `peroks_fields_columns/section_args`             | Filter section arguments before rendering.    |
-| `peroks_fields_columns/render_section`           | Filter the section after rendering.           |
-| `peroks_fields_columns/render_field_label`       | Filter the field label after rendering.       |
-| `peroks_fields_columns/render_field_description` | Filter the field description after rendering. |
-| `peroks_fields_columns/render_field_control`     | Filter the field control after rendering.     |
+| Hook                                                  | Description                                   |
+| :---------------------------------------------------- | :-------------------------------------------- |
+| `peroks_meta_fields_columns/section_args`             | Filter section arguments before rendering.    |
+| `peroks_meta_fields_columns/render_section`           | Filter the section after rendering.           |
+| `peroks_meta_fields_columns/render_field_label`       | Filter the field label after rendering.       |
+| `peroks_meta_fields_columns/render_field_description` | Filter the field description after rendering. |
+| `peroks_meta_fields_columns/render_field_control`     | Filter the field control after rendering.     |
 
-`peroks_fields_columns/section_args` applies to term, user, post panel and setting sections, except setting sections
-added with `add_settings_section()` directly. Only the label, description and `open` can be changed: the fields and
-order stay as registered. `peroks_fields_columns/render_section` only applies to term and user sections, the ones with
-peroks-fields-columns markup.
+`peroks_meta_fields_columns/section_args` applies to term, user, post panel and setting sections, except setting
+sections added with `add_settings_section()` directly. Only the label, description and `open` can be changed: the fields
+and order stay as registered. `peroks_meta_fields_columns/render_section` only applies to term and user sections, the
+ones with peroks-meta-fields-columns markup.
 
 #### Field-type attribute and render filters
 
-| Hook                                                | Description                                                                                                                                                                                                                                         |
-| :-------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `peroks_fields_columns/field_control_args`          | Filter the `field` args before rendering an admin control or before sending a post meta field to the block editor. Receives `$field, $field_type, $key, $value, $args`. For post meta fields `$value` is `null` as the value is loaded client-side. |
-| `peroks_fields_columns/{field_type}/attributes`     | Filter the attributes array before rendering the control.                                                                                                                                                                                           |
-| `peroks_fields_columns/{field_type}/render_control` | Filter the control after rendering.                                                                                                                                                                                                                 |
+| Hook                                                     | Description                                                                                                                                                                                                                                         |
+| :------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `peroks_meta_fields_columns/field_control_args`          | Filter the `field` args before rendering an admin control or before sending a post meta field to the block editor. Receives `$field, $field_type, $key, $value, $args`. For post meta fields `$value` is `null` as the value is loaded client-side. |
+| `peroks_meta_fields_columns/{field_type}/attributes`     | Filter the attributes array before rendering the control.                                                                                                                                                                                           |
+| `peroks_meta_fields_columns/{field_type}/render_control` | Filter the control after rendering.                                                                                                                                                                                                                 |
 
-`peroks_fields_columns/field_control_args` only filters a field's `field` args (attributes, options etc.) when it is
-rendered, and must return them as an array. The registered args are passed as its last argument, read-only. An empty
+`peroks_meta_fields_columns/field_control_args` only filters a field's `field` args (attributes, options etc.) when it
+is rendered, and must return them as an array. The registered args are passed as its last argument, read-only. An empty
 array gives a control without its attributes and options, and controls that need options (multibox, radio and dropdown)
 render nothing in the classic admin.
 
@@ -1100,39 +1102,39 @@ add_filter( 'register_meta_args', function ( array $args, array $defaults, strin
 }, 10, 4 );
 ```
 
-To replace a built-in control for all fields of its type, use `peroks_fields_columns/field_controls` (term, user and
-setting fields) and `peroksFieldsColumns.editor.RenderField` (post meta fields), see "Custom field types" and "Post meta
-field types".
+To replace a built-in control for all fields of its type, use `peroks_meta_fields_columns/field_controls` (term, user
+and setting fields) and `peroksMetaFieldsColumns.editor.RenderField` (post meta fields), see "Custom field types" and
+"Post meta field types".
 
 #### Object-type field rendering filters
 
-| Hook                                           | Description                                                             |
-| :--------------------------------------------- | :---------------------------------------------------------------------- |
-| `peroks_fields_columns/setting/render_field`   | Filter the rendered markup for a setting field.                         |
-| `peroks_fields_columns/user/render_field`      | Filter the rendered markup for a user meta field.                       |
-| `peroks_fields_columns/term/render_add_field`  | Filter the rendered markup for a term meta field on the add term form.  |
-| `peroks_fields_columns/term/render_edit_field` | Filter the rendered markup for a term meta field on the edit term form. |
+| Hook                                                | Description                                                             |
+| :-------------------------------------------------- | :---------------------------------------------------------------------- |
+| `peroks_meta_fields_columns/setting/render_field`   | Filter the rendered markup for a setting field.                         |
+| `peroks_meta_fields_columns/user/render_field`      | Filter the rendered markup for a user meta field.                       |
+| `peroks_meta_fields_columns/term/render_add_field`  | Filter the rendered markup for a term meta field on the add term form.  |
+| `peroks_meta_fields_columns/term/render_edit_field` | Filter the rendered markup for a term meta field on the edit term form. |
 
 #### Value storage filters
 
-| Hook                                          | Description                                                                                      |
-| :-------------------------------------------- | :----------------------------------------------------------------------------------------------- |
-| `peroks_fields_columns/term/store_meta_value` | Filter a term meta value just before it is saved. Receives `$value, $term_id, $meta_key, $args`. |
-| `peroks_fields_columns/user/store_meta_value` | Filter a user meta value just before it is saved. Receives `$value, $user_id, $meta_key, $args`. |
+| Hook                                               | Description                                                                                      |
+| :------------------------------------------------- | :----------------------------------------------------------------------------------------------- |
+| `peroks_meta_fields_columns/term/store_meta_value` | Filter a term meta value just before it is saved. Receives `$value, $term_id, $meta_key, $args`. |
+| `peroks_meta_fields_columns/user/store_meta_value` | Filter a user meta value just before it is saved. Receives `$value, $user_id, $meta_key, $args`. |
 
 #### Misc filters
 
-| Hook                              | Description                                                                                                |
-| :-------------------------------- | :--------------------------------------------------------------------------------------------------------- |
-| `peroks_fields_columns/separator` | Filter the separator used to split or join string/array values. Receives `$separator, $field_type, $args`. |
+| Hook                                   | Description                                                                                                |
+| :------------------------------------- | :--------------------------------------------------------------------------------------------------------- |
+| `peroks_meta_fields_columns/separator` | Filter the separator used to split or join string/array values. Receives `$separator, $field_type, $args`. |
 
 ### JavaScript Filters
 
 #### Block editor filters
 
-| Hook                                     | Description                                                                                                                                                                                                                                                                                                                                                                                                               |
-| :--------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `peroksFieldsColumns.editor.RenderField` | Filter the rendered React field element in the block editor post panel. Receives `(null, { fieldType, value, metaArgs, metaKey, baseProps, postMeta, setPostMeta })`. The built-in field types add theirs at priority 5, so a filter at the default priority receives the built-in field. Return a React `Element` for the field types you render, wrap or replace, and the first argument unchanged for any other field. |
+| Hook                                         | Description                                                                                                                                                                                                                                                                                                                                                                                                               |
+| :------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `peroksMetaFieldsColumns.editor.RenderField` | Filter the rendered React field element in the block editor post panel. Receives `(null, { fieldType, value, metaArgs, metaKey, baseProps, postMeta, setPostMeta })`. The built-in field types add theirs at priority 5, so a filter at the default priority receives the built-in field. Return a React `Element` for the field types you render, wrap or replace, and the first argument unchanged for any other field. |
 
 ## Columns
 
@@ -1153,11 +1155,11 @@ Adding the `column` property as `true` or an empty array `[]` when registering p
 new column in the post list table for displaying the meta value.
 
 ```php
-register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
+register_post_meta( 'fields-test', 'peroks_meta_fields_columns_test_text', [
     'type'              => 'string',
-    'label'             => __( 'Text field', 'peroks-fields-columns' ),
-    'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
-    'default'           => __( 'Default text', 'peroks-fields-columns' ),
+    'label'             => __( 'Text field', 'peroks-meta-fields-columns' ),
+    'description'       => __( 'This is a text field description', 'peroks-meta-fields-columns' ),
+    'default'           => __( 'Default text', 'peroks-meta-fields-columns' ),
     'sanitize_callback' => 'sanitize_text_field',
     'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
@@ -1175,11 +1177,11 @@ defining the position in relation to existing columns.
 The example below positions the new column **before** the "Date" column.
 
 ```php
-register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
+register_post_meta( 'fields-test', 'peroks_meta_fields_columns_test_text', [
     'type'              => 'string',
-    'label'             => __( 'Text field', 'peroks-fields-columns' ),
-    'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
-    'default'           => __( 'Default text', 'peroks-fields-columns' ),
+    'label'             => __( 'Text field', 'peroks-meta-fields-columns' ),
+    'description'       => __( 'This is a text field description', 'peroks-meta-fields-columns' ),
+    'default'           => __( 'Default text', 'peroks-meta-fields-columns' ),
     'sanitize_callback' => 'sanitize_text_field',
     'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
@@ -1196,18 +1198,18 @@ By default, the column header name is the same as the registered meta label. You
 setting the `name` property inside the `column` array.
 
 ```php
-register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
+register_post_meta( 'fields-test', 'peroks_meta_fields_columns_test_text', [
     'type'              => 'string',
-    'label'             => __( 'Text field', 'peroks-fields-columns' ),
-    'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
-    'default'           => __( 'Default text', 'peroks-fields-columns' ),
+    'label'             => __( 'Text field', 'peroks-meta-fields-columns' ),
+    'description'       => __( 'This is a text field description', 'peroks-meta-fields-columns' ),
+    'default'           => __( 'Default text', 'peroks-meta-fields-columns' ),
     'sanitize_callback' => 'sanitize_text_field',
     'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'column'            => [
         'position'   => 'before date',
-        'name'       => __( 'Something', 'peroks-fields-columns' ),
+        'name'       => __( 'Something', 'peroks-meta-fields-columns' ),
     ],
 ] );
 ```
@@ -1221,18 +1223,18 @@ must escape what it outputs. The value is what `get_post_meta()`, `get_term_meta
 an array for a meta key that isn't `single`.
 
 ```php
-register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
+register_post_meta( 'fields-test', 'peroks_meta_fields_columns_test_text', [
     'type'              => 'string',
-    'label'             => __( 'Text field', 'peroks-fields-columns' ),
-    'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
-    'default'           => __( 'Default text', 'peroks-fields-columns' ),
+    'label'             => __( 'Text field', 'peroks-meta-fields-columns' ),
+    'description'       => __( 'This is a text field description', 'peroks-meta-fields-columns' ),
+    'default'           => __( 'Default text', 'peroks-meta-fields-columns' ),
     'sanitize_callback' => 'sanitize_text_field',
     'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'column'            => [
         'position'   => 'before date',
-        'name'       => __( 'Something', 'peroks-fields-columns' ),
+        'name'       => __( 'Something', 'peroks-meta-fields-columns' ),
         'render'     => fn( $value ) => esc_html( strrev( (string) $value ) ),
     ],
 ] );
@@ -1264,18 +1266,18 @@ You can set a column to be **hidden** by default by setting the `hidden` propert
 The column will still be available in the "Screen options" tab for users to enable if they want to.
 
 ```php
-register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
+register_post_meta( 'fields-test', 'peroks_meta_fields_columns_test_text', [
     'type'              => 'string',
-    'label'             => __( 'Text field', 'peroks-fields-columns' ),
-    'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
-    'default'           => __( 'Default text', 'peroks-fields-columns' ),
+    'label'             => __( 'Text field', 'peroks-meta-fields-columns' ),
+    'description'       => __( 'This is a text field description', 'peroks-meta-fields-columns' ),
+    'default'           => __( 'Default text', 'peroks-meta-fields-columns' ),
     'sanitize_callback' => 'sanitize_text_field',
     'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'column'            => [
         'position'   => 'before date',
-        'name'       => __( 'Something', 'peroks-fields-columns' ),
+        'name'       => __( 'Something', 'peroks-meta-fields-columns' ),
         'hidden'     => true,
     ],
 ] );
@@ -1288,18 +1290,18 @@ allow users to sort the table by clicking the column header. A column of an `int
 value, i.e. 2 before 10, any other column sorts as text.
 
 ```php
-register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
+register_post_meta( 'fields-test', 'peroks_meta_fields_columns_test_text', [
     'type'              => 'string',
-    'label'             => __( 'Text field', 'peroks-fields-columns' ),
-    'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
-    'default'           => __( 'Default text', 'peroks-fields-columns' ),
+    'label'             => __( 'Text field', 'peroks-meta-fields-columns' ),
+    'description'       => __( 'This is a text field description', 'peroks-meta-fields-columns' ),
+    'default'           => __( 'Default text', 'peroks-meta-fields-columns' ),
     'sanitize_callback' => 'sanitize_text_field',
     'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'column'            => [
         'position'   => 'before date',
-        'name'       => __( 'Something', 'peroks-fields-columns' ),
+        'name'       => __( 'Something', 'peroks-meta-fields-columns' ),
         'sortable'   => true,
     ],
 ] );
@@ -1311,18 +1313,18 @@ You can make a column **searchable** by setting the `searchable` property inside
 include the meta values of this column when using the search box to filter the table.
 
 ```php
-register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
+register_post_meta( 'fields-test', 'peroks_meta_fields_columns_test_text', [
     'type'              => 'string',
-    'label'             => __( 'Text field', 'peroks-fields-columns' ),
-    'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
-    'default'           => __( 'Default text', 'peroks-fields-columns' ),
+    'label'             => __( 'Text field', 'peroks-meta-fields-columns' ),
+    'description'       => __( 'This is a text field description', 'peroks-meta-fields-columns' ),
+    'default'           => __( 'Default text', 'peroks-meta-fields-columns' ),
     'sanitize_callback' => 'sanitize_text_field',
     'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'column'            => [
         'position'   => 'before date',
-        'name'       => __( 'Something', 'peroks-fields-columns' ),
+        'name'       => __( 'Something', 'peroks-meta-fields-columns' ),
         'searchable' => true,
     ],
 ] );
@@ -1337,18 +1339,18 @@ that only rewrites core's search condition still gets them added.
 ### Full example with all column properties
 
 ```php
-register_post_meta( 'fields-test', 'peroks_fields_columns_test_text', [
+register_post_meta( 'fields-test', 'peroks_meta_fields_columns_test_text', [
     'type'              => 'string',
-    'label'             => __( 'Text field', 'peroks-fields-columns' ),
-    'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
-    'default'           => __( 'Default text', 'peroks-fields-columns' ),
+    'label'             => __( 'Text field', 'peroks-meta-fields-columns' ),
+    'description'       => __( 'This is a text field description', 'peroks-meta-fields-columns' ),
+    'default'           => __( 'Default text', 'peroks-meta-fields-columns' ),
     'sanitize_callback' => 'sanitize_text_field',
     'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_post', $id ),
     'show_in_rest'      => true,
     'single'            => true,
     'column'            => [
         'position'   => 'before date',
-        'name'       => __( 'Something', 'peroks-fields-columns' ),
+        'name'       => __( 'Something', 'peroks-meta-fields-columns' ),
         'render'     => fn( $value ) => esc_html( strrev( (string) $value ) ),
         'hidden'     => true,
         'sortable'   => true,
@@ -1382,18 +1384,18 @@ below will create a new admin submenu under "Settings" for a custom settings pag
 
 ```php
 Setting_Pages::register_page( 'your-setting-page-slug', [
-    'menu_title' => __( 'Your menu title', 'peroks-fields-columns' ),
-    'page_title' => __( 'Your setting page title', 'peroks-fields-columns' ),
+    'menu_title' => __( 'Your menu title', 'peroks-meta-fields-columns' ),
+    'page_title' => __( 'Your setting page title', 'peroks-meta-fields-columns' ),
 ] );
 ```
 
 ### Full sub-menu setting page example
 
 ```php
-Setting_Pages::register_page( 'peroks-fields-columns-settings', [
-    'menu_title'         => __( 'Fields and Columns', 'peroks-fields-columns' ),
-    'page_title'         => __( 'Fields and Columns settings', 'peroks-fields-columns' ),
-    'page_description'   => __( 'Settings page description goes here.', 'peroks-fields-columns' ),
+Setting_Pages::register_page( 'peroks-meta-fields-columns-settings', [
+    'menu_title'         => __( 'Peroks Meta Fields and Columns', 'peroks-meta-fields-columns' ),
+    'page_title'         => __( 'Peroks Meta Fields and Columns settings', 'peroks-meta-fields-columns' ),
+    'page_description'   => __( 'Settings page description goes here.', 'peroks-meta-fields-columns' ),
     'parent_slug'        => 'options-general.php', // Default parent slug for sub-menus.
     'form_action'        => 'options.php',         // Default form action for settings pages.
     'capability'         => 'manage_options',      // Default capability for settings pages.
@@ -1407,11 +1409,11 @@ Setting_Pages::register_page( 'peroks-fields-columns-settings', [
 ### Full top-level setting page example
 
 ```php
-Setting_Pages::register_page( 'peroks-fields-columns-settings', [
+Setting_Pages::register_page( 'peroks-meta-fields-columns-settings', [
     'menu_type'          => 'top-menu',
-    'menu_title'         => __( 'Fields and Columns', 'peroks-fields-columns' ),
-    'page_title'         => __( 'Fields and Columns settings', 'peroks-fields-columns' ),
-    'page_description'   => __( 'Settings page description goes here.', 'peroks-fields-columns' ),
+    'menu_title'         => __( 'Peroks Meta Fields and Columns', 'peroks-meta-fields-columns' ),
+    'page_title'         => __( 'Peroks Meta Fields and Columns settings', 'peroks-meta-fields-columns' ),
+    'page_description'   => __( 'Settings page description goes here.', 'peroks-meta-fields-columns' ),
     'form_action'        => 'options.php',         // Default form action for settings pages.
     'capability'         => 'manage_options',      // Default capability for settings pages.
     'load_page_callback' => 'my_custom_enqueue_assets_function',
@@ -1443,9 +1445,9 @@ Setting_Pages::register_page( 'peroks-fields-columns-settings', [
 
 ## Installation
 
-Install **Fields and Columns** from the plugin screen in the WordPress admin and activate it.
+Install **Peroks Meta Fields and Columns** from the plugin screen in the WordPress admin and activate it.
 
-Then open **Settings > Fields and Columns**.
+Then open **Settings > Peroks Meta Fields and Columns**.
 
 ### Multisite
 
@@ -1483,20 +1485,20 @@ Pushing a version tag, i.e. `2.0.0`, builds the plugin and commits it to the Wor
 ## Architecture
 
 ```
-peroks-fields-columns.php   Entry point: autoloader, class runner
-inc/                        PHP classes: setup, fields and columns per object type, rendering, schemas, conversion
-inc/admin/                  PHP classes of the admin screen: definitions, validation, registration and abilities
-src/admin/                  The admin screen (React), calls the abilities through the REST API
-src/editor/                 Block editor post meta panel (React), a script per field type
-src/classic/                Classic admin scripts (vanilla JS) enhancing the PHP rendered controls
-src/shared/                 Modules shared by both
-dev/                        Demo fields, not released
-build/                      wp-scripts output, never edit directly
+peroks-meta-fields-columns.php  Entry point: autoloader, class runner
+inc/                            PHP classes: setup, fields and columns per object type, rendering, schemas, conversion
+inc/admin/                      PHP classes of the admin screen: definitions, validation, registration and abilities
+src/admin/                      The admin screen (React), calls the abilities through the REST API
+src/editor/                     Block editor post meta panel (React), a script per field type
+src/classic/                    Classic admin scripts (vanilla JS) enhancing the PHP rendered controls
+src/shared/                     Modules shared by both
+dev/                            Demo fields, not released
+build/                          wp-scripts output, never edit directly
 ```
 
 Each field type is a script and style of its own, enqueued by the type's `enqueue_control` callback only on screens with
-a field of that type. Classic control scripts that take part in bindings depend on `peroks-fields-columns-classic`,
-which exposes `window.peroksFieldsColumns.bindings`. If you replace a built-in field type's entry in
-`peroks_fields_columns/field_controls` or `peroks_fields_columns/post/field_types`, keep its `enqueue_control` callback,
-or its assets no longer load. If your own code adds field markup to a page after it has loaded, call that callback on
-the page yourself.
+a field of that type. Classic control scripts that take part in bindings depend on `peroks-meta-fields-columns-classic`,
+which exposes `window.peroksMetaFieldsColumns.bindings`. If you replace a built-in field type's entry in
+`peroks_meta_fields_columns/field_controls` or `peroks_meta_fields_columns/post/field_types`, keep its `enqueue_control`
+callback, or its assets no longer load. If your own code adds field markup to a page after it has loaded, call that
+callback on the page yourself.

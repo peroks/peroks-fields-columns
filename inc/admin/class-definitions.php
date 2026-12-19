@@ -2,11 +2,11 @@
 /**
  * The definitions of fields and columns: storage and lookup.
  *
- * @package peroks-fields-columns
+ * @package peroks-meta-fields-columns
  */
 
 declare( strict_types = 1 );
-namespace Peroks\Fields_Columns;
+namespace Peroks\Meta_Fields_Columns;
 
 use WP_Error;
 
@@ -32,7 +32,7 @@ class Definitions {
 	 *
 	 * @var string The option name.
 	 */
-	const OPTION = 'peroks_fields_columns_definitions';
+	const OPTION = 'peroks_meta_fields_columns_definitions';
 
 	/**
 	 * The object types that can have fields and columns.
@@ -53,7 +53,7 @@ class Definitions {
 	 *
 	 * @var string
 	 */
-	const EXPORT_FORMAT = 'peroks-fields-columns';
+	const EXPORT_FORMAT = 'peroks-meta-fields-columns';
 
 	/**
 	 * The version of the export format. It only changes when the layout of the export file changes, and an import
@@ -83,7 +83,7 @@ class Definitions {
 	 * @return string The capability, `manage_options` by default.
 	 */
 	public static function get_capability(): string {
-		return (string) apply_filters( 'peroks_fields_columns/capability', 'manage_options' );
+		return (string) apply_filters( 'peroks_meta_fields_columns/capability', 'manage_options' );
 	}
 
 	/**
@@ -274,13 +274,13 @@ class Definitions {
 		$format_version = absint( $input['format_version'] ?? 0 );
 
 		if ( static::EXPORT_FORMAT !== ( $input['format'] ?? '' ) || $format_version < 1 ) {
-			$message = __( 'This is not an export from Fields and Columns.', 'peroks-fields-columns' );
-			return new WP_Error( 'peroks_fields_columns_import', $message, [ 'status' => 400 ] );
+			$message = __( 'This is not an export from Peroks Meta Fields and Columns.', 'peroks-meta-fields-columns' );
+			return new WP_Error( 'peroks_meta_fields_columns_import', $message, [ 'status' => 400 ] );
 		}
 
 		if ( $format_version > static::EXPORT_FORMAT_VERSION ) {
-			$message = __( 'This export is from a newer version of Fields and Columns. Update the plugin to import it.', 'peroks-fields-columns' );
-			return new WP_Error( 'peroks_fields_columns_import', $message, [ 'status' => 400 ] );
+			$message = __( 'This export is from a newer version of Peroks Meta Fields and Columns. Update the plugin to import it.', 'peroks-meta-fields-columns' );
+			return new WP_Error( 'peroks_meta_fields_columns_import', $message, [ 'status' => 400 ] );
 		}
 
 		$created = 0;
@@ -330,8 +330,8 @@ class Definitions {
 		$is_fixed    = $object_type === $stored['object'] && $key === $stored['key'] && $is_new_meta === $was_new;
 
 		if ( ! $is_fixed ) {
-			$message = __( 'The object type and the meta key cannot be changed after the definition is created.', 'peroks-fields-columns' );
-			return new WP_Error( 'peroks_fields_columns_fixed', $message, [ 'status' => 400 ] );
+			$message = __( 'The object type and the meta key cannot be changed after the definition is created.', 'peroks-meta-fields-columns' );
+			return new WP_Error( 'peroks_meta_fields_columns_fixed', $message, [ 'status' => 400 ] );
 		}
 
 		$definition = Validator::instance()->normalize( $input, $id, $this->get_all() );
@@ -388,8 +388,8 @@ class Definitions {
 	 * @return WP_Error The error.
 	 */
 	protected function not_found(): WP_Error {
-		$message = __( 'The definition does not exist.', 'peroks-fields-columns' );
-		return new WP_Error( 'peroks_fields_columns_not_found', $message, [ 'status' => 404 ] );
+		$message = __( 'The definition does not exist.', 'peroks-meta-fields-columns' );
+		return new WP_Error( 'peroks_meta_fields_columns_not_found', $message, [ 'status' => 404 ] );
 	}
 
 	/**

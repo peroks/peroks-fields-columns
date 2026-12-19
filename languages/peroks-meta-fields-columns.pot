@@ -8,37 +8,37 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-15T00:17:25+00:00\n"
-"Project-Id-Version: Fields and Columns 2.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/peroks-fields-columns\n"
-"X-Domain: peroks-fields-columns\n"
+"POT-Creation-Date: 2026-12-19T10:12:56+00:00\n"
+"Project-Id-Version: Peroks Meta Fields and Columns 2.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/peroks-meta-fields-columns\n"
+"X-Domain: peroks-meta-fields-columns\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: peroks-fields-columns.php:3
+#: peroks-meta-fields-columns.php:3
 #: inc/admin/class-abilities.php:48
 #: inc/admin/class-admin.php:56
 #: build/admin/index.js:8
-msgid "Fields and Columns"
+msgid "Peroks Meta Fields and Columns"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: peroks-fields-columns.php:5
-msgid "https://github.com/peroks/peroks-fields-columns"
+#: peroks-meta-fields-columns.php:5
+msgid "https://github.com/peroks/peroks-meta-fields-columns"
 msgstr ""
 
 #. Description of the plugin
-#: peroks-fields-columns.php:4
+#: peroks-meta-fields-columns.php:4
 msgid "Display admin fields and table columns for post, term and user meta, both new and existing."
 msgstr ""
 
 #. Author of the plugin
-#: peroks-fields-columns.php:9
+#: peroks-meta-fields-columns.php:9
 msgid "Peroks"
 msgstr ""
 
 #. Author URI of the plugin
-#: peroks-fields-columns.php:10
+#: peroks-meta-fields-columns.php:10
 msgid "https://github.com/peroks"
 msgstr ""
 
@@ -167,11 +167,11 @@ msgid "Settings"
 msgstr ""
 
 #: inc/admin/class-definitions.php:277
-msgid "This is not an export from Fields and Columns."
+msgid "This is not an export from Peroks Meta Fields and Columns."
 msgstr ""
 
 #: inc/admin/class-definitions.php:282
-msgid "This export is from a newer version of Fields and Columns. Update the plugin to import it."
+msgid "This export is from a newer version of Peroks Meta Fields and Columns. Update the plugin to import it."
 msgstr ""
 
 #: inc/admin/class-definitions.php:333

@@ -56,7 +56,7 @@ export function initUrlInput(root, allowedTypes, onApply) {
 		}
 
 		if (!isAcceptedType(getBasicMedia({ url }), allowedTypes)) {
-			error.textContent = __('The URL is not an accepted media type.', 'peroks-fields-columns');
+			error.textContent = __('The URL is not an accepted media type.', 'peroks-meta-fields-columns');
 			return;
 		}
 

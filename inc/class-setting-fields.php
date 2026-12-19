@@ -2,11 +2,11 @@
 /**
  * Handle and render setting (option) fields.
  *
- * @package peroks-fields-columns
+ * @package peroks-meta-fields-columns
  */
 
 declare( strict_types = 1 );
-namespace Peroks\Fields_Columns;
+namespace Peroks\Meta_Fields_Columns;
 
 use WP_Screen;
 
@@ -52,7 +52,7 @@ class Setting_Fields extends Base_Fields {
 	 */
 	public static function register_section( string $page, string $section_key, array $section_args ): string {
 		$args = wp_parse_args( $section_args, [
-			'label'       => __( 'Settings', 'peroks-fields-columns' ),
+			'label'       => __( 'Settings', 'peroks-meta-fields-columns' ),
 			'description' => '',
 			'priority'    => 10,
 		] );
@@ -61,11 +61,11 @@ class Setting_Fields extends Base_Fields {
 		add_action( 'admin_init', function () use ( $page, $section_key, $args ) {
 			// Like Render::section() for the other sections: only the label and description can be changed, the order is
 			// already set by the hook priority.
-			$args = (array) apply_filters( 'peroks_fields_columns/section_args', $args, $section_key );
+			$args = (array) apply_filters( 'peroks_meta_fields_columns/section_args', $args, $section_key );
 
 			add_settings_section( $section_key, esc_html( $args['label'] ?? '' ), function () use ( $args ) {
 				if ( ! empty( $args['description'] ) ) {
-					printf( '<p class="peroks-fields-columns-field__description description">%s</p>',
+					printf( '<p class="peroks-meta-fields-columns-field__description description">%s</p>',
 						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered with wp_kses().
 						Utils::kses_description( Utils::get_description( $args ) )
 					);
@@ -97,7 +97,7 @@ class Setting_Fields extends Base_Fields {
 		$markup     = join( "\n", array_filter( $output ) );
 		$field_type = Utils::get_field_type( $args );
 
-		return apply_filters( 'peroks_fields_columns/setting/render_field', $markup, $field_type, $key, $args );
+		return apply_filters( 'peroks_meta_fields_columns/setting/render_field', $markup, $field_type, $key, $args );
 	}
 
 	/**

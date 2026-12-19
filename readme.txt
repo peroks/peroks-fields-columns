@@ -1,4 +1,4 @@
-=== Fields and Columns ===
+=== Peroks Meta Fields and Columns ===
 Contributors: peroks
 Tags: custom fields, post meta, term meta, user meta, admin columns
 Requires at least: 6.9
@@ -22,7 +22,7 @@ Edit post, term and user meta in fields on admin screens, and see it in columns 
 
 = Getting started =
 
-Go to **Settings > Fields and Columns** and use **Add new** to add a field, a column or both to post, term or user meta. A definition either
+Go to **Settings > Peroks Meta Fields and Columns** and use **Add new** to add a field, a column or both to post, term or user meta. A definition either
 
 * **uses a meta key that is already registered**: the field and/or column is added, and the registration keeps its own type, sanitizing and permissions, or
 * **defines a new meta key**: the label, value type and default value are set here, and the plugin registers the key with a sanitize callback that matches the field type, and a check that the user may edit the post, term or user.
@@ -60,18 +60,18 @@ You can add your own field types, and change the built-in ones, with PHP and Jav
 
 = Source code =
 
-The uncompressed JavaScript, TypeScript and CSS, the build tools and the full documentation are at [github.com/peroks/peroks-fields-columns](https://github.com/peroks/peroks-fields-columns). Build with `npm ci && npm run build`.
+The uncompressed JavaScript, TypeScript and CSS, the build tools and the full documentation are at [github.com/peroks/peroks-meta-fields-columns](https://github.com/peroks/peroks-meta-fields-columns). Build with `npm ci && npm run build`.
 
 == Installation ==
 
 1. Install and activate the plugin from the Plugins screen.
-2. Go to Settings > Fields and Columns and add a field or a column. With code, add a `field` or `column` property to a meta registration, or a `field` property to a setting registration.
+2. Go to Settings > Peroks Meta Fields and Columns and add a field or a column. With code, add a `field` or `column` property to a meta registration, or a `field` property to a setting registration.
 
 == Frequently Asked Questions ==
 
 = Do I need to write code or install another plugin? =
 
-No. It works as soon as it is activated: add fields and columns to post, term and user meta on the Settings > Fields and Columns screen. Setting pages and setting fields are made in code, and so are fields and columns that you want to register together with your own meta.
+No. It works as soon as it is activated: add fields and columns to post, term and user meta on the Settings > Peroks Meta Fields and Columns screen. Setting pages and setting fields are made in code, and so are fields and columns that you want to register together with your own meta.
 
 = What happens when I deactivate or delete the plugin? =
 
@@ -87,7 +87,7 @@ Yes. Copy the JSON of the definitions or download it as a file on the Import / e
 
 = Who can manage the definitions? =
 
-Users with the `manage_options` capability. The `peroks_fields_columns/capability` filter changes it.
+Users with the `manage_options` capability. The `peroks_meta_fields_columns/capability` filter changes it.
 
 = Can I start a new meta key with an underscore? =
 
@@ -103,7 +103,7 @@ A post, term or user meta field is only shown to a user who may edit it, but a c
 
 == Screenshots ==
 
-1. Settings > Fields and Columns: the fields and columns defined for post, term and user meta.
+1. Settings > Peroks Meta Fields and Columns: the fields and columns defined for post, term and user meta.
 2. Adding a definition for a new meta key: the key, the field type and the column in the list table.
 3. Post fields in the block editor: text, media with a focal point, checkboxes and a color palette.
 4. A settings page in the classic admin: text, email, password, color, date, time, radio, number and toggle fields.
@@ -114,4 +114,4 @@ A post, term or user meta field is only shown to a user who may edit it, but a c
 
 = 2.0.0 =
 * Initial public release, numbered 2.0.0 because it follows a private 1.x plugin.
-* Settings > Fields and Columns: add fields and columns to post, term and user meta, with import and export of the definitions.
+* Settings > Peroks Meta Fields and Columns: add fields and columns to post, term and user meta, with import and export of the definitions.

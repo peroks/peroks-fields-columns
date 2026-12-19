@@ -2,11 +2,11 @@
 /**
  * The sanitize and auth callbacks of meta defined in the admin.
  *
- * @package peroks-fields-columns
+ * @package peroks-meta-fields-columns
  */
 
 declare( strict_types = 1 );
-namespace Peroks\Fields_Columns;
+namespace Peroks\Meta_Fields_Columns;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -20,7 +20,7 @@ class Sanitizers {
 	/**
 	 * Gets the sanitize callback for a field type and a meta type.
 	 *
-	 * The callbacks follow the recommendations of Fields and Columns, see "Recommended meta/setting args" in its README.
+	 * The callbacks follow the recommendations of Peroks Meta Fields and Columns, see "Recommended meta/setting args" in its README.
 	 * Every callback takes the value as its only argument that matters, since core passes three more. Methods of Fields
 	 * and Columns are called in a closure, so that those arguments never reach one that gets another parameter later.
 	 *

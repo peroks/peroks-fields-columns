@@ -20,7 +20,7 @@ import { Convert } from './convert';
 /**
  * Renders the fields of a post panel section.
  *
- * Each field renders through the `peroksFieldsColumns.editor.RenderField` filter. The
+ * Each field renders through the `peroksMetaFieldsColumns.editor.RenderField` filter. The
  * built-in field types add theirs at priority 5 (see register-field-type.tsx), the
  * same way custom field types do. A field without a filter returning an element
  * renders nothing.
@@ -38,7 +38,7 @@ export function RenderFields(props: RenderFieldsProps) {
 			help: args.description ? <span dangerouslySetInnerHTML={{ __html: args.description }} /> : undefined,
 			...args.field.attributes,
 			className: clsx(
-				sprintf('peroks-fields-columns-field %s-field-type', Convert.toKebab(args.field.type)),
+				sprintf('peroks-meta-fields-columns-field %s-field-type', Convert.toKebab(args.field.type)),
 				args.field.attributes?.className
 			),
 		};
@@ -53,7 +53,7 @@ export function RenderFields(props: RenderFieldsProps) {
 			setPostMeta,
 		};
 
-		const field = applyFilters('peroksFieldsColumns.editor.RenderField', null, fieldProps) as Element | null;
+		const field = applyFilters('peroksMetaFieldsColumns.editor.RenderField', null, fieldProps) as Element | null;
 		return <Fragment key={metaKey}>{field}</Fragment>;
 	});
 }

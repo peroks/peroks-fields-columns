@@ -1,16 +1,16 @@
 /* The same space between all fields of a section, also for a field that core wraps in an element of its own, like the
    post picker. Fields with margins of their own collapse with it. */
-.peroks-fields-columns-section > :not(.components-panel__body-title) + * {
+.peroks-meta-fields-columns-section > :not(.components-panel__body-title) + * {
 	margin-block-start: 1rem;
 }
 
 /* A fieldset is as wide as its widest content, i.e. the date and time picker, instead of as the panel. */
-.peroks-fields-columns-base-fieldset {
+.peroks-meta-fields-columns-base-fieldset {
 	min-inline-size: 0;
 }
 
 /* A section's description, styled like core's help text. */
-.peroks-fields-columns-section__description {
+.peroks-meta-fields-columns-section__description {
 	color: #757575;
 	font-size: 12px;
 	font-style: normal;

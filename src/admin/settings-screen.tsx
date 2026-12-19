@@ -26,7 +26,7 @@ export function SettingsScreen(props: SettingsScreenProps) {
 	}, []);
 
 	if (error) {
-		return <p className="peroks-fields-columns-error">{error}</p>;
+		return <p className="peroks-meta-fields-columns-error">{error}</p>;
 	}
 
 	if (!settings) {
@@ -39,7 +39,7 @@ export function SettingsScreen(props: SettingsScreenProps) {
 
 		try {
 			setSettings(await runAbility<Settings>('update-settings', settings));
-			notify('success', __('Settings saved.', 'peroks-fields-columns'));
+			notify('success', __('Settings saved.', 'peroks-meta-fields-columns'));
 		} catch (e) {
 			notify('error', errorMessage(e));
 		} finally {
@@ -49,24 +49,27 @@ export function SettingsScreen(props: SettingsScreenProps) {
 
 	return (
 		<form onSubmit={save}>
-			<Section title={__('Uninstall', 'peroks-fields-columns')}>
-				<Row label={__('Delete data', 'peroks-fields-columns')}>
+			<Section title={__('Uninstall', 'peroks-meta-fields-columns')}>
+				<Row label={__('Delete data', 'peroks-meta-fields-columns')}>
 					<Check
-						id="peroks-fields-columns-uninstall"
+						id="peroks-meta-fields-columns-uninstall"
 						checked={settings.uninstall}
 						onChange={(checked) => setSettings({ ...settings, uninstall: checked })}
 					>
-						{__('Delete the definitions and settings when the plugin is deleted', 'peroks-fields-columns')}
+						{__(
+							'Delete the definitions and settings when the plugin is deleted',
+							'peroks-meta-fields-columns'
+						)}
 					</Check>
 					<p className="description">
-						{__('Meta values that are already stored are kept.', 'peroks-fields-columns')}
+						{__('Meta values that are already stored are kept.', 'peroks-meta-fields-columns')}
 					</p>
 				</Row>
 			</Section>
 
 			<p className="submit">
 				<Button type="submit" variant="primary" isBusy={saving} disabled={saving}>
-					{__('Save settings', 'peroks-fields-columns')}
+					{__('Save settings', 'peroks-meta-fields-columns')}
 				</Button>
 			</p>
 		</form>

@@ -1,9 +1,9 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "peroks-fields-columns/editor-text",
+	"name": "peroks-meta-fields-columns/editor-text",
 	"title": "Post panel text field",
 	"description": "A single text input.",
-	"textdomain": "peroks-fields-columns",
+	"textdomain": "peroks-meta-fields-columns",
 	"editorScript": "file:index.js"
 }

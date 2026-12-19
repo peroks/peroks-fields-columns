@@ -2,11 +2,11 @@
 /**
  * Adds the fields and columns of the definitions to registered meta, and registers new meta.
  *
- * @package peroks-fields-columns
+ * @package peroks-meta-fields-columns
  */
 
 declare( strict_types = 1 );
-namespace Peroks\Fields_Columns;
+namespace Peroks\Meta_Fields_Columns;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -40,7 +40,7 @@ class Registry {
 		// Without definitions there is nothing to add to a registration and no meta to register.
 		if ( Definitions::instance()->get_all() ) {
 			// Adds the field and column to the args of a meta key when it is registered, by code or by this plugin.
-			// Runs before the allow list of Fields and Columns (priority 10) and of core, so the args are kept.
+			// Runs before the allow list of Peroks Meta Fields and Columns (priority 10) and of core, so the args are kept.
 			add_filter( 'register_meta_args', [ $this, 'filter_meta_args' ], 5, 4 );
 
 			// Registers new meta after the post types and taxonomies (priority 10) and after meta registered by code,

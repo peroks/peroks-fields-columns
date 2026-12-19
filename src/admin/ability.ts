@@ -33,7 +33,7 @@ const METHODS: Record<AbilityName, 'GET' | 'POST' | 'DELETE'> = {
  * @param input The ability input.
  */
 export function runAbility<T>(name: AbilityName, input?: Record<string, unknown>): Promise<T> {
-	const path = `/wp-abilities/v1/abilities/peroks-fields-columns/${name}/run`;
+	const path = `/wp-abilities/v1/abilities/peroks-meta-fields-columns/${name}/run`;
 	const method = METHODS[name];
 
 	if ('POST' === method) {
@@ -47,5 +47,5 @@ export function runAbility<T>(name: AbilityName, input?: Record<string, unknown>
 export function errorMessage(e: unknown): string {
 	return e && typeof e === 'object' && 'message' in e && typeof e.message === 'string'
 		? e.message
-		: __('Unknown error', 'peroks-fields-columns');
+		: __('Unknown error', 'peroks-meta-fields-columns');
 }

@@ -34,10 +34,10 @@ jobs:
 
             - uses: actions/upload-artifact@v7
               with:
-                  name: peroks-fields-columns
-                  path: dist/peroks-fields-columns.zip
+                  name: peroks-meta-fields-columns
+                  path: dist/peroks-meta-fields-columns.zip
 
             - uses: wordpress/plugin-check-action@v1
               with:
-                  build-dir: ./dist/peroks-fields-columns
+                  build-dir: ./dist/peroks-meta-fields-columns
                   categories: plugin_repo

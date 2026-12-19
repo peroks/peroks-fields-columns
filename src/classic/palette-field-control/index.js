@@ -75,7 +75,7 @@ function initControl($, root) {
 	const groups = JSON.parse(root.dataset.presets);
 	const options = [];
 	const clearButton = createElement('button', { type: 'button', class: `button ${PICKER}__clear` }, [
-		__('Clear', 'peroks-fields-columns'),
+		__('Clear', 'peroks-meta-fields-columns'),
 	]);
 
 	// The preset with the slug of the input, none for an unknown slug, which is kept until another one is picked.
@@ -145,14 +145,16 @@ function initControl($, root) {
 			return list;
 		}
 
-		const heading = createElement('h3', { id: headingId, class: 'peroks-fields-columns-palette__heading' }, [name]);
-		return createElement('div', { class: 'peroks-fields-columns-palette__group' }, [heading, list]);
+		const heading = createElement('h3', { id: headingId, class: 'peroks-meta-fields-columns-palette__heading' }, [
+			name,
+		]);
+		return createElement('div', { class: 'peroks-meta-fields-columns-palette__group' }, [heading, list]);
 	};
 
 	const swatches = createElement('div', { class: `${PICKER}__swatches` }, [
-		createElement('div', { class: 'peroks-fields-columns-palette__groups' }, groups.map(createGroup)),
+		createElement('div', { class: 'peroks-meta-fields-columns-palette__groups' }, groups.map(createGroup)),
 	]);
-	const picker = createElement('div', { class: `${PICKER} peroks-fields-columns-palette` }, [
+	const picker = createElement('div', { class: `${PICKER} peroks-meta-fields-columns-palette` }, [
 		createElement(
 			'div',
 			{

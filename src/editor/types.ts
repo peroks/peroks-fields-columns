@@ -57,7 +57,7 @@ export type FieldArgs = {
 	// Pre-resolved server-side into an explicit value/label list — see
 	// Post_Fields::init_fields() and Utils::get_option_keys().
 	options?: OptionProps[];
-	// Resolved server-side, with the peroks_fields_columns/separator filter — see Utils::get_field_separator().
+	// Resolved server-side, with the peroks_meta_fields_columns/separator filter — see Utils::get_field_separator().
 	separator: string;
 	priority?: number;
 	// Any other args of the field type, i.e. `api_key` or `post_type`, also those of custom field types.
@@ -83,7 +83,7 @@ export type PostSectionProps = {
 	fields: Record<string, MetaArgs>;
 };
 
-/** The props of a field type's component, also the context of the `peroksFieldsColumns.editor.RenderField` filter. */
+/** The props of a field type's component, also the context of the `peroksMetaFieldsColumns.editor.RenderField` filter. */
 export type FieldProps = {
 	fieldType: string;
 	value: MetaValueType;
@@ -114,6 +114,6 @@ export type RenderFieldsProps = {
 
 declare global {
 	interface Window {
-		peroksFieldsColumnsPostSections: Record<string, PostSectionProps>;
+		peroksMetaFieldsColumnsPostSections: Record<string, PostSectionProps>;
 	}
 }

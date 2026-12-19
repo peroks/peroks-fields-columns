@@ -2,11 +2,11 @@
 /**
  * A helper class for creating simple settings pages.
  *
- * @package peroks-fields-columns
+ * @package peroks-meta-fields-columns
  */
 
 declare( strict_types = 1 );
-namespace Peroks\Fields_Columns;
+namespace Peroks\Meta_Fields_Columns;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -204,7 +204,7 @@ class Setting_Pages {
 	public function plugin_action_links( array $actions ): array {
 		array_unshift( $actions, sprintf( '<a href="%s">%s</a>',
 			esc_url( menu_page_url( $this->slug, false ) ),
-			esc_html__( 'Settings', 'peroks-fields-columns' ),
+			esc_html__( 'Settings', 'peroks-meta-fields-columns' ),
 		) );
 
 		return $actions;
@@ -216,7 +216,7 @@ class Setting_Pages {
 	public function show_page(): void {
 		if ( current_user_can( $this->args['capability'] ) ) {
 			echo '<div class="wrap">';
-			printf( '<h1 class="peroks-fields-columns-settings-page__title">%s</h1>', esc_html( get_admin_page_title() ) );
+			printf( '<h1 class="peroks-meta-fields-columns-settings-page__title">%s</h1>', esc_html( get_admin_page_title() ) );
 
 			// Core prints the notices, e.g. "Settings saved", only on pages under Settings.
 			if ( 'options-general.php' !== $this->args['parent_slug'] ) {
@@ -224,7 +224,7 @@ class Setting_Pages {
 			}
 
 			if ( $this->args['page_description'] ) {
-				printf( '<p class="peroks-fields-columns-settings-page__description description">%s</p>',
+				printf( '<p class="peroks-meta-fields-columns-settings-page__description description">%s</p>',
 					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered with wp_kses().
 					Utils::kses_description( (string) $this->args['page_description'] )
 				);

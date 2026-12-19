@@ -36,9 +36,9 @@ export function ImportExportScreen(props: ImportExportScreenProps) {
 	const copy = async () => {
 		try {
 			await navigator.clipboard.writeText(text);
-			notify('success', __('Copied to the clipboard.', 'peroks-fields-columns'));
+			notify('success', __('Copied to the clipboard.', 'peroks-meta-fields-columns'));
 		} catch {
-			notify('error', __('Could not copy. Select the text and copy it yourself.', 'peroks-fields-columns'));
+			notify('error', __('Could not copy. Select the text and copy it yourself.', 'peroks-meta-fields-columns'));
 		}
 	};
 
@@ -47,7 +47,7 @@ export function ImportExportScreen(props: ImportExportScreenProps) {
 		const link = document.createElement('a');
 
 		link.href = url;
-		link.download = `peroks-fields-columns-${new Date().toISOString().slice(0, 10)}.json`;
+		link.download = `peroks-meta-fields-columns-${new Date().toISOString().slice(0, 10)}.json`;
 		link.click();
 		URL.revokeObjectURL(url);
 	};
@@ -60,13 +60,13 @@ export function ImportExportScreen(props: ImportExportScreenProps) {
 			const result = await runAbility<ImportResult>('import-definitions', { ...data });
 			const imported = sprintf(
 				/* translators: %d: the number of imported definitions. */
-				_n('%d definition imported.', '%d definitions imported.', result.created, 'peroks-fields-columns'),
+				_n('%d definition imported.', '%d definitions imported.', result.created, 'peroks-meta-fields-columns'),
 				result.created
 			);
 			const skipped = result.skipped.map((item) =>
 				sprintf(
 					/* translators: 1: a meta key, 2: why it was skipped. */
-					__('Skipped "%1$s": %2$s', 'peroks-fields-columns'),
+					__('Skipped "%1$s": %2$s', 'peroks-meta-fields-columns'),
 					item.key,
 					item.message.split('\n').join(' ')
 				)
@@ -82,7 +82,8 @@ export function ImportExportScreen(props: ImportExportScreenProps) {
 			setPasted('');
 			load();
 		} catch (e) {
-			const message = e instanceof SyntaxError ? __('Not valid JSON.', 'peroks-fields-columns') : errorMessage(e);
+			const message =
+				e instanceof SyntaxError ? __('Not valid JSON.', 'peroks-meta-fields-columns') : errorMessage(e);
 			notify('error', message);
 		} finally {
 			setBusy(false);
@@ -102,10 +103,13 @@ export function ImportExportScreen(props: ImportExportScreenProps) {
 
 	return (
 		<>
-			<Section title={__('Export', 'peroks-fields-columns')}>
-				<Row label={__('Definitions', 'peroks-fields-columns')} htmlFor="peroks-fields-columns-export">
+			<Section title={__('Export', 'peroks-meta-fields-columns')}>
+				<Row
+					label={__('Definitions', 'peroks-meta-fields-columns')}
+					htmlFor="peroks-meta-fields-columns-export"
+				>
 					<textarea
-						id="peroks-fields-columns-export"
+						id="peroks-meta-fields-columns-export"
 						className="large-text code"
 						rows={10}
 						readOnly
@@ -114,24 +118,24 @@ export function ImportExportScreen(props: ImportExportScreenProps) {
 					/>
 					<p>
 						<Button variant="secondary" disabled={!text} onClick={copy}>
-							{__('Copy', 'peroks-fields-columns')}
+							{__('Copy', 'peroks-meta-fields-columns')}
 						</Button>{' '}
 						<Button variant="secondary" disabled={!text} onClick={download}>
-							{__('Download as a file', 'peroks-fields-columns')}
+							{__('Download as a file', 'peroks-meta-fields-columns')}
 						</Button>
 					</p>
 					<p className="description">
 						{exported && !text
-							? __('There are no definitions to export.', 'peroks-fields-columns')
-							: __('All fields and columns defined here, as JSON.', 'peroks-fields-columns')}
+							? __('There are no definitions to export.', 'peroks-meta-fields-columns')
+							: __('All fields and columns defined here, as JSON.', 'peroks-meta-fields-columns')}
 					</p>
 				</Row>
 			</Section>
 
-			<Section title={__('Import', 'peroks-fields-columns')}>
-				<Row label={__('Paste', 'peroks-fields-columns')} htmlFor="peroks-fields-columns-import-text">
+			<Section title={__('Import', 'peroks-meta-fields-columns')}>
+				<Row label={__('Paste', 'peroks-meta-fields-columns')} htmlFor="peroks-meta-fields-columns-import-text">
 					<textarea
-						id="peroks-fields-columns-import-text"
+						id="peroks-meta-fields-columns-import-text"
 						className="large-text code"
 						rows={10}
 						value={pasted}
@@ -144,19 +148,19 @@ export function ImportExportScreen(props: ImportExportScreenProps) {
 							disabled={busy || !pasted.trim()}
 							onClick={() => importText(pasted)}
 						>
-							{__('Import', 'peroks-fields-columns')}
+							{__('Import', 'peroks-meta-fields-columns')}
 						</Button>
 					</p>
 					<p className="description">
 						{__(
 							'Adds the definitions of an export. Those with problems, such as a meta key that is already defined, are skipped and listed.',
-							'peroks-fields-columns'
+							'peroks-meta-fields-columns'
 						)}
 					</p>
 				</Row>
-				<Row label={__('File', 'peroks-fields-columns')} htmlFor="peroks-fields-columns-import">
+				<Row label={__('File', 'peroks-meta-fields-columns')} htmlFor="peroks-meta-fields-columns-import">
 					<input
-						id="peroks-fields-columns-import"
+						id="peroks-meta-fields-columns-import"
 						type="file"
 						accept=".json,application/json"
 						disabled={busy}

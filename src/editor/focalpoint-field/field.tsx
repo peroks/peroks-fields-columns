@@ -48,8 +48,8 @@ export default function Field(props: FieldProps): Element | null {
 	const isPickable = !media?.type || ['image', 'video'].includes(media.type);
 	const url = isPickable ? media?.url : undefined;
 	const hint = binding
-		? __('Select media to set a focal point.', 'peroks-fields-columns')
-		: __('Select a featured image to set a focal point.', 'peroks-fields-columns');
+		? __('Select media to set a focal point.', 'peroks-meta-fields-columns')
+		: __('Select a featured image to set a focal point.', 'peroks-meta-fields-columns');
 
 	return (
 		<BaseFieldset baseProps={baseProps}>
@@ -61,7 +61,7 @@ export default function Field(props: FieldProps): Element | null {
 					__nextHasNoMarginBottom
 				/>
 			) : (
-				<p className="peroks-fields-columns-focalpoint-field__notice">{hint}</p>
+				<p className="peroks-meta-fields-columns-focalpoint-field__notice">{hint}</p>
 			)}
 		</BaseFieldset>
 	);

@@ -13,14 +13,14 @@ import { Check, Row, Section } from './form';
 /** The labels of the attributes a field type accepts. */
 function attributeLabel(name: string): string {
 	const labels: Record<string, string> = {
-		accept: __('Accepted file types', 'peroks-fields-columns'),
-		enableAlpha: __('Alpha channel', 'peroks-fields-columns'),
-		max: __('Maximum', 'peroks-fields-columns'),
-		min: __('Minimum', 'peroks-fields-columns'),
-		placeholder: __('Placeholder', 'peroks-fields-columns'),
-		post_type: __('Post type', 'peroks-fields-columns'),
-		rows: __('Rows', 'peroks-fields-columns'),
-		step: __('Step', 'peroks-fields-columns'),
+		accept: __('Accepted file types', 'peroks-meta-fields-columns'),
+		enableAlpha: __('Alpha channel', 'peroks-meta-fields-columns'),
+		max: __('Maximum', 'peroks-meta-fields-columns'),
+		min: __('Minimum', 'peroks-meta-fields-columns'),
+		placeholder: __('Placeholder', 'peroks-meta-fields-columns'),
+		post_type: __('Post type', 'peroks-meta-fields-columns'),
+		rows: __('Rows', 'peroks-meta-fields-columns'),
+		step: __('Step', 'peroks-meta-fields-columns'),
 	};
 
 	return labels[name] ?? name;
@@ -48,36 +48,36 @@ export function FieldSection(props: FieldSectionProps) {
 		});
 
 	return (
-		<Section title={__('Field settings', 'peroks-fields-columns')} disabled={isInCode}>
-			<Row label={__('Show field', 'peroks-fields-columns')}>
+		<Section title={__('Field settings', 'peroks-meta-fields-columns')} disabled={isInCode}>
+			<Row label={__('Show field', 'peroks-meta-fields-columns')}>
 				<Check
-					id="peroks-fields-columns-has-field"
+					id="peroks-meta-fields-columns-has-field"
 					checked={draft.hasField}
 					disabled={isRestOff}
 					onChange={(checked) => update({ hasField: checked })}
 				>
-					{__('Show a field on the edit screen', 'peroks-fields-columns')}
+					{__('Show a field on the edit screen', 'peroks-meta-fields-columns')}
 				</Check>
 				{isRestOff && (
 					<p className="description">
 						{__(
 							'The block editor needs the meta key in the REST API to show a field.',
-							'peroks-fields-columns'
+							'peroks-meta-fields-columns'
 						)}
 					</p>
 				)}
-				{isInCode && <p className="description">{__('Defined in code.', 'peroks-fields-columns')}</p>}
+				{isInCode && <p className="description">{__('Defined in code.', 'peroks-meta-fields-columns')}</p>}
 			</Row>
 
 			{draft.hasField && (
 				<>
 					<Row
-						label={__('Field type', 'peroks-fields-columns')}
-						htmlFor="peroks-fields-columns-field-type"
+						label={__('Field type', 'peroks-meta-fields-columns')}
+						htmlFor="peroks-meta-fields-columns-field-type"
 						required
 					>
 						<select
-							id="peroks-fields-columns-field-type"
+							id="peroks-meta-fields-columns-field-type"
 							value={draft.fieldType}
 							onChange={(event) => update({ fieldType: event.target.value, attributes: {} })}
 						>
@@ -88,33 +88,40 @@ export function FieldSection(props: FieldSectionProps) {
 							))}
 						</select>
 						{!fieldTypes.length && (
-							<p className="peroks-fields-columns-warning">
+							<p className="peroks-meta-fields-columns-warning">
 								{__(
 									'No field type can store the value type of this meta key.',
-									'peroks-fields-columns'
+									'peroks-meta-fields-columns'
 								)}
 							</p>
 						)}
 					</Row>
-					<Row label={__('Priority', 'peroks-fields-columns')} htmlFor="peroks-fields-columns-priority">
+					<Row
+						label={__('Priority', 'peroks-meta-fields-columns')}
+						htmlFor="peroks-meta-fields-columns-priority"
+					>
 						<input
-							id="peroks-fields-columns-priority"
+							id="peroks-meta-fields-columns-priority"
 							type="number"
 							className="small-text"
 							value={draft.priority}
 							onChange={(event) => update({ priority: event.target.value })}
 						/>
-						<p className="description">{__('Lower numbers come first.', 'peroks-fields-columns')}</p>
+						<p className="description">{__('Lower numbers come first.', 'peroks-meta-fields-columns')}</p>
 					</Row>
 
 					{Object.entries(fieldType?.attributes ?? {}).map(([name, type]) => {
 						const value = draft.attributes[name];
 
 						return (
-							<Row key={name} label={attributeLabel(name)} htmlFor={`peroks-fields-columns-attr-${name}`}>
+							<Row
+								key={name}
+								label={attributeLabel(name)}
+								htmlFor={`peroks-meta-fields-columns-attr-${name}`}
+							>
 								{'boolean' === type && (
 									<input
-										id={`peroks-fields-columns-attr-${name}`}
+										id={`peroks-meta-fields-columns-attr-${name}`}
 										type="checkbox"
 										checked={!!value}
 										onChange={(event) => setAttribute(name, event.target.checked)}
@@ -122,11 +129,11 @@ export function FieldSection(props: FieldSectionProps) {
 								)}
 								{'boolean' !== type && 'post_type' === name && (
 									<select
-										id={`peroks-fields-columns-attr-${name}`}
+										id={`peroks-meta-fields-columns-attr-${name}`}
 										value={String(value ?? '')}
 										onChange={(event) => setAttribute(name, event.target.value)}
 									>
-										<option value="">{__('Default', 'peroks-fields-columns')}</option>
+										<option value="">{__('Default', 'peroks-meta-fields-columns')}</option>
 										{formData.post_types.map((choice) => (
 											<option key={choice.value} value={choice.value}>
 												{choice.label}
@@ -136,7 +143,7 @@ export function FieldSection(props: FieldSectionProps) {
 								)}
 								{'boolean' !== type && 'post_type' !== name && (
 									<input
-										id={`peroks-fields-columns-attr-${name}`}
+										id={`peroks-meta-fields-columns-attr-${name}`}
 										type={'number' === type ? 'number' : 'text'}
 										className="regular-text"
 										value={String(value ?? '')}
@@ -148,20 +155,20 @@ export function FieldSection(props: FieldSectionProps) {
 					})}
 
 					{fieldType?.options && (
-						<Row label={__('Options', 'peroks-fields-columns')} required>
+						<Row label={__('Options', 'peroks-meta-fields-columns')} required>
 							{draft.options.map((option, index) => (
-								<p key={index} className="peroks-fields-columns-option">
+								<p key={index} className="peroks-meta-fields-columns-option">
 									<input
 										type="text"
-										aria-label={__('Value', 'peroks-fields-columns')}
-										placeholder={__('Value', 'peroks-fields-columns')}
+										aria-label={__('Value', 'peroks-meta-fields-columns')}
+										placeholder={__('Value', 'peroks-meta-fields-columns')}
 										value={option.value}
 										onChange={(event) => setOption(index, { value: event.target.value })}
 									/>{' '}
 									<input
 										type="text"
-										aria-label={__('Label', 'peroks-fields-columns')}
-										placeholder={__('Label', 'peroks-fields-columns')}
+										aria-label={__('Label', 'peroks-meta-fields-columns')}
+										placeholder={__('Label', 'peroks-meta-fields-columns')}
 										value={option.label}
 										onChange={(event) => setOption(index, { label: event.target.value })}
 									/>{' '}
@@ -174,7 +181,7 @@ export function FieldSection(props: FieldSectionProps) {
 											})
 										}
 									>
-										{__('Remove', 'peroks-fields-columns')}
+										{__('Remove', 'peroks-meta-fields-columns')}
 									</Button>
 								</p>
 							))}
@@ -182,7 +189,7 @@ export function FieldSection(props: FieldSectionProps) {
 								variant="secondary"
 								onClick={() => update({ options: [...draft.options, { value: '', label: '' }] })}
 							>
-								{__('Add option', 'peroks-fields-columns')}
+								{__('Add option', 'peroks-meta-fields-columns')}
 							</Button>
 						</Row>
 					)}

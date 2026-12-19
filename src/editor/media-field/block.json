@@ -1,10 +1,10 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "peroks-fields-columns/editor-media",
+	"name": "peroks-meta-fields-columns/editor-media",
 	"title": "Post panel media field",
 	"description": "An image or video picker, optionally bound to a focal point.",
-	"textdomain": "peroks-fields-columns",
+	"textdomain": "peroks-meta-fields-columns",
 	"editorScript": "file:index.js",
 	"editorStyle": "file:index.css"
 }

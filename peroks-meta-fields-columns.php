@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name:       Fields and Columns
+ * Plugin Name:       Peroks Meta Fields and Columns
  * Description:       Display admin fields and table columns for post, term and user meta, both new and existing.
- * Plugin URI:        https://github.com/peroks/peroks-fields-columns
+ * Plugin URI:        https://github.com/peroks/peroks-meta-fields-columns
  * Version:           2.0.0
  * Requires at least: 6.9
  * Requires PHP:      8.2
@@ -10,13 +10,13 @@
  * Author URI:        https://github.com/peroks
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       peroks-fields-columns
+ * Text Domain:       peroks-meta-fields-columns
  *
- * @package peroks-fields-columns
+ * @package peroks-meta-fields-columns
  */
 
 declare( strict_types = 1 );
-namespace Peroks\Fields_Columns;
+namespace Peroks\Meta_Fields_Columns;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -46,7 +46,7 @@ class Plugin {
 	 *
 	 * @var string The plugin prefix (underscore).
 	 */
-	const PREFIX = 'peroks_fields_columns';
+	const PREFIX = 'peroks_meta_fields_columns';
 
 	/**
 	 * Constructor.
@@ -166,5 +166,5 @@ class Plugin {
 
 // Initialize the plugin and notify that it's fully loaded and ready.
 add_action( 'plugins_loaded', function () {
-	do_action( 'peroks_fields_columns_loaded', Plugin::instance() );
+	do_action( 'peroks_meta_fields_columns_loaded', Plugin::instance() );
 }, 15 );

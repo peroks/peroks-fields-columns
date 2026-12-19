@@ -2,11 +2,11 @@
 /**
  * Render meta and settings sections, labels, descriptions and controls on admin pages.
  *
- * @package peroks-fields-columns
+ * @package peroks-meta-fields-columns
  */
 
 declare( strict_types = 1 );
-namespace Peroks\Fields_Columns;
+namespace Peroks\Meta_Fields_Columns;
 
 use WP_HTML_Tag_Processor;
 use WP_Post;
@@ -27,23 +27,23 @@ class Render {
 	 * @return string The rendered section markup.
 	 */
 	public static function section( string $section_key, array $section_args ): string {
-		$section_args = apply_filters( 'peroks_fields_columns/section_args', $section_args, $section_key );
+		$section_args = apply_filters( 'peroks_meta_fields_columns/section_args', $section_args, $section_key );
 		$output       = [];
 
 		if ( ! empty( $section_args['label'] ) ) {
-			$output[] = sprintf( '<h2 class="peroks-fields-columns-section__label">%s</h2>',
+			$output[] = sprintf( '<h2 class="peroks-meta-fields-columns-section__label">%s</h2>',
 				esc_html( $section_args['label'] )
 			);
 		}
 
 		if ( ! empty( $section_args['description'] ) ) {
-			$output[] = sprintf( '<p class="peroks-fields-columns-section__description description">%s</p>',
+			$output[] = sprintf( '<p class="peroks-meta-fields-columns-section__description description">%s</p>',
 				Utils::kses_description( Utils::get_description( $section_args ) )
 			);
 		}
 
 		$markup = join( "\n", array_filter( $output ) );
-		return apply_filters( 'peroks_fields_columns/render_section', $markup, $section_key, $section_args );
+		return apply_filters( 'peroks_meta_fields_columns/render_section', $markup, $section_key, $section_args );
 	}
 
 	/**
@@ -59,13 +59,13 @@ class Render {
 		$result = '';
 
 		if ( $label ) {
-			$result = sprintf( '<label for="%s" class="peroks-fields-columns-field__label">%s</label>',
+			$result = sprintf( '<label for="%s" class="peroks-meta-fields-columns-field__label">%s</label>',
 				esc_attr( Utils::get_field_control_id( $key ) ),
 				esc_html( $label ),
 			);
 		}
 
-		return apply_filters( 'peroks_fields_columns/render_field_label', $result, $key, $args );
+		return apply_filters( 'peroks_meta_fields_columns/render_field_label', $result, $key, $args );
 	}
 
 	/**
@@ -81,13 +81,13 @@ class Render {
 		$result      = '';
 
 		if ( $description ) {
-			$result = sprintf( '<p id="%s" class="peroks-fields-columns-field__description description">%s</p>',
+			$result = sprintf( '<p id="%s" class="peroks-meta-fields-columns-field__description description">%s</p>',
 				esc_attr( Utils::get_field_description_id( $key, $args ) ),
 				Utils::kses_description( $description ),
 			);
 		}
 
-		return apply_filters( 'peroks_fields_columns/render_field_description', $result, $key, $args );
+		return apply_filters( 'peroks_meta_fields_columns/render_field_description', $result, $key, $args );
 	}
 
 	/**
@@ -99,7 +99,7 @@ class Render {
 	 * Built-in and custom controls work the same way: each loads its own script and
 	 * style, built from `src/classic/{type}-field-control/`, and WordPress assets such
 	 * as the media library. A control that takes part in bindings lists the
-	 * `peroks-fields-columns-classic` script as a dependency, which is registered before
+	 * `peroks-meta-fields-columns-classic` script as a dependency, which is registered before
 	 * the callback runs, see register_assets().
 	 *
 	 * A field control's optional 'get_schema' callback returns the REST schema of the
@@ -110,120 +110,120 @@ class Render {
 	 * @return array The supported field control keyed by field type.
 	 */
 	public static function get_field_controls(): array {
-		return apply_filters( 'peroks_fields_columns/field_controls', [
+		return apply_filters( 'peroks_meta_fields_columns/field_controls', [
 			'text'             => [
-				'name'           => __( 'Text', 'peroks-fields-columns' ),
+				'name'           => __( 'Text', 'peroks-meta-fields-columns' ),
 				'render_control' => [ static::class, 'text_control' ],
 			],
 			'tel'              => [
-				'name'           => __( 'Phone', 'peroks-fields-columns' ),
+				'name'           => __( 'Phone', 'peroks-meta-fields-columns' ),
 				'render_control' => [ static::class, 'tel_control' ],
 			],
 			'email'            => [
-				'name'           => __( 'Email', 'peroks-fields-columns' ),
+				'name'           => __( 'Email', 'peroks-meta-fields-columns' ),
 				'render_control' => [ static::class, 'email_control' ],
 			],
 			'url'              => [
-				'name'           => __( 'URL', 'peroks-fields-columns' ),
+				'name'           => __( 'URL', 'peroks-meta-fields-columns' ),
 				'render_control' => [ static::class, 'url_control' ],
 			],
 			'password'         => [
-				'name'            => __( 'Password', 'peroks-fields-columns' ),
+				'name'            => __( 'Password', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'password_enqueue' ],
 				'render_control'  => [ static::class, 'password_control' ],
 			],
 			'number'           => [
-				'name'           => __( 'Number', 'peroks-fields-columns' ),
+				'name'           => __( 'Number', 'peroks-meta-fields-columns' ),
 				'render_control' => [ static::class, 'number_control' ],
 			],
 			'color'            => [
-				'name'            => __( 'Color picker', 'peroks-fields-columns' ),
+				'name'            => __( 'Color picker', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'color_enqueue' ],
 				'render_control'  => [ static::class, 'color_control' ],
 			],
 			'color-palette'    => [
-				'name'            => __( 'Color palette', 'peroks-fields-columns' ),
+				'name'            => __( 'Color palette', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'palette_enqueue' ],
 				'render_control'  => [ static::class, 'palette_control' ],
 			],
 			'gradient-palette' => [
-				'name'            => __( 'Gradient palette', 'peroks-fields-columns' ),
+				'name'            => __( 'Gradient palette', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'palette_enqueue' ],
 				'render_control'  => [ static::class, 'palette_control' ],
 			],
 			'datetime'         => [
-				'name'           => __( 'Date and time', 'peroks-fields-columns' ),
+				'name'           => __( 'Date and time', 'peroks-meta-fields-columns' ),
 				'render_control' => [ static::class, 'datetime_control' ],
 				'get_schema'     => [ Schema::class, 'for_datetime' ],
 			],
 			'date'             => [
-				'name'           => __( 'Date', 'peroks-fields-columns' ),
+				'name'           => __( 'Date', 'peroks-meta-fields-columns' ),
 				'render_control' => [ static::class, 'date_control' ],
 				'get_schema'     => [ Schema::class, 'for_datetime' ],
 			],
 			'time'             => [
-				'name'           => __( 'Time', 'peroks-fields-columns' ),
+				'name'           => __( 'Time', 'peroks-meta-fields-columns' ),
 				'render_control' => [ static::class, 'time_control' ],
 				'get_schema'     => [ Schema::class, 'for_time' ],
 			],
 			'checkbox'         => [
-				'name'            => __( 'Checkbox', 'peroks-fields-columns' ),
+				'name'            => __( 'Checkbox', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'checkbox_enqueue' ],
 				'render_control'  => [ static::class, 'checkbox_control' ],
 			],
 			'toggle'           => [
-				'name'            => __( 'Toggle', 'peroks-fields-columns' ),
+				'name'            => __( 'Toggle', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'toggle_enqueue' ],
 				'render_control'  => [ static::class, 'checkbox_control' ],
 			],
 			'multibox'         => [
-				'name'            => __( 'Multibox', 'peroks-fields-columns' ),
+				'name'            => __( 'Multibox', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'multibox_enqueue' ],
 				'render_control'  => [ static::class, 'multibox_control' ],
 				'get_schema'      => [ Schema::class, 'for_multibox' ],
 			],
 			'radio'            => [
-				'name'            => __( 'Radio buttons', 'peroks-fields-columns' ),
+				'name'            => __( 'Radio buttons', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'radio_enqueue' ],
 				'render_control'  => [ static::class, 'radio_control' ],
 				'get_schema'      => [ Schema::class, 'for_options' ],
 			],
 			'dropdown'         => [
-				'name'           => __( 'Dropdown', 'peroks-fields-columns' ),
+				'name'           => __( 'Dropdown', 'peroks-meta-fields-columns' ),
 				'render_control' => [ static::class, 'dropdown_control' ],
 				'get_schema'     => [ Schema::class, 'for_options' ],
 			],
 			'post-selector'    => [
-				'name'           => __( 'Post selector', 'peroks-fields-columns' ),
+				'name'           => __( 'Post selector', 'peroks-meta-fields-columns' ),
 				'render_control' => [ static::class, 'post_selector_control' ],
 			],
 			'post-picker'      => [
-				'name'            => __( 'Post picker', 'peroks-fields-columns' ),
+				'name'            => __( 'Post picker', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'post_picker_enqueue' ],
 				'render_control'  => [ static::class, 'post_picker_control' ],
 			],
 			'textarea'         => [
-				'name'           => __( 'Textarea', 'peroks-fields-columns' ),
+				'name'           => __( 'Textarea', 'peroks-meta-fields-columns' ),
 				'render_control' => [ static::class, 'textarea_control' ],
 			],
 			'richtext'         => [
-				'name'            => __( 'Rich text', 'peroks-fields-columns' ),
+				'name'            => __( 'Rich text', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'richtext_enqueue' ],
 				'render_control'  => [ static::class, 'richtext_control' ],
 			],
 			'list'             => [
-				'name'           => __( 'List', 'peroks-fields-columns' ),
+				'name'           => __( 'List', 'peroks-meta-fields-columns' ),
 				'render_control' => [ static::class, 'list_control' ],
 				'get_schema'     => [ Schema::class, 'for_list' ],
 			],
 			'media'            => [
-				'name'            => __( 'Media', 'peroks-fields-columns' ),
+				'name'            => __( 'Media', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'media_enqueue' ],
 				'render_control'  => [ static::class, 'media_control' ],
 				'bindings'        => [ 'focalpoint' ],
 			],
 			'focalpoint'       => [
-				'name'            => __( 'Focal point', 'peroks-fields-columns' ),
+				'name'            => __( 'Focal point', 'peroks-meta-fields-columns' ),
 				'enqueue_control' => [ static::class, 'focalpoint_enqueue' ],
 				'render_control'  => [ static::class, 'focalpoint_control' ],
 				'get_schema'      => [ Schema::class, 'for_focalpoint' ],
@@ -233,7 +233,7 @@ class Render {
 	}
 
 	/**
-	 * Registers the shared classic plumbing script, `peroks-fields-columns-classic`.
+	 * Registers the shared classic plumbing script, `peroks-meta-fields-columns-classic`.
 	 *
 	 * It holds the code the classic field controls share at runtime and that must exist
 	 * only once per page, i.e. the field bindings (see src/classic/index.js). It's never
@@ -248,7 +248,7 @@ class Render {
 		$asset_path = Plugin::path( 'build/classic/index.asset.php' );
 
 		if ( file_exists( $asset_path ) ) {
-			$handle = 'peroks-fields-columns-classic';
+			$handle = 'peroks-meta-fields-columns-classic';
 			$script = Plugin::url( 'build/classic/index.js' );
 			$asset  = require $asset_path;
 			$deps   = array_merge( $asset['dependencies'], [ 'jquery' ] );
@@ -257,7 +257,7 @@ class Render {
 
 			// This script is registered manually rather than through block registration, which
 			// would set up its translations.
-			wp_set_script_translations( $handle, 'peroks-fields-columns' );
+			wp_set_script_translations( $handle, 'peroks-meta-fields-columns' );
 		}
 	}
 
@@ -274,7 +274,7 @@ class Render {
 		$field_type = Utils::get_field_type( $args );
 
 		// Only the field args are filtered, and the field type is always the registered one.
-		$args['field']         = (array) apply_filters( 'peroks_fields_columns/field_control_args', $args['field'] ?? [], $field_type, $key, $value, $args );
+		$args['field']         = (array) apply_filters( 'peroks_meta_fields_columns/field_control_args', $args['field'] ?? [], $field_type, $key, $value, $args );
 		$args['field']['type'] = $field_type;
 
 		$controls = static::get_field_controls();
@@ -292,7 +292,7 @@ class Render {
 			$markup = call_user_func( $render, $key, $value, $args );
 		}
 
-		return apply_filters( 'peroks_fields_columns/render_field_control', $markup, $field_type, $key, $value, $args );
+		return apply_filters( 'peroks_meta_fields_columns/render_field_control', $markup, $field_type, $key, $value, $args );
 	}
 
 	/**
@@ -320,10 +320,10 @@ class Render {
 			'data-context'     => $args['field']['context'] ?? '',
 		] );
 
-		$attributes = apply_filters( "peroks_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
+		$attributes = apply_filters( "peroks_meta_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
 		$result     = sprintf( '<input %s>', Convert::to_attributes( $attributes ) );
 
-		return apply_filters( "peroks_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
+		return apply_filters( "peroks_meta_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
 	}
 
 	/**
@@ -376,7 +376,7 @@ class Render {
 		$asset_path = Plugin::path( 'build/classic/password-field-control/index.asset.php' );
 
 		if ( file_exists( $asset_path ) ) {
-			$handle     = 'peroks-fields-columns-classic-password';
+			$handle     = 'peroks-meta-fields-columns-classic-password';
 			$style_url  = Plugin::url( 'build/classic/password-field-control/index.css' );
 			$script_url = Plugin::url( 'build/classic/password-field-control/index.js' );
 			$asset      = require $asset_path;
@@ -384,7 +384,7 @@ class Render {
 
 			wp_enqueue_style( $handle, $style_url, [], $asset['version'] );
 			wp_enqueue_script( $handle, $script_url, $deps, $asset['version'], [ 'strategy' => 'defer' ] );
-			wp_set_script_translations( $handle, 'peroks-fields-columns' );
+			wp_set_script_translations( $handle, 'peroks-meta-fields-columns' );
 		}
 	}
 
@@ -404,7 +404,7 @@ class Render {
 		return sprintf(
 			'<span class="password-field-control-wrapper">%s<button type="button" class="button wp-hide-pw hide-if-no-js" aria-label="%s"><span class="dashicons dashicons-visibility" aria-hidden="true"></span></button></span>',
 			static::text_control( $key, $value, $args, 'password' ),
-			esc_attr__( 'Show password', 'peroks-fields-columns' )
+			esc_attr__( 'Show password', 'peroks-meta-fields-columns' )
 		);
 	}
 
@@ -432,7 +432,7 @@ class Render {
 		$asset_path = Plugin::path( 'build/classic/color-field-control/index.asset.php' );
 
 		if ( file_exists( $asset_path ) ) {
-			$handle     = 'peroks-fields-columns-classic-color';
+			$handle     = 'peroks-meta-fields-columns-classic-color';
 			$style_url  = Plugin::url( 'build/classic/color-field-control/index.css' );
 			$script_url = Plugin::url( 'build/classic/color-field-control/index.js' );
 			$asset      = require $asset_path;
@@ -441,7 +441,7 @@ class Render {
 			wp_enqueue_style( 'wp-color-picker' );
 			wp_enqueue_style( $handle, $style_url, [ 'wp-color-picker' ], $asset['version'] );
 			wp_enqueue_script( $handle, $script_url, $deps, $asset['version'], [ 'strategy' => 'defer' ] );
-			wp_set_script_translations( $handle, 'peroks-fields-columns' );
+			wp_set_script_translations( $handle, 'peroks-meta-fields-columns' );
 		}
 	}
 
@@ -479,7 +479,7 @@ class Render {
 		$asset_path = Plugin::path( 'build/classic/palette-field-control/index.asset.php' );
 
 		if ( file_exists( $asset_path ) ) {
-			$handle     = 'peroks-fields-columns-classic-palette';
+			$handle     = 'peroks-meta-fields-columns-classic-palette';
 			$style_url  = Plugin::url( 'build/classic/palette-field-control/index.css' );
 			$script_url = Plugin::url( 'build/classic/palette-field-control/index.js' );
 			$asset      = require $asset_path;
@@ -488,7 +488,7 @@ class Render {
 			wp_enqueue_style( 'wp-components' );
 			wp_enqueue_style( $handle, $style_url, [ 'wp-components' ], $asset['version'] );
 			wp_enqueue_script( $handle, $script_url, $deps, $asset['version'], [ 'strategy' => 'defer' ] );
-			wp_set_script_translations( $handle, 'peroks-fields-columns' );
+			wp_set_script_translations( $handle, 'peroks-meta-fields-columns' );
 		}
 	}
 
@@ -520,7 +520,7 @@ class Render {
 			'data-presets'     => wp_json_encode( Utils::get_presets( $args ) ),
 		] );
 
-		$attributes = apply_filters( "peroks_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
+		$attributes = apply_filters( "peroks_meta_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
 
 		$result = sprintf( '<div %s><input type="hidden" name="%s" value="%s"></div>',
 			Convert::to_attributes( $attributes ),
@@ -528,7 +528,7 @@ class Render {
 			esc_attr( Convert::to_string( $value ) )
 		);
 
-		return apply_filters( "peroks_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
+		return apply_filters( "peroks_meta_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
 	}
 
 	/**
@@ -580,7 +580,7 @@ class Render {
 		$asset_path = Plugin::path( 'build/classic/checkbox-field-control/index.asset.php' );
 
 		if ( file_exists( $asset_path ) ) {
-			$handle    = 'peroks-fields-columns-classic-checkbox';
+			$handle    = 'peroks-meta-fields-columns-classic-checkbox';
 			$style_url = Plugin::url( 'build/classic/checkbox-field-control/index.css' );
 			$asset     = require $asset_path;
 
@@ -598,7 +598,7 @@ class Render {
 		$asset_path = Plugin::path( 'build/classic/toggle-field-control/index.asset.php' );
 
 		if ( file_exists( $asset_path ) ) {
-			$handle    = 'peroks-fields-columns-classic-toggle';
+			$handle    = 'peroks-meta-fields-columns-classic-toggle';
 			$style_url = Plugin::url( 'build/classic/toggle-field-control/index.css' );
 			$asset     = require $asset_path;
 
@@ -632,10 +632,10 @@ class Render {
 			'data-context'     => $args['field']['context'] ?? '',
 		] );
 
-		$attributes = apply_filters( "peroks_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
+		$attributes = apply_filters( "peroks_meta_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
 		$result     = sprintf( '<input %s>', Convert::to_attributes( $attributes ) );
 
-		return apply_filters( "peroks_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
+		return apply_filters( "peroks_meta_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
 	}
 
 	/**
@@ -648,7 +648,7 @@ class Render {
 		$asset_path = Plugin::path( 'build/classic/multibox-field-control/index.asset.php' );
 
 		if ( file_exists( $asset_path ) ) {
-			$handle    = 'peroks-fields-columns-classic-multibox';
+			$handle    = 'peroks-meta-fields-columns-classic-multibox';
 			$style_url = Plugin::url( 'build/classic/multibox-field-control/index.css' );
 			$asset     = require $asset_path;
 
@@ -699,10 +699,10 @@ class Render {
 			'data-context'     => $args['field']['context'] ?? '',
 		] );
 
-		$attributes = apply_filters( "peroks_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
+		$attributes = apply_filters( "peroks_meta_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
 		$result     = sprintf( '<div %s>%s</div>', Convert::to_attributes( $attributes ), join( "\n", $items ) );
 
-		return apply_filters( "peroks_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
+		return apply_filters( "peroks_meta_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
 	}
 
 	/**
@@ -715,7 +715,7 @@ class Render {
 		$asset_path = Plugin::path( 'build/classic/radio-field-control/index.asset.php' );
 
 		if ( file_exists( $asset_path ) ) {
-			$handle    = 'peroks-fields-columns-classic-radio';
+			$handle    = 'peroks-meta-fields-columns-classic-radio';
 			$style_url = Plugin::url( 'build/classic/radio-field-control/index.css' );
 			$asset     = require $asset_path;
 
@@ -766,10 +766,10 @@ class Render {
 			'data-context'     => $args['field']['context'] ?? '',
 		] );
 
-		$attributes = apply_filters( "peroks_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
+		$attributes = apply_filters( "peroks_meta_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
 		$result     = sprintf( '<div %s>%s</div>', Convert::to_attributes( $attributes ), join( "\n", $items ) );
 
-		return apply_filters( "peroks_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
+		return apply_filters( "peroks_meta_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
 	}
 
 	/**
@@ -814,10 +814,10 @@ class Render {
 			'data-context'     => $args['field']['context'] ?? '',
 		] );
 
-		$attributes = apply_filters( "peroks_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
+		$attributes = apply_filters( "peroks_meta_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
 		$result     = sprintf( '<select %s>%s</select>', Convert::to_attributes( $attributes ), join( "\n", $items ) );
 
-		return apply_filters( "peroks_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
+		return apply_filters( "peroks_meta_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
 	}
 
 	/**
@@ -852,7 +852,7 @@ class Render {
 			'aria-describedby' => Utils::get_field_description_id( $key, $args ),
 		] );
 
-		$attributes = apply_filters( "peroks_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
+		$attributes = apply_filters( "peroks_meta_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
 
 		$screen        = get_current_screen();
 		$has_post_type = $screen && 'post' === $screen->base && $screen->post_type;
@@ -861,7 +861,7 @@ class Render {
 		// structural args that must not be overridden by them.
 		$post_selector_args = wp_parse_args( $attributes, [
 			'post_type'             => $has_post_type ? $screen->post_type : 'page',
-			'show_option_none'      => __( '— Select —', 'peroks-fields-columns' ),
+			'show_option_none'      => __( '— Select —', 'peroks-meta-fields-columns' ),
 			'option_none_value'     => '0',
 			'depth'                 => 0,
 			'child_of'              => 0,
@@ -896,7 +896,7 @@ class Render {
 				esc_attr( $post_selector_args['id'] ),
 				esc_attr( $post_selector_args['class'] ),
 				esc_attr( $args['field']['context'] ?? '' ),
-				esc_html__( 'No posts found', 'peroks-fields-columns' )
+				esc_html__( 'No posts found', 'peroks-meta-fields-columns' )
 			);
 		}
 
@@ -910,7 +910,7 @@ class Render {
 			}
 		}
 
-		return apply_filters( "peroks_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
+		return apply_filters( "peroks_meta_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
 	}
 
 	/**
@@ -923,7 +923,7 @@ class Render {
 		$asset_path = Plugin::path( 'build/classic/post-picker-field-control/index.asset.php' );
 
 		if ( file_exists( $asset_path ) ) {
-			$handle     = 'peroks-fields-columns-classic-post-picker';
+			$handle     = 'peroks-meta-fields-columns-classic-post-picker';
 			$style_url  = Plugin::url( 'build/classic/post-picker-field-control/index.css' );
 			$script_url = Plugin::url( 'build/classic/post-picker-field-control/index.js' );
 			$asset      = require $asset_path;
@@ -931,7 +931,7 @@ class Render {
 
 			wp_enqueue_style( $handle, $style_url, [], $asset['version'] );
 			wp_enqueue_script( $handle, $script_url, $deps, $asset['version'], [ 'strategy' => 'defer' ] );
-			wp_set_script_translations( $handle, 'peroks-fields-columns' );
+			wp_set_script_translations( $handle, 'peroks-meta-fields-columns' );
 		}
 	}
 
@@ -970,11 +970,11 @@ class Render {
 			'class'            => Utils::get_field_control_class( $args, 'regular-text' ),
 			'type'             => 'text',
 			'value'            => $title,
-			'placeholder'      => __( 'Search…', 'peroks-fields-columns' ),
+			'placeholder'      => __( 'Search…', 'peroks-meta-fields-columns' ),
 			'aria-describedby' => Utils::get_field_description_id( $key, $args ),
 		] );
 
-		$attributes = apply_filters( "peroks_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
+		$attributes = apply_filters( "peroks_meta_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
 
 		$wrapper_attributes = [
 			'class'          => 'post-picker-field-control-wrapper',
@@ -989,7 +989,7 @@ class Render {
 			$post_id
 		);
 
-		return apply_filters( "peroks_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
+		return apply_filters( "peroks_meta_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
 	}
 
 	/**
@@ -1016,13 +1016,13 @@ class Render {
 			'data-context'     => $args['field']['context'] ?? '',
 		] );
 
-		$attributes = apply_filters( "peroks_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
+		$attributes = apply_filters( "peroks_meta_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
 		$result     = sprintf( '<textarea %s>%s</textarea>',
 			Convert::to_attributes( $attributes ),
 			esc_textarea( $field_value )
 		);
 
-		return apply_filters( "peroks_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
+		return apply_filters( "peroks_meta_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
 	}
 
 	/**
@@ -1038,7 +1038,7 @@ class Render {
 		$asset_path = Plugin::path( 'build/classic/richtext-field-control/index.asset.php' );
 
 		if ( 'add_term' !== ( $args['field']['context'] ?? '' ) && file_exists( $asset_path ) ) {
-			$handle     = 'peroks-fields-columns-classic-richtext';
+			$handle     = 'peroks-meta-fields-columns-classic-richtext';
 			$script_url = Plugin::url( 'build/classic/richtext-field-control/index.js' );
 			$asset      = require $asset_path;
 
@@ -1047,7 +1047,7 @@ class Render {
 			wp_enqueue_media();
 
 			wp_enqueue_script( $handle, $script_url, $asset['dependencies'], $asset['version'], [ 'strategy' => 'defer' ] );
-			wp_set_script_translations( $handle, 'peroks-fields-columns' );
+			wp_set_script_translations( $handle, 'peroks-meta-fields-columns' );
 		}
 	}
 
@@ -1129,14 +1129,14 @@ class Render {
 		$defaults['data-plugins'] = join( ',', $plugins );
 
 		$attributes = wp_parse_args( $attributes, $defaults );
-		$attributes = apply_filters( "peroks_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
+		$attributes = apply_filters( "peroks_meta_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
 
 		$result = sprintf( '<textarea %s>%s</textarea>',
 			Convert::to_attributes( $attributes ),
 			esc_textarea( $field_value )
 		);
 
-		return apply_filters( "peroks_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
+		return apply_filters( "peroks_meta_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
 	}
 
 	/**
@@ -1163,13 +1163,13 @@ class Render {
 			'data-context'     => $args['field']['context'] ?? '',
 		] );
 
-		$attributes = apply_filters( "peroks_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
+		$attributes = apply_filters( "peroks_meta_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
 		$result     = sprintf( '<textarea %s>%s</textarea>',
 			Convert::to_attributes( $attributes ),
 			esc_textarea( $field_value )
 		);
 
-		return apply_filters( "peroks_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
+		return apply_filters( "peroks_meta_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
 	}
 
 	/**
@@ -1182,7 +1182,7 @@ class Render {
 		$asset_path = Plugin::path( 'build/classic/media-field-control/index.asset.php' );
 
 		if ( file_exists( $asset_path ) ) {
-			$handle     = 'peroks-fields-columns-classic-media';
+			$handle     = 'peroks-meta-fields-columns-classic-media';
 			$style_url  = Plugin::url( 'build/classic/media-field-control/index.css' );
 			$script_url = Plugin::url( 'build/classic/media-field-control/index.js' );
 			$asset      = require $asset_path;
@@ -1192,7 +1192,7 @@ class Render {
 			wp_enqueue_media();
 			wp_enqueue_style( $handle, $style_url, [], $asset['version'] );
 			wp_enqueue_script( $handle, $script_url, $deps, $asset['version'], [ 'strategy' => 'defer' ] );
-			wp_set_script_translations( $handle, 'peroks-fields-columns' );
+			wp_set_script_translations( $handle, 'peroks-meta-fields-columns' );
 		}
 	}
 
@@ -1236,9 +1236,9 @@ class Render {
 		if ( 'media' === $field_type && 'string' === ( $args['type'] ?? '' ) ) {
 			$url_button = sprintf(
 				'<button type="button" class="button url-media" aria-expanded="false" data-insert="%s" data-replace="%s">%s</button>',
-				esc_attr__( 'Insert from URL', 'peroks-fields-columns' ),
-				esc_attr__( 'Replace from URL', 'peroks-fields-columns' ),
-				esc_html( $url ? __( 'Replace from URL', 'peroks-fields-columns' ) : __( 'Insert from URL', 'peroks-fields-columns' ) )
+				esc_attr__( 'Insert from URL', 'peroks-meta-fields-columns' ),
+				esc_attr__( 'Replace from URL', 'peroks-meta-fields-columns' ),
+				esc_html( $url ? __( 'Replace from URL', 'peroks-meta-fields-columns' ) : __( 'Insert from URL', 'peroks-meta-fields-columns' ) )
 			);
 			$url_row    = sprintf( '
 				<div class="media-field-control__url" hidden>
@@ -1246,8 +1246,8 @@ class Render {
 					<button type="button" class="button apply-url">%2$s</button>
 					<p class="media-field-control__error" role="alert"></p>
 				</div>',
-				esc_attr__( 'Paste or type URL', 'peroks-fields-columns' ),
-				esc_html__( 'Apply', 'peroks-fields-columns' )
+				esc_attr__( 'Paste or type URL', 'peroks-meta-fields-columns' ),
+				esc_html__( 'Apply', 'peroks-meta-fields-columns' )
 			);
 		}
 
@@ -1255,9 +1255,9 @@ class Render {
 		$types = array_map( 'trim', explode( ',', $accept ) );
 		$types = array_map( fn( string $type ): string => str_ends_with( $type, '/*' ) ? substr( $type, 0, -2 ) : $type, $types );
 		$label = match ( join( ',', $types ) ) {
-			'image' => __( 'Select image', 'peroks-fields-columns' ),
-			'video' => __( 'Select video', 'peroks-fields-columns' ),
-			default => __( 'Select media', 'peroks-fields-columns' ),
+			'image' => __( 'Select image', 'peroks-meta-fields-columns' ),
+			'video' => __( 'Select video', 'peroks-meta-fields-columns' ),
+			default => __( 'Select media', 'peroks-meta-fields-columns' ),
 		};
 
 		$attributes = wp_parse_args( $attributes, array_merge( Utils::get_binding_attributes( $key, $args ), [
@@ -1271,7 +1271,7 @@ class Render {
 			'data-context'     => $args['field']['context'] ?? '',
 		] ) );
 
-		$attributes = apply_filters( "peroks_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
+		$attributes = apply_filters( "peroks_meta_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
 		$result     = sprintf( '
 			<div %s>
 				<input type="hidden" name="%s" value="%s">
@@ -1291,15 +1291,15 @@ class Render {
 			esc_attr( $name ),
 			esc_html( $name ),
 			esc_attr( $label ),
-			esc_attr__( 'Replace', 'peroks-fields-columns' ),
-			esc_html( $url ? __( 'Replace', 'peroks-fields-columns' ) : $label ),
+			esc_attr__( 'Replace', 'peroks-meta-fields-columns' ),
+			esc_html( $url ? __( 'Replace', 'peroks-meta-fields-columns' ) : $label ),
 			$url_button,
 			$url ? '' : ' hidden',
-			esc_html__( 'Remove', 'peroks-fields-columns' ),
+			esc_html__( 'Remove', 'peroks-meta-fields-columns' ),
 			$url_row,
 		);
 
-		return apply_filters( "peroks_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
+		return apply_filters( "peroks_meta_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
 	}
 
 	/**
@@ -1312,15 +1312,15 @@ class Render {
 		$asset_path = Plugin::path( 'build/classic/focalpoint-field-control/index.asset.php' );
 
 		if ( file_exists( $asset_path ) ) {
-			$handle     = 'peroks-fields-columns-classic-focalpoint';
+			$handle     = 'peroks-meta-fields-columns-classic-focalpoint';
 			$style_url  = Plugin::url( 'build/classic/focalpoint-field-control/index.css' );
 			$script_url = Plugin::url( 'build/classic/focalpoint-field-control/index.js' );
 			$asset      = require $asset_path;
-			$deps       = array_merge( $asset['dependencies'], [ 'peroks-fields-columns-classic' ] );
+			$deps       = array_merge( $asset['dependencies'], [ 'peroks-meta-fields-columns-classic' ] );
 
 			wp_enqueue_style( $handle, $style_url, [], $asset['version'] );
 			wp_enqueue_script( $handle, $script_url, $deps, $asset['version'], [ 'strategy' => 'defer' ] );
-			wp_set_script_translations( $handle, 'peroks-fields-columns' );
+			wp_set_script_translations( $handle, 'peroks-meta-fields-columns' );
 		}
 	}
 
@@ -1349,7 +1349,7 @@ class Render {
 			'data-context'     => $args['field']['context'] ?? '',
 		] ) );
 
-		$attributes = apply_filters( "peroks_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
+		$attributes = apply_filters( "peroks_meta_fields_columns/{$field_type}/attributes", $attributes, $key, $value, $args );
 		$result     = sprintf( '
 			<div %s>
 				<input type="hidden" name="%s" value="%s">
@@ -1359,9 +1359,9 @@ class Render {
 			Convert::to_attributes( $attributes ),
 			esc_attr( $key ),
 			esc_attr( Convert::to_focalpoint( $value ) ),
-			esc_html__( 'Select media to set a focal point.', 'peroks-fields-columns' ),
+			esc_html__( 'Select media to set a focal point.', 'peroks-meta-fields-columns' ),
 		);
 
-		return apply_filters( "peroks_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
+		return apply_filters( "peroks_meta_fields_columns/{$field_type}/render_control", $result, $key, $value, $args );
 	}
 }

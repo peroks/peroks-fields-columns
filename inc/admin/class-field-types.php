@@ -2,11 +2,11 @@
 /**
  * The field types that can be defined in the admin.
  *
- * @package peroks-fields-columns
+ * @package peroks-meta-fields-columns
  */
 
 declare( strict_types = 1 );
-namespace Peroks\Fields_Columns;
+namespace Peroks\Meta_Fields_Columns;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -28,36 +28,36 @@ class Field_Types {
 
 		return [
 			'text'             => [
-				'label'      => __( 'Text', 'peroks-fields-columns' ),
+				'label'      => __( 'Text', 'peroks-meta-fields-columns' ),
 				'types'      => [ 'string' ],
 				'attributes' => $placeholder,
 			],
 			'textarea'         => [
-				'label'      => __( 'Textarea', 'peroks-fields-columns' ),
+				'label'      => __( 'Textarea', 'peroks-meta-fields-columns' ),
 				'types'      => [ 'string' ],
 				'attributes' => $placeholder + [ 'rows' => 'number' ],
 			],
 			'email'            => [
-				'label'      => __( 'Email', 'peroks-fields-columns' ),
+				'label'      => __( 'Email', 'peroks-meta-fields-columns' ),
 				'types'      => [ 'string' ],
 				'attributes' => $placeholder,
 			],
 			'url'              => [
-				'label'      => __( 'URL', 'peroks-fields-columns' ),
+				'label'      => __( 'URL', 'peroks-meta-fields-columns' ),
 				'types'      => [ 'string' ],
 				'attributes' => $placeholder,
 			],
 			'tel'              => [
-				'label'      => __( 'Phone', 'peroks-fields-columns' ),
+				'label'      => __( 'Phone', 'peroks-meta-fields-columns' ),
 				'types'      => [ 'string' ],
 				'attributes' => $placeholder,
 			],
 			'password'         => [
-				'label' => __( 'Password', 'peroks-fields-columns' ),
+				'label' => __( 'Password', 'peroks-meta-fields-columns' ),
 				'types' => [ 'string' ],
 			],
 			'number'           => [
-				'label'      => __( 'Number', 'peroks-fields-columns' ),
+				'label'      => __( 'Number', 'peroks-meta-fields-columns' ),
 				'types'      => [ 'integer', 'number' ],
 				'attributes' => $placeholder + [
 					'min'  => 'number',
@@ -66,74 +66,74 @@ class Field_Types {
 				],
 			],
 			'color'            => [
-				'label'      => __( 'Color picker', 'peroks-fields-columns' ),
+				'label'      => __( 'Color picker', 'peroks-meta-fields-columns' ),
 				'types'      => [ 'string' ],
 				'attributes' => [ 'enableAlpha' => 'boolean' ],
 			],
 			'color-palette'    => [
-				'label' => __( 'Color palette', 'peroks-fields-columns' ),
+				'label' => __( 'Color palette', 'peroks-meta-fields-columns' ),
 				'types' => [ 'string' ],
 			],
 			'gradient-palette' => [
-				'label' => __( 'Gradient palette', 'peroks-fields-columns' ),
+				'label' => __( 'Gradient palette', 'peroks-meta-fields-columns' ),
 				'types' => [ 'string' ],
 			],
 			'date'             => [
-				'label' => __( 'Date', 'peroks-fields-columns' ),
+				'label' => __( 'Date', 'peroks-meta-fields-columns' ),
 				'types' => [ 'string' ],
 			],
 			'datetime'         => [
-				'label' => __( 'Date and time', 'peroks-fields-columns' ),
+				'label' => __( 'Date and time', 'peroks-meta-fields-columns' ),
 				'types' => [ 'string' ],
 			],
 			'time'             => [
-				'label' => __( 'Time', 'peroks-fields-columns' ),
+				'label' => __( 'Time', 'peroks-meta-fields-columns' ),
 				'types' => [ 'string' ],
 			],
 			'checkbox'         => [
-				'label' => __( 'Checkbox', 'peroks-fields-columns' ),
+				'label' => __( 'Checkbox', 'peroks-meta-fields-columns' ),
 				'types' => [ 'boolean', 'integer', 'string' ],
 			],
 			'toggle'           => [
-				'label' => __( 'Toggle', 'peroks-fields-columns' ),
+				'label' => __( 'Toggle', 'peroks-meta-fields-columns' ),
 				'types' => [ 'boolean', 'integer', 'string' ],
 			],
 			'multibox'         => [
-				'label'   => __( 'Multibox', 'peroks-fields-columns' ),
+				'label'   => __( 'Multibox', 'peroks-meta-fields-columns' ),
 				'types'   => [ 'array' ],
 				'options' => true,
 			],
 			'radio'            => [
-				'label'   => __( 'Radio buttons', 'peroks-fields-columns' ),
+				'label'   => __( 'Radio buttons', 'peroks-meta-fields-columns' ),
 				'types'   => [ 'string', 'integer' ],
 				'options' => true,
 			],
 			'dropdown'         => [
-				'label'   => __( 'Dropdown', 'peroks-fields-columns' ),
+				'label'   => __( 'Dropdown', 'peroks-meta-fields-columns' ),
 				'types'   => [ 'string', 'integer' ],
 				'options' => true,
 			],
 			'list'             => [
-				'label' => __( 'List', 'peroks-fields-columns' ),
+				'label' => __( 'List', 'peroks-meta-fields-columns' ),
 				'types' => [ 'array' ],
 			],
 			'post-selector'    => [
-				'label'      => __( 'Post selector', 'peroks-fields-columns' ),
+				'label'      => __( 'Post selector', 'peroks-meta-fields-columns' ),
 				'types'      => [ 'integer' ],
 				'attributes' => [ 'post_type' => 'string' ],
 			],
 			'post-picker'      => [
-				'label'      => __( 'Post picker', 'peroks-fields-columns' ),
+				'label'      => __( 'Post picker', 'peroks-meta-fields-columns' ),
 				'types'      => [ 'integer' ],
 				'attributes' => $placeholder + [ 'post_type' => 'string' ],
 			],
 			'media'            => [
-				'label'      => __( 'Media', 'peroks-fields-columns' ),
+				'label'      => __( 'Media', 'peroks-meta-fields-columns' ),
 				'types'      => [ 'integer', 'string' ],
 				'attributes' => [ 'accept' => 'string' ],
 			],
 			'richtext'         => [
-				'label'   => __( 'Rich text', 'peroks-fields-columns' ),
+				'label'   => __( 'Rich text', 'peroks-meta-fields-columns' ),
 				'types'   => [ 'string' ],
 				'objects' => [ 'term', 'user' ],
 			],
@@ -190,7 +190,7 @@ class Field_Types {
 	}
 
 	/**
-	 * Gets the REST schema of the value of new meta, from Fields and Columns: the options as an enum, date and time
+	 * Gets the REST schema of the value of new meta, from Peroks Meta Fields and Columns: the options as an enum, date and time
 	 * formats and the items of an array.
 	 *
 	 * Array meta without a field is shown as a list.

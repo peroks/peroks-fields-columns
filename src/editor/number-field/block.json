@@ -1,9 +1,9 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "peroks-fields-columns/editor-number",
+	"name": "peroks-meta-fields-columns/editor-number",
 	"title": "Post panel number field",
 	"description": "A number input.",
-	"textdomain": "peroks-fields-columns",
+	"textdomain": "peroks-meta-fields-columns",
 	"editorScript": "file:index.js"
 }

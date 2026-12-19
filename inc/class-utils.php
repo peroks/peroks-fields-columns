@@ -2,11 +2,11 @@
 /**
  * Plugin helpers and utilities.
  *
- * @package peroks-fields-columns
+ * @package peroks-meta-fields-columns
  */
 
 declare( strict_types = 1 );
-namespace Peroks\Fields_Columns;
+namespace Peroks\Meta_Fields_Columns;
 
 use WP_Error;
 
@@ -206,7 +206,7 @@ class Utils {
 		$default    = 'list' === $field_type ? "\n" : ',';
 		$separator  = $args['field']['separator'] ?? $fallback ?? $default;
 
-		return apply_filters( 'peroks_fields_columns/separator', $separator, $field_type, $args );
+		return apply_filters( 'peroks_meta_fields_columns/separator', $separator, $field_type, $args );
 	}
 
 	/**
@@ -286,7 +286,7 @@ class Utils {
 	 * @return string The field class.
 	 */
 	public static function get_field_class( string $field_type ): string {
-		return sprintf( 'peroks-fields-columns-field %s-field-type', Convert::to_kebab( $field_type ) );
+		return sprintf( 'peroks-meta-fields-columns-field %s-field-type', Convert::to_kebab( $field_type ) );
 	}
 
 	/**
@@ -308,7 +308,7 @@ class Utils {
 	 */
 	public static function get_field_control_class( array $args, string $fallback = '' ): string {
 		$field_type  = static::get_field_type( $args );
-		$field_class = sprintf( 'peroks-fields-columns-field__control %s-field-control', Convert::to_kebab( $field_type ) );
+		$field_class = sprintf( 'peroks-meta-fields-columns-field__control %s-field-control', Convert::to_kebab( $field_type ) );
 		return Convert::to_classes( $field_class, $args['field']['attributes']['class'] ?? $fallback );
 	}
 
@@ -390,7 +390,7 @@ class Utils {
 	 * @return string The section class.
 	 */
 	public static function get_section_class(): string {
-		return 'peroks-fields-columns-section';
+		return 'peroks-meta-fields-columns-section';
 	}
 
 	/**
@@ -429,9 +429,9 @@ class Utils {
 		$has_default = wp_get_global_settings( [ 'color', $is_gradient ? 'defaultGradients' : 'defaultPalette' ] );
 
 		$origins = [
-			'theme'   => _x( 'Theme', 'Indicates this palette comes from the theme.', 'peroks-fields-columns' ),
-			'default' => _x( 'Default', 'Indicates this palette comes from WordPress.', 'peroks-fields-columns' ),
-			'custom'  => _x( 'Custom', 'Indicates this palette is created by the user.', 'peroks-fields-columns' ),
+			'theme'   => _x( 'Theme', 'Indicates this palette comes from the theme.', 'peroks-meta-fields-columns' ),
+			'default' => _x( 'Default', 'Indicates this palette comes from WordPress.', 'peroks-meta-fields-columns' ),
+			'custom'  => _x( 'Custom', 'Indicates this palette is created by the user.', 'peroks-meta-fields-columns' ),
 		];
 
 		$groups = [];

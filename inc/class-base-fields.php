@@ -2,11 +2,11 @@
 /**
  * Abstract base class for handling meta and setting fields.
  *
- * @package peroks-fields-columns
+ * @package peroks-meta-fields-columns
  */
 
 declare( strict_types = 1 );
-namespace Peroks\Fields_Columns;
+namespace Peroks\Meta_Fields_Columns;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -35,7 +35,7 @@ abstract class Base_Fields {
 	public static function get_field_types(): array {
 		$object_type = static::OBJECT_TYPE;
 		$field_types = Render::get_field_controls();
-		return apply_filters( "peroks_fields_columns/{$object_type}/field_types", $field_types );
+		return apply_filters( "peroks_meta_fields_columns/{$object_type}/field_types", $field_types );
 	}
 
 	/**

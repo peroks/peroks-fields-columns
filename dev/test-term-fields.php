@@ -2,30 +2,30 @@
 /**
  * Register test taxonomy and term meta fields.
  *
- * @package peroks-fields-columns
+ * @package peroks-meta-fields-columns
  */
 
 declare( strict_types = 1 );
 
-use Peroks\Fields_Columns\Convert;
-use Peroks\Fields_Columns\Term_Fields;
+use Peroks\Meta_Fields_Columns\Convert;
+use Peroks\Meta_Fields_Columns\Term_Fields;
 
 // Register the demo taxonomy and term meta.
 add_action( 'init', function () {
-	peroks_fields_columns_test_taxonomy();
-	peroks_fields_columns_test_term_meta();
+	peroks_meta_fields_columns_test_taxonomy();
+	peroks_meta_fields_columns_test_term_meta();
 } );
 
 /**
  * Register test taxonomy.
  */
-function peroks_fields_columns_test_taxonomy(): void {
+function peroks_meta_fields_columns_test_taxonomy(): void {
 	register_taxonomy( 'fields-test-taxonomy', 'fields-test', [
 		'labels'            => [
-			'name'          => __( 'Test Terms', 'peroks-fields-columns' ),
-			'singular_name' => __( 'Test Term', 'peroks-fields-columns' ),
-			'add_new_item'  => __( 'Add New Test Term', 'peroks-fields-columns' ),
-			'all_items'     => __( 'All Test Terms', 'peroks-fields-columns' ),
+			'name'          => __( 'Test Terms', 'peroks-meta-fields-columns' ),
+			'singular_name' => __( 'Test Term', 'peroks-meta-fields-columns' ),
+			'add_new_item'  => __( 'Add New Test Term', 'peroks-meta-fields-columns' ),
+			'all_items'     => __( 'All Test Terms', 'peroks-meta-fields-columns' ),
 		],
 		'public'            => true,
 		'show_admin_column' => true,
@@ -39,23 +39,23 @@ function peroks_fields_columns_test_taxonomy(): void {
 /**
  * Register test term meta fields.
  */
-function peroks_fields_columns_test_term_meta(): void {
+function peroks_meta_fields_columns_test_term_meta(): void {
 	Term_Fields::register_section( 'test-section-two', [
-		'label'       => __( 'Test section two', 'peroks-fields-columns' ),
-		'description' => __( 'This is test section two description', 'peroks-fields-columns' ),
+		'label'       => __( 'Test section two', 'peroks-meta-fields-columns' ),
+		'description' => __( 'This is test section two description', 'peroks-meta-fields-columns' ),
 		'priority'    => 20,
 	] );
 
 	Term_Fields::register_section( 'test-section-one', [
-		'label'       => __( 'Test section one', 'peroks-fields-columns' ),
-		'description' => __( 'This is test section one description', 'peroks-fields-columns' ),
+		'label'       => __( 'Test section one', 'peroks-meta-fields-columns' ),
+		'description' => __( 'This is test section one description', 'peroks-meta-fields-columns' ),
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_text', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_text', [
 		'type'              => 'string',
-		'label'             => __( 'Text field', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a text field description', 'peroks-fields-columns' ),
-		'default'           => __( 'Default text', 'peroks-fields-columns' ),
+		'label'             => __( 'Text field', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a text field description', 'peroks-meta-fields-columns' ),
+		'default'           => __( 'Default text', 'peroks-meta-fields-columns' ),
 		'sanitize_callback' => 'sanitize_text_field',
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
 		'show_in_rest'      => true,
@@ -72,9 +72,9 @@ function peroks_fields_columns_test_term_meta(): void {
 	] );
 
 	// Not displayed: the meta key's auth_callback denies everyone.
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_no_access', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_no_access', [
 		'type'              => 'string',
-		'label'             => __( 'Text field without access', 'peroks-fields-columns' ),
+		'label'             => __( 'Text field without access', 'peroks-meta-fields-columns' ),
 		'sanitize_callback' => 'sanitize_text_field',
 		'auth_callback'     => '__return_false',
 		'show_in_rest'      => true,
@@ -86,9 +86,9 @@ function peroks_fields_columns_test_term_meta(): void {
 	] );
 
 	// Displayed for administrators only.
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_admin_only', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_admin_only', [
 		'type'              => 'string',
-		'label'             => __( 'Text field for administrators', 'peroks-fields-columns' ),
+		'label'             => __( 'Text field for administrators', 'peroks-meta-fields-columns' ),
 		'sanitize_callback' => 'sanitize_text_field',
 		'auth_callback'     => fn(): bool => current_user_can( 'manage_options' ),
 		'show_in_rest'      => true,
@@ -99,10 +99,10 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_email_attributes', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_email_attributes', [
 		'type'              => 'string',
-		'label'             => __( 'Email field (attributes)', 'peroks-fields-columns' ),
-		'description'       => __( 'This is an email field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Email field (attributes)', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is an email field description', 'peroks-meta-fields-columns' ),
 		'default'           => 'a@example.com',
 		'sanitize_callback' => 'sanitize_email',
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -128,10 +128,10 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_tel', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_tel', [
 		'type'              => 'string',
-		'label'             => __( 'Tel field', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a phone field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Tel field', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a phone field description', 'peroks-meta-fields-columns' ),
 		'default'           => '+47 45 81 02 00',
 		'sanitize_callback' => 'sanitize_text_field',
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -143,17 +143,17 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 		'column'            => [
 			'position'   => 'before posts',
-			'name'       => __( 'Telephone', 'peroks-fields-columns' ),
+			'name'       => __( 'Telephone', 'peroks-meta-fields-columns' ),
 			'render'     => fn( $value ) => sprintf( '! %s !', esc_html( (string) $value ) ),
 			'hidden'     => true,
 			'searchable' => true,
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_email', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_email', [
 		'type'              => 'string',
-		'label'             => __( 'Email field', 'peroks-fields-columns' ),
-		'description'       => __( 'This is an email field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Email field', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is an email field description', 'peroks-meta-fields-columns' ),
 		'default'           => 'hello@example.com',
 		'sanitize_callback' => 'sanitize_email',
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -165,10 +165,10 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_url', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_url', [
 		'type'              => 'string',
-		'label'             => __( 'URL field', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a URL field description', 'peroks-fields-columns' ),
+		'label'             => __( 'URL field', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a URL field description', 'peroks-meta-fields-columns' ),
 		'default'           => 'https://wordpress.org/',
 		'sanitize_callback' => 'esc_url_raw',
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -180,10 +180,10 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_password', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_password', [
 		'type'              => 'string',
-		'label'             => __( 'Password field', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a password field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Password field', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a password field description', 'peroks-meta-fields-columns' ),
 		'default'           => 'password',
 		'sanitize_callback' => 'sanitize_text_field',
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -195,10 +195,10 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_number', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_number', [
 		'type'              => 'integer',
-		'label'             => __( 'Number field', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a number field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Number field', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a number field description', 'peroks-meta-fields-columns' ),
 		'default'           => 10,
 		'sanitize_callback' => fn( $value ) => intval( $value ),
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -211,10 +211,10 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_color', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_color', [
 		'type'              => 'string',
-		'label'             => __( 'Color field', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a color field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Color field', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a color field description', 'peroks-meta-fields-columns' ),
 		'default'           => '#ff0000',
 		'sanitize_callback' => [ Convert::class, 'to_color' ],
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -226,10 +226,10 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_color_no_alpha', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_color_no_alpha', [
 		'type'              => 'string',
-		'label'             => __( 'Color field (no opacity)', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a color field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Color field (no opacity)', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a color field description', 'peroks-meta-fields-columns' ),
 		'default'           => '#ff0000',
 		'sanitize_callback' => [ Convert::class, 'to_color' ],
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -242,10 +242,10 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_color_hex', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_color_hex', [
 		'type'              => 'string',
-		'label'             => __( 'Color field (sanitize_hex_color)', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a color field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Color field (sanitize_hex_color)', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a color field description', 'peroks-meta-fields-columns' ),
 		'default'           => '#ff0000',
 		'sanitize_callback' => 'sanitize_hex_color',
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -257,10 +257,10 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_color_palette', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_color_palette', [
 		'type'              => 'string',
-		'label'             => __( 'Color palette field', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a color palette field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Color palette field', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a color palette field description', 'peroks-meta-fields-columns' ),
 		'default'           => '',
 		'sanitize_callback' => fn( $value ) => sanitize_html_class( $value ),
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -272,10 +272,10 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_color_palette_filtered', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_color_palette_filtered', [
 		'type'              => 'string',
-		'label'             => __( 'Color palette field (filtered)', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a color palette field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Color palette field (filtered)', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a color palette field description', 'peroks-meta-fields-columns' ),
 		'default'           => '',
 		'sanitize_callback' => fn( $value ) => sanitize_html_class( $value ),
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -288,10 +288,10 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_gradient_palette', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_gradient_palette', [
 		'type'              => 'string',
-		'label'             => __( 'Gradient palette field', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a gradient palette field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Gradient palette field', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a gradient palette field description', 'peroks-meta-fields-columns' ),
 		'default'           => '',
 		'sanitize_callback' => fn( $value ) => sanitize_html_class( $value ),
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -303,10 +303,10 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_gradient_palette_filtered', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_gradient_palette_filtered', [
 		'type'              => 'string',
-		'label'             => __( 'Gradient palette field (filtered)', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a gradient palette field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Gradient palette field (filtered)', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a gradient palette field description', 'peroks-meta-fields-columns' ),
 		'default'           => '',
 		'sanitize_callback' => fn( $value ) => sanitize_html_class( $value ),
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -319,10 +319,10 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_datetime', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_datetime', [
 		'type'              => 'string',
-		'label'             => __( 'DateTime field', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a DateTime field description', 'peroks-fields-columns' ),
+		'label'             => __( 'DateTime field', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a DateTime field description', 'peroks-meta-fields-columns' ),
 		'default'           => '2026-09-13T12:00:00',
 		'sanitize_callback' => 'sanitize_text_field',
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -334,10 +334,10 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_date', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_date', [
 		'type'              => 'string',
-		'label'             => __( 'Date field', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a date field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Date field', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a date field description', 'peroks-meta-fields-columns' ),
 		'default'           => '2026-09-13T00:00:00',
 		'sanitize_callback' => 'sanitize_text_field',
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -349,10 +349,10 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_time', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_time', [
 		'type'              => 'string',
-		'label'             => __( 'Time field', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a time field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Time field', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a time field description', 'peroks-meta-fields-columns' ),
 		'default'           => '12:00',
 		'sanitize_callback' => 'sanitize_text_field',
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -364,10 +364,10 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_checkbox', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_checkbox', [
 		'type'              => 'boolean',
-		'label'             => __( 'Checkbox field', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a checkbox field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Checkbox field', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a checkbox field description', 'peroks-meta-fields-columns' ),
 		'default'           => false,
 		'sanitize_callback' => 'rest_sanitize_boolean',
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -379,10 +379,10 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_checkbox_integer', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_checkbox_integer', [
 		'type'              => 'integer',
-		'label'             => __( 'Checkbox field (integer)', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a checkbox field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Checkbox field (integer)', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a checkbox field description', 'peroks-meta-fields-columns' ),
 		'default'           => 0,
 		'sanitize_callback' => 'absint',
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -394,10 +394,10 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_checkbox_string', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_checkbox_string', [
 		'type'              => 'string',
-		'label'             => __( 'Checkbox field (string)', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a checkbox field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Checkbox field (string)', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a checkbox field description', 'peroks-meta-fields-columns' ),
 		'default'           => '',
 		'sanitize_callback' => 'sanitize_text_field',
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -409,10 +409,10 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_toggle', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_toggle', [
 		'type'              => 'boolean',
-		'label'             => __( 'Toggle field', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a toggle field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Toggle field', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a toggle field description', 'peroks-meta-fields-columns' ),
 		'default'           => false,
 		'sanitize_callback' => 'rest_sanitize_boolean',
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -424,10 +424,10 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_toggle_integer', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_toggle_integer', [
 		'type'              => 'integer',
-		'label'             => __( 'Toggle field (integer)', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a toggle field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Toggle field (integer)', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a toggle field description', 'peroks-meta-fields-columns' ),
 		'default'           => 0,
 		'sanitize_callback' => 'absint',
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -439,10 +439,10 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_toggle_string', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_toggle_string', [
 		'type'              => 'string',
-		'label'             => __( 'Toggle field (string)', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a toggle field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Toggle field (string)', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a toggle field description', 'peroks-meta-fields-columns' ),
 		'default'           => '',
 		'sanitize_callback' => 'sanitize_text_field',
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -454,10 +454,10 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_multibox', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_multibox', [
 		'type'              => 'array',
-		'label'             => __( 'Multibox field', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a multibox field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Multibox field', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a multibox field description', 'peroks-meta-fields-columns' ),
 		'default'           => [ 'option1', 'option3' ],
 		'sanitize_callback' => fn( $value ) => Convert::to_array( $value ),
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -474,17 +474,17 @@ function peroks_fields_columns_test_term_meta(): void {
 			'type'    => 'multibox',
 			'section' => 'test-section-two',
 			'options' => [
-				'option1' => __( 'Option 1', 'peroks-fields-columns' ),
-				'option2' => __( 'Option 2', 'peroks-fields-columns' ),
-				'option3' => __( 'Option 3', 'peroks-fields-columns' ),
+				'option1' => __( 'Option 1', 'peroks-meta-fields-columns' ),
+				'option2' => __( 'Option 2', 'peroks-meta-fields-columns' ),
+				'option3' => __( 'Option 3', 'peroks-meta-fields-columns' ),
 			],
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_radio', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_radio', [
 		'type'              => 'string',
-		'label'             => __( 'Radio field', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a radio field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Radio field', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a radio field description', 'peroks-meta-fields-columns' ),
 		'default'           => 'option2',
 		'sanitize_callback' => 'sanitize_text_field',
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -494,17 +494,17 @@ function peroks_fields_columns_test_term_meta(): void {
 			'type'    => 'radio',
 			'section' => 'test-section-two',
 			'options' => [
-				'option1' => __( 'Option 1', 'peroks-fields-columns' ),
-				'option2' => __( 'Option 2', 'peroks-fields-columns' ),
-				'option3' => __( 'Option 3', 'peroks-fields-columns' ),
+				'option1' => __( 'Option 1', 'peroks-meta-fields-columns' ),
+				'option2' => __( 'Option 2', 'peroks-meta-fields-columns' ),
+				'option3' => __( 'Option 3', 'peroks-meta-fields-columns' ),
 			],
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_dropdown', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_dropdown', [
 		'type'              => 'string',
-		'label'             => __( 'Dropdown field', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a dropdown field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Dropdown field', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a dropdown field description', 'peroks-meta-fields-columns' ),
 		'default'           => 'option2',
 		'sanitize_callback' => 'sanitize_text_field',
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -514,17 +514,17 @@ function peroks_fields_columns_test_term_meta(): void {
 			'type'    => 'dropdown',
 			'section' => 'test-section-two',
 			'options' => [
-				'option1' => __( 'Option 1', 'peroks-fields-columns' ),
-				'option2' => __( 'Option 2', 'peroks-fields-columns' ),
-				'option3' => __( 'Option 3', 'peroks-fields-columns' ),
+				'option1' => __( 'Option 1', 'peroks-meta-fields-columns' ),
+				'option2' => __( 'Option 2', 'peroks-meta-fields-columns' ),
+				'option3' => __( 'Option 3', 'peroks-meta-fields-columns' ),
 			],
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_post_selector', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_post_selector', [
 		'type'              => 'integer',
-		'label'             => __( 'Post Selector field', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a post selector field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Post Selector field', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a post selector field description', 'peroks-meta-fields-columns' ),
 		'default'           => 0,
 		'sanitize_callback' => 'absint',
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -536,10 +536,10 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_post_selector_filtered', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_post_selector_filtered', [
 		'type'              => 'integer',
-		'label'             => __( 'Post Selector field (filtered pages)', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a post selector field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Post Selector field (filtered pages)', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a post selector field description', 'peroks-meta-fields-columns' ),
 		'default'           => 0,
 		'sanitize_callback' => 'absint',
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -557,10 +557,10 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_post_picker', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_post_picker', [
 		'type'              => 'integer',
-		'label'             => __( 'Post Picker field', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a post picker field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Post Picker field', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a post picker field description', 'peroks-meta-fields-columns' ),
 		'default'           => 0,
 		'sanitize_callback' => 'absint',
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -572,10 +572,10 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_post_picker_page', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_post_picker_page', [
 		'type'              => 'integer',
-		'label'             => __( 'Post Picker field (pages)', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a post picker field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Post Picker field (pages)', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a post picker field description', 'peroks-meta-fields-columns' ),
 		'default'           => 0,
 		'sanitize_callback' => 'absint',
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -588,11 +588,11 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_textarea', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_textarea', [
 		'type'              => 'string',
-		'label'             => __( 'Textarea field', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a textarea field description', 'peroks-fields-columns' ),
-		'default'           => __( 'Default textarea content', 'peroks-fields-columns' ),
+		'label'             => __( 'Textarea field', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a textarea field description', 'peroks-meta-fields-columns' ),
+		'default'           => __( 'Default textarea content', 'peroks-meta-fields-columns' ),
 		'sanitize_callback' => 'sanitize_textarea_field',
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
 		'show_in_rest'      => true,
@@ -603,12 +603,12 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_richtext', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_richtext', [
 		'type'              => 'string',
-		'label'             => __( 'Richtext field', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a richtext field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Richtext field', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a richtext field description', 'peroks-meta-fields-columns' ),
 		/* translators: %s: the word "richtext", rendered bold to demonstrate stored HTML formatting. */
-		'default'           => sprintf( __( 'Default %s content', 'peroks-fields-columns' ), '<strong>' . __( 'richtext', 'peroks-fields-columns' ) . '</strong>' ),
+		'default'           => sprintf( __( 'Default %s content', 'peroks-meta-fields-columns' ), '<strong>' . __( 'richtext', 'peroks-meta-fields-columns' ) . '</strong>' ),
 		'sanitize_callback' => fn( $value ) => current_user_can( 'unfiltered_html' ) ? $value : wp_kses_post( $value ),
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
 		'show_in_rest'      => true,
@@ -618,14 +618,14 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_list', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_list', [
 		'type'              => 'array',
-		'label'             => __( 'List field', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a list field description', 'peroks-fields-columns' ),
+		'label'             => __( 'List field', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a list field description', 'peroks-meta-fields-columns' ),
 		'default'           => [
-			__( 'List item 1', 'peroks-fields-columns' ),
-			__( 'List item 2', 'peroks-fields-columns' ),
-			__( 'List item 3', 'peroks-fields-columns' ),
+			__( 'List item 1', 'peroks-meta-fields-columns' ),
+			__( 'List item 2', 'peroks-meta-fields-columns' ),
+			__( 'List item 3', 'peroks-meta-fields-columns' ),
 		],
 		'sanitize_callback' => fn( $value ) => Convert::to_list( $value, "\n" ),
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -644,10 +644,10 @@ function peroks_fields_columns_test_term_meta(): void {
 		],
 	] );
 
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_media_image', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_media_image', [
 		'type'              => 'integer',
-		'label'             => __( 'Media field (image)', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a media field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Media field (image)', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a media field description', 'peroks-meta-fields-columns' ),
 		'default'           => 0,
 		'sanitize_callback' => 'absint',
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -660,9 +660,9 @@ function peroks_fields_columns_test_term_meta(): void {
 	] );
 
 	// Bound to the media field above, which then hides its preview, stored as an object.
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_media_image_focal', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_media_image_focal', [
 		'type'              => 'object',
-		'label'             => __( 'Media focal point (image)', 'peroks-fields-columns' ),
+		'label'             => __( 'Media focal point (image)', 'peroks-meta-fields-columns' ),
 		'default'           => [
 			'x' => 0.5,
 			'y' => 0.5,
@@ -681,15 +681,15 @@ function peroks_fields_columns_test_term_meta(): void {
 		'single'            => true,
 		'field'             => [
 			'type' => 'focalpoint',
-			'bind' => 'peroks_fields_columns_test_media_image',
+			'bind' => 'peroks_meta_fields_columns_test_media_image',
 		],
 	] );
 
 	// Without an accept attribute, images and videos are accepted. A string meta type also takes an external URL.
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_media', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_media', [
 		'type'              => 'string',
-		'label'             => __( 'Media field', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a media field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Media field', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a media field description', 'peroks-meta-fields-columns' ),
 		'default'           => '',
 		'sanitize_callback' => [ Convert::class, 'to_media' ],
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -701,10 +701,10 @@ function peroks_fields_columns_test_term_meta(): void {
 	] );
 
 	// Only these MIME types. The binding can also be declared on the media field.
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_media_files', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_media_files', [
 		'type'              => 'string',
-		'label'             => __( 'Media field (MP4, PDF)', 'peroks-fields-columns' ),
-		'description'       => __( 'This is a media field description', 'peroks-fields-columns' ),
+		'label'             => __( 'Media field (MP4, PDF)', 'peroks-meta-fields-columns' ),
+		'description'       => __( 'This is a media field description', 'peroks-meta-fields-columns' ),
 		'default'           => '',
 		'sanitize_callback' => [ Convert::class, 'to_media' ],
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
@@ -712,15 +712,15 @@ function peroks_fields_columns_test_term_meta(): void {
 		'single'            => true,
 		'field'             => [
 			'type'       => 'media',
-			'bind'       => 'peroks_fields_columns_test_media_files_focal',
+			'bind'       => 'peroks_meta_fields_columns_test_media_files_focal',
 			'attributes' => [ 'accept' => 'video/mp4,application/pdf' ],
 		],
 	] );
 
 	// Stored as a CSS position. A PDF has no focal point, only a hint.
-	register_term_meta( 'fields-test-taxonomy', 'peroks_fields_columns_test_media_files_focal', [
+	register_term_meta( 'fields-test-taxonomy', 'peroks_meta_fields_columns_test_media_files_focal', [
 		'type'              => 'string',
-		'label'             => __( 'Media focal point (MP4, PDF)', 'peroks-fields-columns' ),
+		'label'             => __( 'Media focal point (MP4, PDF)', 'peroks-meta-fields-columns' ),
 		'default'           => '50% 50%',
 		'sanitize_callback' => fn( $value ) => Convert::to_focalpoint( $value, 'css' ),
 		'auth_callback'     => fn( bool $allowed, string $key, int $id ): bool => current_user_can( 'edit_term', $id ),
